@@ -6,8 +6,6 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
-  Bot,
-  BrainCircuit,
   Briefcase,
   CodeXml,
   GraduationCap,
@@ -16,9 +14,8 @@ import {
   PencilLine,
   Rocket,
   Smartphone,
-  Sparkles,
-  WandSparkles,
 } from "lucide-react";
+import { aiBrands } from "./ai-brands";
 
 const links = [
   { label: "github", href: "https://github.com/Iancarlogv21" },
@@ -41,8 +38,8 @@ const buildingWords = [
 /** Inline chip that sits inside a sentence. */
 function Pill({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
-    <span className="inline-flex translate-y-[-1px] items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200 bg-zinc-100 px-2 py-0 align-middle text-xs font-medium leading-6 text-zinc-900 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:bg-white hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:bg-zinc-800">
-      <span aria-hidden="true" className="text-zinc-500 dark:text-zinc-400">
+    <span className="inline-flex -translate-y-px items-center gap-1.5 whitespace-nowrap rounded-full bg-zinc-100 px-2.5 align-middle text-[13px] font-medium leading-7 text-zinc-900 transition-colors duration-200 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800">
+      <span aria-hidden="true" className="flex">
         {icon}
       </span>
       {children}
@@ -50,39 +47,42 @@ function Pill({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   );
 }
 
-/** Overlapping AI icons that fan out on hover / tap. */
+/** Overlapping AI logos, like stacked stickers. They fan out on hover / tap. */
 function AiStack() {
   const [spread, setSpread] = useState(false);
-  const icons = [
-    { Icon: Sparkles, color: "text-zinc-900 dark:text-zinc-100" },
-    { Icon: BrainCircuit, color: "text-zinc-900 dark:text-zinc-100" },
-    { Icon: Bot, color: "text-zinc-900 dark:text-zinc-100" },
-    { Icon: WandSparkles, color: "text-zinc-900 dark:text-zinc-100" },
-  ];
+  const tilt = [-8, 6, -5, 8];
 
   return (
     <button
       type="button"
-      aria-label="Generative AI tools"
+      aria-label="Gemini, GitHub Copilot, Claude and ChatGPT"
       aria-pressed={spread}
       onClick={() => setSpread((v) => !v)}
       onMouseEnter={() => setSpread(true)}
       onMouseLeave={() => setSpread(false)}
-      className="inline-flex translate-y-[-1px] cursor-pointer items-center align-middle"
+      className="mx-1 inline-flex -translate-y-px cursor-pointer items-center align-middle"
     >
-      {icons.map(({ Icon, color }, i) => (
+      {aiBrands.map(({ name, viewBox, paths }, i) => (
         <span
-          key={i}
+          key={name}
+          title={name}
           style={{
-            marginLeft: i === 0 ? 0 : spread ? 4 : -8,
-            transform: spread
-              ? `translateY(${i % 2 ? 3 : -3}px) rotate(${(i - 1.5) * 8}deg)`
-              : "none",
-            zIndex: icons.length - i,
+            marginLeft: i === 0 ? 0 : spread ? 6 : -10,
+            transform: `rotate(${spread ? 0 : tilt[i]}deg) translateY(${spread ? -2 : 0}px)`,
+            zIndex: i + 1,
           }}
-          className="relative flex h-6 w-6 items-center justify-center rounded-full border border-zinc-200 bg-white shadow-sm transition-all duration-300 ease-out dark:border-zinc-700 dark:bg-zinc-900"
+          className="relative flex h-8 w-8 items-center justify-center rounded-[10px] bg-white text-zinc-950 shadow-[0_1px_3px_rgba(0,0,0,0.25)] ring-1 ring-zinc-200 transition-all duration-300 ease-out dark:ring-zinc-950"
         >
-          <Icon aria-hidden="true" className={`h-3 w-3 ${color}`} />
+          <svg
+            viewBox={viewBox}
+            aria-hidden="true"
+            className="h-[18px] w-[18px]"
+            fill="currentColor"
+          >
+            {paths.map((d, j) => (
+              <path key={j} d={d} />
+            ))}
+          </svg>
         </span>
       ))}
     </button>
@@ -169,26 +169,26 @@ export default function HeroAbout() {
           Ian Carlo G. Ventura
         </h1>
 
-        <p className="text-sm leading-9 text-zinc-600 dark:text-zinc-400">
+        <p className="text-[15px] leading-[2.4] text-zinc-600 dark:text-zinc-400">
           I&apos;m a{" "}
-          <Pill icon={<CodeXml className="h-3 w-3" />}>full-stack</Pill>{" "}
+          <Pill icon={<CodeXml className="h-3.5 w-3.5" />}>full-stack</Pill>{" "}
           developer. I build modern{" "}
-          <Pill icon={<Monitor className="h-3 w-3" />}>web</Pill> &amp;{" "}
-          <Pill icon={<Smartphone className="h-3 w-3" />}>mobile apps</Pill>,
+          <Pill icon={<Monitor className="h-3.5 w-3.5" />}>web</Pill> &amp;{" "}
+          <Pill icon={<Smartphone className="h-3.5 w-3.5" />}>mobile apps</Pill>,
           and these days I&apos;m all-in on <AiStack />{" "}
-          <span className="font-semibold text-zinc-900 underline decoration-zinc-300 decoration-dashed underline-offset-4 dark:text-zinc-100 dark:decoration-zinc-600">
+          <span className="font-medium text-zinc-900 dark:text-zinc-100">
             generative AI
           </span>
           .
         </p>
 
-        <p className="text-sm leading-9 text-zinc-600 dark:text-zinc-400">
+        <p className="text-[15px] leading-[2.4] text-zinc-600 dark:text-zinc-400">
           Right now I&apos;m building{" "}
-          <Pill icon={<Rocket className="h-3 w-3" />}>
+          <Pill icon={<Rocket className="h-3.5 w-3.5" />}>
             <RotatingWord />
           </Pill>{" "}
           every day. I love turning{" "}
-          <Pill icon={<PencilLine className="h-3 w-3" />}>rough ideas</Pill>{" "}
+          <Pill icon={<PencilLine className="h-3.5 w-3.5" />}>rough ideas</Pill>{" "}
           into things people actually use.
         </p>
 
