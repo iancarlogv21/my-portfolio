@@ -9,8 +9,10 @@ export const runtime = "nodejs";
 
 // Tried in order; falls through when a model is overloaded or unavailable.
 const MODELS = [
-  process.env.GEMINI_MODEL || "gemini-3.8-flash",
-  "gemini-3.5-flash-lite",
+  // Flash-Lite answers in ~1s and is plenty for short, grounded answers.
+  process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-3.8-flash",
 ];
 const MAX_MESSAGES = 12; // conversation turns kept as context
 const MAX_CHARS = 600; // per visitor message
@@ -104,7 +106,7 @@ export async function POST(request: Request) {
           temperature: 0.3,
           maxOutputTokens: 600,
           // Fail fast so the next model can take over
-          httpOptions: { timeout: 15000, retryOptions: { attempts: 1 } },
+          httpOptions: { timeout: 10000, retryOptions: { attempts: 1 } },
         },
       });
       break;
