@@ -4,6 +4,7 @@
 import React from "react";
 import { blogs } from "@/data/blogs";
 import { playSound } from "@/utils/sound";
+import SectionLabel from "./SectionLabel";
 
 interface BlogSectionProps {
   onOpenModal?: () => void;
@@ -16,9 +17,7 @@ export default function BlogSection({ onOpenModal }: BlogSectionProps) {
     <section className="space-y-4">
       {/* Header with bottom border */}
       <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-zinc-800">
-        <h2 className="text-xs font-mono uppercase tracking-wider text-zinc-400">
-          01 — blog
-        </h2>
+        <SectionLabel index="01">blog</SectionLabel>
         <button
           onClick={() => {
             playSound('click');

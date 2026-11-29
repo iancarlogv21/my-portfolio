@@ -12,6 +12,7 @@ import {
   Sparkles,
   TestTubeDiagonal,
 } from "lucide-react";
+import SectionLabel from "./SectionLabel";
 
 type Service = {
   id: string;
@@ -104,12 +105,7 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
     <section aria-labelledby="what-i-do-title" className="w-full">
       {/* Header (matches the other section headers) */}
       <div className="flex items-center justify-between pb-3">
-        <h2
-          id="what-i-do-title"
-          className="font-mono text-xs uppercase tracking-wider text-zinc-400"
-        >
-          what i do
-        </h2>
+        <SectionLabel id="what-i-do-title">what i do</SectionLabel>
         <span className="hidden font-mono text-[10px] uppercase tracking-wider text-zinc-400 sm:block">
           tap a row to expand
         </span>

@@ -230,7 +230,9 @@ export default function Sidebar({
         <div className="space-y-1.5 text-[10px] font-mono text-zinc-500 leading-relaxed">
           <p>For work, collabs & everything else, reach me at</p>
           <a
-            href="mailto:iancarlogv21@gmail.com"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=iancarlogv21@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-zinc-900 dark:text-zinc-100 font-semibold hover:font-bold hover:text-black dark:hover:text-white transition-all duration-200 cursor-pointer"
           >
             <Mail className="h-3.5 w-3.5" />

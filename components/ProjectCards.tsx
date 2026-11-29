@@ -1,0 +1,272 @@
+// components/ProjectCards.tsx
+"use client";
+
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
+} from "react";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { ArrowUpRight, Lock, MousePointer2 } from "lucide-react";
+import TechIcon from "./TechIcon";
+import { getTech } from "@/data/tech-stack";
+import { projectStatusLabel, type ProjectItem, type ProjectStatus } from "@/data/projects";
+
+/* ---------- helpers ---------- */
+
+/** Subscribe to a CSS media query (SSR-safe, returns false on the server). */
+export function useMediaQuery(query: string) {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mql = window.matchMedia(query);
+      mql.addEventListener("change", onChange);
+      return () => mql.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false
+  );
+}
+
+export function hostname(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+/* ---------- status + stack ---------- */
+
+export function StatusBadge({ status }: { status: ProjectStatus }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white/90 px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-zinc-600 backdrop-blur dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-300">
+      <span
+        aria-hidden="true"
+        className={`h-1.5 w-1.5 rounded-full ${
+          status === "in-progress"
+            ? "border border-zinc-500 dark:border-zinc-400"
+            : "bg-zinc-900 dark:bg-zinc-100"
+        }`}
+      />
+      {projectStatusLabel[status]}
+    </span>
+  );
+}
+
+/** Row of tech logos; names show on hover. */
+export function StackLogos({ stack, max = 5 }: { stack: string[]; max?: number }) {
+  const shown = stack.slice(0, max);
+  const extra = stack.length - shown.length;
+  return (
+    <div className="flex items-center gap-1.5">
+      {shown.map((name) => (
+        <span
+          key={name}
+          title={name}
+          className="flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-50 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:ring-zinc-700"
+        >
+          <TechIcon item={getTech(name)} className="h-3.5 w-3.5" />
+          <span className="sr-only">{name}</span>
+        </span>
+      ))}
+      {extra > 0 && <span className="font-mono text-[10px] text-zinc-400">+{extra}</span>}
+    </div>
+  );
+}
+
+/* ---------- browser frame with scroll preview ---------- */
+
+/**
+ * Screenshot inside a mini browser window. Tall screenshots glide down on hover
+ * (desktop) or when scrolled into view (touch).
+ */
+export function BrowserPreview({
+  project,
+  className = "aspect-[16/10]",
+  autoOnTouch = true,
+  grow = false,
+}: {
+  project: ProjectItem;
+  className?: string;
+  autoOnTouch?: boolean;
+  /** Stretch to fill a flex parent (used by the large featured tile). */
+  grow?: boolean;
+}) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [dist, setDist] = useState(0);
+  /** True when the whole screenshot fits: show it uncropped instead of scrolling. */
+  const [fit, setFit] = useState(false);
+  const isTouch = useMediaQuery("(hover: none)");
+  const inView = useInView(frameRef, { amount: 0.6 });
+
+  const measure = useCallback(() => {
+    const frame = frameRef.current;
+    const img = imgRef.current;
+    if (!frame || !img || !img.naturalWidth) return;
+    const fullHeight = (frame.offsetWidth * img.naturalHeight) / img.naturalWidth;
+    const overflow = fullHeight - frame.offsetHeight;
+    // Only scroll when there's a meaningful amount of page below the fold
+    const shouldScroll = overflow > frame.offsetHeight * 0.15;
+    setFit(!shouldScroll);
+    setDist(shouldScroll ? Math.round(overflow) : 0);
+  }, []);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(frame);
+    if (imgRef.current?.complete) measure();
+    return () => ro.disconnect();
+  }, [measure]);
+
+  const style = {
+    "--scroll": `-${dist}px`,
+    "--dur": `${Math.min(9, Math.max(2.5, dist / 300))}s`,
+  } as CSSProperties;
+
+  return (
+    <div
+      className={`overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 ${
+        grow ? "flex flex-1 flex-col" : ""
+      }`}
+    >
+      {/* Browser chrome */}
+      <div className="flex items-center gap-2 border-b border-zinc-200 bg-white px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900">
+        <span aria-hidden="true" className="flex gap-1">
+          <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+          <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+          <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+        </span>
+        <span className="mx-auto flex min-w-0 max-w-[75%] items-center gap-1.5 rounded-md bg-zinc-100 px-2.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+          <Lock aria-hidden="true" className="h-2.5 w-2.5 shrink-0" />
+          <span className="truncate">{hostname(project.link)}</span>
+        </span>
+        <span aria-hidden="true" className="w-[30px]" />
+      </div>
+
+      {/* Viewport */}
+      <div
+        ref={frameRef}
+        style={style}
+        data-auto={autoOnTouch && isTouch && inView && dist > 0 ? "true" : "false"}
+        className={`preview-frame relative overflow-hidden ${fit ? "bg-zinc-50 dark:bg-zinc-950" : ""} ${className}`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          ref={imgRef}
+          src={project.src}
+          alt={`${project.title} screenshot`}
+          loading="lazy"
+          onLoad={measure}
+          className={
+            fit
+              ? "absolute inset-0 m-auto h-auto max-h-[calc(100%-1.5rem)] w-auto max-w-[calc(100%-1.5rem)] rounded-md border border-zinc-300 shadow-sm transition-transform duration-500 ease-out [.preview-host:hover_&]:scale-[1.02] dark:border-zinc-700"
+              : "preview-img absolute inset-x-0 top-0 h-auto w-full"
+          }
+        />
+        {dist > 0 && (
+          <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-zinc-900/75 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-white backdrop-blur transition-opacity duration-300 [.preview-host:hover_&]:opacity-0">
+            <MousePointer2 aria-hidden="true" className="h-2.5 w-2.5" />
+            {isTouch ? "auto preview" : "hover to scroll"}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- card ---------- */
+
+/** Subtle 3D tilt toward the pointer (desktop only). */
+function useTilt(max = 4) {
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const rotateX = useSpring(rx, { stiffness: 200, damping: 20 });
+  const rotateY = useSpring(ry, { stiffness: 200, damping: 20 });
+  const canHover = useMediaQuery("(hover: hover) and (pointer: fine)");
+  const reduce = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const enabled = canHover && !reduce;
+
+  const onPointerMove = (e: PointerEvent<HTMLElement>) => {
+    if (!enabled) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    ry.set(px * max * 2);
+    rx.set(-py * max * 2);
+  };
+  const onPointerLeave = () => {
+    rx.set(0);
+    ry.set(0);
+  };
+
+  return { style: { rotateX, rotateY, transformPerspective: 1200 }, onPointerMove, onPointerLeave };
+}
+
+export function ProjectCard({
+  project,
+  onOpen,
+  featured = false,
+}: {
+  project: ProjectItem;
+  onOpen: () => void;
+  featured?: boolean;
+}) {
+  const tilt = useTilt(featured ? 2.5 : 4);
+
+  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onOpen();
+    }
+  };
+
+  return (
+    <motion.article
+      role="button"
+      tabIndex={0}
+      aria-label={`Open details for ${project.title}`}
+      onClick={onOpen}
+      onKeyDown={onKeyDown}
+      onPointerMove={tilt.onPointerMove}
+      onPointerLeave={tilt.onPointerLeave}
+      style={tilt.style}
+      className="preview-host group flex h-full cursor-pointer flex-col gap-4 rounded-2xl border border-zinc-200 bg-white p-3 shadow-sm outline-none transition-[border-color,box-shadow] duration-300 hover:border-zinc-300 hover:shadow-lg hover:shadow-zinc-900/5 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-700 dark:hover:shadow-black/30"
+    >
+      <div className={`relative ${featured ? "flex flex-1 flex-col" : ""}`}>
+        <BrowserPreview
+          project={project}
+          grow={featured}
+          className={featured ? "aspect-[16/10] lg:aspect-auto lg:min-h-[360px] lg:flex-1" : "aspect-[16/10]"}
+        />
+        <span className="absolute left-3 top-12">
+          <StatusBadge status={project.status} />
+        </span>
+      </div>
+
+      <div className="space-y-2 px-1 pb-1">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">{project.tag}</span>
+          <StackLogos stack={project.stack} max={featured ? 6 : 4} />
+        </div>
+        <h3 className="flex items-center gap-1.5 text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <span className="truncate">{project.title}</span>
+          <ArrowUpRight
+            aria-hidden="true"
+            className="h-4 w-4 shrink-0 -translate-x-1 text-zinc-400 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+          />
+        </h3>
+        <p className={`text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 ${featured ? "line-clamp-3" : "line-clamp-2"}`}>
+          {project.desc}
+        </p>
+      </div>
+    </motion.article>
+  );
+}

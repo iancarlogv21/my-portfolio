@@ -28,6 +28,8 @@ const AllProjectsModal = dynamic(() => import("@/components/AllProjectsModal"), 
 import TechStackModal from "@/components/TechStackModal";
 
 import { playSound } from "@/utils/sound";
+import MomentsSection from "@/components/MomentsSection";
+import Spotlight from "@/components/Spotlight";
 
 /* Safe Component Casts to completely bypass external prop type restrictions */
 const SafeBlogsSection = BlogsSection as any;
@@ -312,6 +314,7 @@ export default function PortfolioPage() {
       {/* Monochrome background details (grid, dots, grain) */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 md:left-64">
         <div className="bg-detail absolute inset-0" />
+        <Spotlight />
         <div className="bg-grain absolute inset-0" />
         <div className="absolute -top-40 left-1/2 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-zinc-200/50 blur-3xl dark:bg-zinc-800/30" />
       </div>
@@ -344,38 +347,8 @@ export default function PortfolioPage() {
           {/* GitHub Activity Section (07) */}
           <div id="github"><SafeGithubSection /></div>
 
-          {/* Inline Gallery & Personal Moments Section (08) */}
-          <div id="gallery" className="space-y-6">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-mono uppercase tracking-wider text-zinc-400">08. Personal & Moments</h2>
-              <span className="text-xs font-mono text-zinc-500"></span>
-            </div>
-
-            {/* Swipeable Photo Strip on Mobile (Displays 2 at a time), 4-Col Grid on Desktop */}
-            <div className="flex md:grid md:grid-cols-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-3 md:gap-4 pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-none]">
-              {[
-                { src: "/carlo.png", title: "Portrait" },
-                { src: "/personal-2.jpg", title: "Workspace" },
-                { src: "/personal-3.jpg", title: "Out & About" },
-                { src: "/personal-4.jpg", title: "Memories" }
-              ].map((item, idx) => (
-                <div 
-                  key={idx} 
-                  className="group relative shrink-0 w-[calc(50%-6px)] sm:w-[calc(50%-8px)] md:w-full h-48 sm:h-56 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950 shadow-sm snap-start cursor-pointer"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img 
-                    src={item.src} 
-                    alt={item.title} 
-                    className="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500 ease-out" 
-                  />
-                  <div className="absolute inset-x-0 bottom-0 p-3 bg-linear-to-t from-black/80 via-black/40 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-                    <span className="text-xs font-mono text-white tracking-wider">{item.title}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          {/* Personal & Moments (08) */}
+          <div id="gallery"><MomentsSection /></div>
         </main>
       </div>
 

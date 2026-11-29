@@ -4,7 +4,6 @@
 import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ArrowUp, RotateCcw, Sparkles, Square, X } from "lucide-react";
-
 type Message = { role: "user" | "assistant"; content: string };
 
 const SUGGESTIONS = [

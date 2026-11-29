@@ -3,6 +3,7 @@
 
 import React from "react";
 import { playSound } from "@/utils/sound";
+import SectionLabel from "./SectionLabel";
 
 interface RecommendationsSectionProps {
   onOpenModal: () => void;
@@ -33,7 +34,7 @@ export default function RecommendationsSection({ onOpenModal }: RecommendationsS
   return (
     <section id="recommendations" className="space-y-6">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-xs sm:text-sm font-mono uppercase tracking-wider text-zinc-400">06 — recommendations</h2>
+        <SectionLabel index="06">recommendations</SectionLabel>
         <button
           onClick={() => {
             playSound('click');

@@ -2,81 +2,73 @@
 "use client";
 
 import React from "react";
+import { ArrowRight } from "lucide-react";
 import { playSound } from "@/utils/sound";
+import SectionLabel from "./SectionLabel";
+import { NowBadge, typeIcons } from "./ExperienceModal";
+import { timeline } from "@/data/experience";
 
 interface ExperienceSectionProps {
   onOpenModal: () => void;
 }
 
+/** Home page preview: the four latest milestones (credentials have their own section). */
+const preview = timeline.filter((t) => t.type !== "credential").slice(0, 4);
+
 export default function ExperienceSection({ onOpenModal }: ExperienceSectionProps) {
-  const experiences = [
-    {
-      year: "2026",
-      role: "BS Information Technology — 4th Year",
-      company: "Institute of Information Technology, CCSFP",
-    },
-    {
-      year: "2026",
-      role: "Capstone Project",
-      company: "FONZO AutoService",
-    },
-    {
-      year: "2025",
-      role: "Advanced Systems & Case Studies",
-      company: "FELMS & Full-Stack Systems",
-    },
-    {
-      year: "2024",
-      role: "Design and UI Portals",
-      company: "Immersive Web Concepts",
-    },
-  ];
+  const open = () => {
+    playSound("click");
+    onOpenModal();
+  };
 
   return (
     <section className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-mono uppercase tracking-wider text-zinc-400">
-          03 — Experience
-        </h2>
+        <SectionLabel index="03">experience</SectionLabel>
         <button
-          onClick={() => {
-            playSound('click');
-            onOpenModal();
-          }}
+          onClick={open}
           className="text-xs font-mono text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 active:text-zinc-900 dark:active:text-zinc-100 transition uppercase tracking-wider cursor-pointer"
         >
           Full History →
         </button>
       </div>
 
-      <div 
-        onClick={() => {
-          playSound('click');
-          onOpenModal();
-        }}
-        className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/30 p-4 md:p-6 space-y-4 hover:border-zinc-400 dark:hover:border-zinc-600 active:border-zinc-400 dark:active:border-zinc-600 transition cursor-pointer"
-      >
-        {experiences.map((item, index) => (
-          <div
-            key={index}
-            className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 py-3 border-b border-zinc-200 dark:border-zinc-800/60 last:border-none last:pb-0 group"
-          >
-            <div className="flex items-center gap-3 sm:w-20 shrink-0">
-              <span className="text-xs font-mono text-zinc-400">{item.year}</span>
-            </div>
+      <ol className="relative rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40">
+        {preview.map((item) => {
+          const Icon = typeIcons[item.type];
+          return (
+            <li key={item.id}>
+              <button
+                type="button"
+                onClick={open}
+                className="group flex w-full cursor-pointer items-center gap-3 rounded-xl p-3 text-left transition-colors hover:bg-zinc-50 active:bg-zinc-100 sm:gap-4 dark:hover:bg-zinc-800/50 dark:active:bg-zinc-800"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-50 text-zinc-500 transition-colors group-hover:border-zinc-900 group-hover:bg-zinc-900 group-hover:text-white dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 dark:group-hover:border-zinc-100 dark:group-hover:bg-zinc-100 dark:group-hover:text-zinc-900">
+                  <Icon aria-hidden="true" className="h-4 w-4" />
+                </span>
 
-            <div className="flex-1 min-w-0">
-              <h3 className="font-semibold text-sm tracking-tight text-zinc-900 dark:text-zinc-100 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition truncate">
-                {item.role}
-              </h3>
-            </div>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center gap-2">
+                    <span className="truncate text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+                      {item.title}
+                    </span>
+                    {item.current && <NowBadge />}
+                  </span>
+                  <span className="block truncate font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                    {item.org}
+                  </span>
+                </span>
 
-            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400 sm:text-right truncate">
-              {item.company}
-            </div>
-          </div>
-        ))}
-      </div>
+                <span className="shrink-0 font-mono text-xs text-zinc-400">{item.year}</span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="hidden h-3.5 w-3.5 shrink-0 -translate-x-1 text-zinc-400 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100 sm:block"
+                />
+              </button>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }
