@@ -17,7 +17,7 @@ const SUGGESTIONS = [
 const GREETING: Message = {
   role: "assistant",
   content:
-    "Hi! I'm Ian's AI assistant. Ask me about his skills, projects, certifications, or availability.",
+    "Hi! I'm Ian's AI assistant, trained on his projects, tech stack, and background. Ask me anything about his work!",
 };
 
 /** Turns bare URLs and emails into links; everything else stays plain text. */
@@ -312,7 +312,7 @@ export default function AskAI() {
                 )}
               </div>
               <p className="mt-2 text-center font-mono text-[9px] uppercase tracking-wider text-zinc-400">
-                AI can make mistakes · Powered by Gemini
+                AI can make mistakes
               </p>
             </form>
           </motion.div>

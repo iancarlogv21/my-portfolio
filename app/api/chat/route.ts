@@ -2,7 +2,7 @@
 // Streams answers from Gemini, grounded in data/assistant-context.ts.
 // The API key stays on the server (GEMINI_API_KEY in .env.local / Vercel env).
 
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { SYSTEM_PROMPT } from "@/data/assistant-context";
 
 export const runtime = "nodejs";
@@ -14,7 +14,7 @@ const MODELS = [
   "gemini-3.1-flash-lite",
   "gemini-3.8-flash",
 ];
-const MAX_MESSAGES = 12; // conversation turns kept as context
+const MAX_MESSAGES = 8; // recent messages kept as context (older ones are dropped to save tokens)
 const MAX_CHARS = 600; // per visitor message
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -104,7 +104,10 @@ export async function POST(request: Request) {
         config: {
           systemInstruction: SYSTEM_PROMPT,
           temperature: 0.3,
-          maxOutputTokens: 600,
+          // Answers are 2–5 sentences; this caps runaway replies
+          maxOutputTokens: 400,
+          // Short, grounded answers don't need hidden "thinking" tokens
+          thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
           // Fail fast so the next model can take over
           httpOptions: { timeout: 10000, retryOptions: { attempts: 1 } },
         },

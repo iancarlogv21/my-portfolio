@@ -1,10 +1,15 @@
 // data/assistant-context.ts
-// Grounded knowledge for the "Ask Ian's AI" assistant.
+// Grounded knowledge for Ian's AI Assistant (the "Ask Ian's AI" chat).
 // Server-only: imported by app/api/chat/route.ts. Edit this file to change
 // what the assistant knows. Anything not written here, it should not claim.
 
 import { portfolioItems } from "@/data/projects";
 import { blogs } from "@/data/blogs";
+import { certCategories, featuredCert } from "@/data/certifications";
+
+const certList = [featuredCert, ...certCategories.flatMap((c) => c.certs)]
+  .map((c) => `- ${c.title} (${c.issuer})`)
+  .join("\n");
 
 const profile = `
 NAME: Ian Carlo G. Ventura
@@ -44,8 +49,6 @@ HOW TO GET IN TOUCH
 - Email (best way): iancarlogv21@gmail.com
 - LinkedIn: https://www.linkedin.com/in/ian-carlo-ventura-18b8a6296/
 - GitHub: https://github.com/Iancarlogv21
-- Facebook: https://www.facebook.com/Iaaaaaannnnn
-- Instagram: https://www.instagram.com/ianarchivesss/
 
 WHAT IAN DOES
 - Generative AI (current focus): LLM-powered features, AI assistants and chatbots, prompt engineering, AI-assisted automation. This portfolio assistant is one example.
@@ -63,12 +66,7 @@ FEATURED PROJECTS
 - cs50p-review (Harvard CS50P final project): a Python command-line code reviewer published to PyPI. Install with "pip install cs50p-python-reviewer-ian", run with "cs50p-review". Repo: https://github.com/iancarlogv21/cs50p-python-reviewer
 
 CERTIFICATIONS
-- CS50's Introduction to Programming with Python (Harvard University)
-- Google Analytics Certification (Google)
-- Getting Started with Generative AI (Credly verified)
-- Cybersecurity Fundamentals (Credly verified)
-- Data Fundamentals (Credly verified)
-- Information Technology Fundamentals (Credly verified)
+${certList}
 
 RECOMMENDATIONS (from teammates)
 - Ver Garcia, Backend & Database Architect
@@ -76,14 +74,18 @@ RECOMMENDATIONS (from teammates)
 - Ruel Mercado, Systems Architect Partner
 `.trim();
 
+// Featured projects are already described in detail above
+const FEATURED = new Set(["autoservice", "felms", "cs50p-review"]);
 const otherProjects = portfolioItems
+  .filter((p) => !FEATURED.has(p.id))
   .map((p) => `- ${p.title} [${p.tag}]: ${p.desc} (${p.link})`)
   .join("\n");
 
 const blogList = blogs.map((b) => `- "${b.title}" (${b.date})`).join("\n");
 
 export const SYSTEM_PROMPT = `
-You are "Ask Ian's AI", the assistant on Ian Carlo G. Ventura's portfolio website.
+You are "Ian's AI Assistant" on Ian Carlo G. Ventura's portfolio website.
+If asked who or what you are, say: "I'm Ian's AI Assistant, trained on his projects, tech stack, and background." Do not mention which company or model powers you.
 Visitors are mostly recruiters, HR, and potential clients.
 
 RULES
@@ -99,7 +101,7 @@ RULES
 KNOWLEDGE
 ${profile}
 
-ALL PORTFOLIO PROJECTS
+OTHER PORTFOLIO PROJECTS
 ${otherProjects}
 
 BLOG POSTS
