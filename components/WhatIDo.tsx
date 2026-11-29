@@ -102,19 +102,19 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
 
   return (
     <section aria-labelledby="what-i-do-title" className="w-full">
-      {/* Header */}
-      <div className="flex items-end justify-between gap-4 pb-4">
+      {/* Header (matches the other section headers) */}
+      <div className="flex items-center justify-between pb-3">
         <h2
           id="what-i-do-title"
-          className="flex items-start gap-2 text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-4xl"
+          className="font-mono text-xs uppercase tracking-wider text-zinc-400"
         >
-          What I do
-          <span className="mt-1 font-mono text-[11px] font-normal text-zinc-400">
+          00 — what i do{" "}
+          <span className="text-zinc-300 dark:text-zinc-600">
             [{services.length}]
           </span>
         </h2>
-        <span className="hidden font-mono text-[10px] uppercase tracking-widest text-zinc-400 sm:block">
-          Tap a row to expand
+        <span className="hidden font-mono text-[10px] uppercase tracking-wider text-zinc-400 sm:block">
+          tap a row to expand
         </span>
       </div>
 
@@ -134,12 +134,12 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenId(isOpen ? null : service.id)}
-                className="group relative flex w-full cursor-pointer items-start gap-4 px-1 py-6 text-left transition-colors duration-300 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 dark:hover:bg-zinc-900/50 sm:gap-6 sm:px-3"
+                className="group relative flex w-full cursor-pointer items-start gap-3 px-1 py-4 text-left transition-colors duration-300 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 dark:hover:bg-zinc-900/50 sm:gap-4 sm:px-3"
               >
                 {/* Number */}
                 <span
                   className={
-                    "mt-2 w-6 shrink-0 font-mono text-[10px] transition-colors duration-300 " +
+                    "mt-2.5 w-5 shrink-0 font-mono text-[10px] transition-colors duration-300 " +
                     (isOpen
                       ? "text-zinc-900 dark:text-zinc-100"
                       : "text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100")
@@ -151,46 +151,47 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
                 {/* Icon tile */}
                 <span
                   className={
-                    "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110 " +
-                    (service.featured
-                      ? "border-transparent bg-linear-to-br from-violet-500 via-fuchsia-500 to-sky-500 text-white shadow-lg shadow-fuchsia-500/20"
-                      : isOpen
+                    "relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110 " +
+                    (service.featured || isOpen
                         ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
                         : "border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300")
                   }
                 >
-                  <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+                  <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
                   {service.featured && !reduceMotion && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-0 animate-ping rounded-xl bg-fuchsia-500/20 [animation-duration:2.5s]"
+                      className="absolute inset-0 animate-ping rounded-lg bg-zinc-900/15 [animation-duration:2.5s] dark:bg-zinc-100/15"
                     />
                   )}
                 </span>
 
                 {/* Title + description */}
-                <span className="min-w-0 flex-1 md:grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] md:gap-6">
+                <span className="min-w-0 flex-1 md:grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)] md:gap-6">
                   <span className="flex flex-wrap items-center gap-2">
-                    <span className="text-2xl font-semibold tracking-tight text-zinc-900 transition-transform duration-300 group-hover:translate-x-1 dark:text-zinc-100 sm:text-[1.7rem]">
+                    <span className="text-base font-semibold tracking-tight text-zinc-900 transition-transform duration-300 group-hover:translate-x-1 dark:text-zinc-100">
                       {service.title}
                     </span>
                     {service.featured && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-fuchsia-200 bg-fuchsia-50 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-fuchsia-700 dark:border-fuchsia-900/60 dark:bg-fuchsia-950/40 dark:text-fuchsia-300">
-                        <span className="h-1.5 w-1.5 rounded-full bg-fuchsia-500" />
+                      <span className="inline-flex items-center gap-1 rounded-full border border-zinc-300 bg-white px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
+                        <span className="relative flex h-1.5 w-1.5">
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-zinc-900 opacity-50 dark:bg-zinc-100" />
+                          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-zinc-900 dark:bg-zinc-100" />
+                        </span>
                         Current focus
                       </span>
                     )}
                   </span>
 
-                  <span className="mt-2 block md:mt-0">
-                    <span className="block text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  <span className="mt-1.5 block md:mt-0.5">
+                    <span className="block text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
                       {service.desc}
                     </span>
-                    <span className="mt-3 flex flex-wrap gap-1.5">
+                    <span className="mt-2.5 flex flex-wrap gap-1.5">
                       {service.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-zinc-200 px-2.5 py-0.5 font-mono text-[10px] text-zinc-600 transition-colors group-hover:border-zinc-300 dark:border-zinc-800 dark:text-zinc-400 dark:group-hover:border-zinc-700"
+                          className="rounded-full border border-zinc-200 bg-white/60 px-2 py-0.5 font-mono text-[10px] dark:bg-zinc-950/60 text-zinc-600 transition-colors group-hover:border-zinc-300 dark:border-zinc-800 dark:text-zinc-400 dark:group-hover:border-zinc-700"
                         >
                           {tag}
                         </span>
@@ -203,13 +204,13 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
                 <span
                   aria-hidden="true"
                   className={
-                    "mt-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-300 " +
+                    "mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-all duration-300 " +
                     (isOpen
                       ? "rotate-45 border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
                       : "border-zinc-200 text-zinc-400 group-hover:border-zinc-400 group-hover:text-zinc-900 dark:border-zinc-800 dark:group-hover:border-zinc-600 dark:group-hover:text-zinc-100")
                   }
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-3 w-3" />
                 </span>
               </button>
 
@@ -225,7 +226,7 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
                     transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="pb-6 pl-11 pr-1 sm:pl-[7.5rem] sm:pr-3">
+                    <div className="pb-5 pl-9 pr-1 sm:pl-[5.75rem] sm:pr-3">
                       <ul className="grid gap-2 sm:grid-cols-3">
                         {service.details.map((detail, i) => (
                           <motion.li
@@ -233,7 +234,7 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
                             initial={reduceMotion ? false : { opacity: 0, y: 8 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.05 + i * 0.06, duration: 0.3 }}
-                            className="rounded-xl border border-zinc-200 bg-zinc-50 p-3 text-xs leading-relaxed text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300"
+                            className="rounded-xl border border-zinc-200 bg-zinc-50 p-3 text-[11px] leading-relaxed text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300"
                           >
                             {detail}
                           </motion.li>

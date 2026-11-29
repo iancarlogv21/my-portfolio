@@ -39,7 +39,7 @@ const buildingWords = [
 /** Inline chip that sits inside a sentence. */
 function Pill({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
-    <span className="inline-flex translate-y-[-1px] items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200 bg-zinc-100 px-2.5 py-0.5 align-middle text-[13px] font-medium leading-6 text-zinc-900 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:bg-white hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:bg-zinc-800">
+    <span className="inline-flex translate-y-[-1px] items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200 bg-zinc-100 px-2 py-0 align-middle text-xs font-medium leading-6 text-zinc-900 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:bg-white hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:bg-zinc-800">
       <span aria-hidden="true" className="text-zinc-500 dark:text-zinc-400">
         {icon}
       </span>
@@ -52,10 +52,10 @@ function Pill({ icon, children }: { icon: ReactNode; children: ReactNode }) {
 function AiStack() {
   const [spread, setSpread] = useState(false);
   const icons = [
-    { Icon: Sparkles, color: "text-violet-500" },
-    { Icon: BrainCircuit, color: "text-fuchsia-500" },
-    { Icon: Bot, color: "text-sky-500" },
-    { Icon: WandSparkles, color: "text-amber-500" },
+    { Icon: Sparkles, color: "text-zinc-900 dark:text-zinc-100" },
+    { Icon: BrainCircuit, color: "text-zinc-900 dark:text-zinc-100" },
+    { Icon: Bot, color: "text-zinc-900 dark:text-zinc-100" },
+    { Icon: WandSparkles, color: "text-zinc-900 dark:text-zinc-100" },
   ];
 
   return (
@@ -78,9 +78,9 @@ function AiStack() {
               : "none",
             zIndex: icons.length - i,
           }}
-          className="relative flex h-7 w-7 items-center justify-center rounded-full border border-zinc-200 bg-white shadow-sm transition-all duration-300 ease-out dark:border-zinc-700 dark:bg-zinc-900"
+          className="relative flex h-6 w-6 items-center justify-center rounded-full border border-zinc-200 bg-white shadow-sm transition-all duration-300 ease-out dark:border-zinc-700 dark:bg-zinc-900"
         >
-          <Icon aria-hidden="true" className={`h-3.5 w-3.5 ${color}`} />
+          <Icon aria-hidden="true" className={`h-3 w-3 ${color}`} />
         </span>
       ))}
     </button>
@@ -167,26 +167,26 @@ export default function HeroAbout() {
           Ian Carlo G. Ventura
         </h1>
 
-        <p className="text-[15px] leading-10 text-zinc-600 dark:text-zinc-400">
+        <p className="text-sm leading-9 text-zinc-600 dark:text-zinc-400">
           I&apos;m a{" "}
-          <Pill icon={<CodeXml className="h-3.5 w-3.5" />}>full-stack</Pill>{" "}
+          <Pill icon={<CodeXml className="h-3 w-3" />}>full-stack</Pill>{" "}
           developer. I build modern{" "}
-          <Pill icon={<Monitor className="h-3.5 w-3.5" />}>web</Pill> &amp;{" "}
-          <Pill icon={<Smartphone className="h-3.5 w-3.5" />}>mobile apps</Pill>,
+          <Pill icon={<Monitor className="h-3 w-3" />}>web</Pill> &amp;{" "}
+          <Pill icon={<Smartphone className="h-3 w-3" />}>mobile apps</Pill>,
           and these days I&apos;m all-in on <AiStack />{" "}
-          <span className="bg-linear-to-r from-violet-600 via-fuchsia-600 to-sky-600 bg-clip-text font-semibold text-transparent dark:from-violet-400 dark:via-fuchsia-400 dark:to-sky-400">
+          <span className="font-semibold text-zinc-900 underline decoration-zinc-300 decoration-dashed underline-offset-4 dark:text-zinc-100 dark:decoration-zinc-600">
             generative AI
           </span>
           .
         </p>
 
-        <p className="text-[15px] leading-10 text-zinc-600 dark:text-zinc-400">
+        <p className="text-sm leading-9 text-zinc-600 dark:text-zinc-400">
           Right now I&apos;m building{" "}
-          <Pill icon={<Rocket className="h-3.5 w-3.5" />}>
+          <Pill icon={<Rocket className="h-3 w-3" />}>
             <RotatingWord />
           </Pill>{" "}
           every day. I love turning{" "}
-          <Pill icon={<PencilLine className="h-3.5 w-3.5" />}>rough ideas</Pill>{" "}
+          <Pill icon={<PencilLine className="h-3 w-3" />}>rough ideas</Pill>{" "}
           into things people actually use.
         </p>
 

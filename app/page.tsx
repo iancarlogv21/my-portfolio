@@ -308,8 +308,15 @@ export default function PortfolioPage() {
         />
       </aside>
 
+      {/* Monochrome background details (grid, dots, grain) */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 md:left-64">
+        <div className="bg-detail absolute inset-0" />
+        <div className="bg-grain absolute inset-0" />
+        <div className="absolute -top-40 left-1/2 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-zinc-200/50 blur-3xl dark:bg-zinc-800/30" />
+      </div>
+
       {/* Main Content Area */}
-      <div className="flex-1 flex justify-center overflow-x-hidden w-full">
+      <div className="relative z-10 flex-1 flex justify-center overflow-x-hidden w-full">
         <main className="w-full max-w-4xl px-4 md:px-12 py-8 md:py-16 space-y-16 md:space-y-24">
           <div id="about" className="space-y-12 md:space-y-16">
             <HeroAbout />

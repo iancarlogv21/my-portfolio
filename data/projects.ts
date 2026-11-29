@@ -16,7 +16,7 @@ export const portfolioItems: ProjectItem[] = [
     tag: "CAPSTONE",
     category: "websites-apps",
     desc: "Workshop management and analytics for independent auto repair shops: a marketing landing page plus customer, admin, and service-advisor portals. Built with Next.js, TypeScript, Tailwind CSS, and Supabase Auth.",
-    src: "/FONZO.png",
+    src: "/autoservice.png",
     link: "https://auto-service-lemon.vercel.app/",
     actionText: "{ VIEW LIVE } ↗",
   },
