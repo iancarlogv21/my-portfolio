@@ -12,12 +12,12 @@ export interface ProjectItem {
 export const portfolioItems: ProjectItem[] = [
   // Websites & Apps
   {
-    title: "FONZO AutoService",
-    tag: "QA PROJECT",
+    title: "AutoService",
+    tag: "CAPSTONE",
     category: "websites-apps",
-    desc: "Enterprise automotive management system featuring client scheduling, maintenance tracking, and operational analytics.",
+    desc: "Workshop management and analytics for independent auto repair shops: a marketing landing page plus customer, admin, and service-advisor portals. Built with Next.js, TypeScript, Tailwind CSS, and Supabase Auth.",
     src: "/FONZO.png",
-    link: "https://fonzo-calibrations.onrender.com/",
+    link: "https://auto-service-lemon.vercel.app/",
     actionText: "{ VIEW LIVE } ↗",
   },
   {

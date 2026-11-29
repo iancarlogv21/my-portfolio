@@ -10,12 +10,12 @@ interface ProjectsProps {
 export default function ProjectsSection({ onOpenAllProjects }: ProjectsProps) {
   const projects = [
     {
-      id: "fonzo",
-      title: "FONZO AutoService",
-      category: "QA Project",
-      desc: "Enterprise automotive management system featuring client scheduling, maintenance tracking, and operational analytics.",
+      id: "autoservice",
+      title: "AutoService",
+      category: "Capstone",
+      desc: "Workshop management and analytics for independent auto repair shops: a marketing landing page plus customer, admin, and service-advisor portals. Built with Next.js, TypeScript, Tailwind CSS, and Supabase Auth.",
       src: "/FONZO.png",
-      link: "https://fonzo-calibrations.onrender.com/",
+      link: "https://auto-service-lemon.vercel.app/",
     },
     {
       id: "felms",

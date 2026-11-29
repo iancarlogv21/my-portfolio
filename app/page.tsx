@@ -6,7 +6,7 @@ import React, { useState, useEffect } from "react";
 import Sidebar from "@/components/Sidebar";
 import MobileHeader from "@/components/MobileHeader";
 import HeroAbout from "@/components/HeroAbout";
-import StatsBanner from "@/components/StatsBanner";
+import WhatIDo from "@/components/WhatIDo";
 import BlogsSection from "@/components/BlogsSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import ExperienceSection from "@/components/ExperienceSection";
@@ -311,9 +311,15 @@ export default function PortfolioPage() {
       {/* Main Content Area */}
       <div className="flex-1 flex justify-center overflow-x-hidden w-full">
         <main className="w-full max-w-4xl px-4 md:px-12 py-8 md:py-16 space-y-16 md:space-y-24">
-          <div id="about" className="space-y-6">
+          <div id="about" className="space-y-12 md:space-y-16">
             <HeroAbout />
-            <StatsBanner />
+            <WhatIDo
+              onOpenProjects={(category: string) => {
+                handleCloseAllModals();
+                setProjectModalTab(category);
+                setIsAllProjectsOpen(true);
+              }}
+            />
           </div>
           <div id="blogs"><SafeBlogsSection onOpenModal={() => { handleCloseAllModals(); setIsBlogModalOpen(true); }} /></div>
           <div id="projects">
@@ -369,6 +375,7 @@ export default function PortfolioPage() {
       
 
       <SafeAllProjectsModal 
+        key={isAllProjectsOpen ? projectModalTab : "closed"}
         isOpen={isAllProjectsOpen} 
         onClose={handleCloseAllModals} 
         initialCategory={projectModalTab} 
