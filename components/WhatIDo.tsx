@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, type ComponentType, type SVGProps } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
   ArrowUpRight,
   Code,
@@ -98,9 +98,9 @@ interface WhatIDoProps {
 
 export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
   const [openId, setOpenId] = useState<string | null>("ai");
-  const reduceMotion = useReducedMotion();
 
   return (
+    <MotionConfig reducedMotion="user">
     <section aria-labelledby="what-i-do-title" className="w-full">
       {/* Header (matches the other section headers) */}
       <div className="flex items-center justify-between pb-3">
@@ -143,10 +143,10 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
                   }
                 >
                   <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-                  {service.featured && !reduceMotion && (
+                  {service.featured && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-0 animate-ping rounded-lg bg-zinc-900/15 [animation-duration:2.5s] dark:bg-zinc-100/15"
+                      className="absolute inset-0 rounded-lg motion-safe:animate-ping motion-reduce:hidden bg-zinc-900/15 [animation-duration:2.5s] dark:bg-zinc-100/15"
                     />
                   )}
                 </span>
@@ -205,9 +205,9 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
                   <motion.div
                     id={panelId}
                     key="panel"
-                    initial={reduceMotion ? false : { height: 0, opacity: 0 }}
+                    initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
-                    exit={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                    exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden"
                   >
@@ -216,7 +216,7 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
                         {service.details.map((detail, i) => (
                           <motion.li
                             key={detail}
-                            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                            initial={{ opacity: 0, y: 8 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.05 + i * 0.06, duration: 0.3 }}
                             className="rounded-xl border border-zinc-200 bg-zinc-50 p-3 text-[11px] leading-relaxed text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300"
@@ -248,5 +248,6 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
         })}
       </ul>
     </section>
+    </MotionConfig>
   );
 }

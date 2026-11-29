@@ -27,10 +27,12 @@ const links = [
     href: "https://www.linkedin.com/in/ian-carlo-ventura-18b8a6296/",
   },
   { label: "email", href: "mailto:iancarlogventura@gmail.com" },
+  { label: "facebook", href: "https://www.facebook.com/Iaaaaaannnnn" },
+  { label: "instagram", href: "https://www.instagram.com/ianarchivesss/" },
 ];
 
 const buildingWords = [
-  "AI assistants",
+  "our capstone project",
   "LLM-powered apps",
   "smart automations",
   "cool new stuff",
@@ -104,7 +106,7 @@ function RotatingWord() {
   return (
     <span className="relative inline-grid overflow-hidden">
       {/* Reserve width for the longest word so the line does not jump */}
-      <span className="invisible col-start-1 row-start-1">LLM-powered apps</span>
+      <span className="invisible col-start-1 row-start-1">our capstone project</span>
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={buildingWords[index]}
@@ -190,7 +192,7 @@ export default function HeroAbout() {
           into things people actually use.
         </p>
 
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 font-mono text-xs text-zinc-500">
+        <div className="flex items-center gap-x-3 overflow-x-auto whitespace-nowrap pt-2 font-mono text-[11px] text-zinc-500 [scrollbar-width:none] sm:gap-x-5 sm:text-xs [&::-webkit-scrollbar]:hidden">
           {links.map((link) => (
             <a
               key={link.label}
@@ -198,7 +200,7 @@ export default function HeroAbout() {
               {...(link.href.startsWith("http")
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
-              className="group/link inline-flex items-center gap-0.5 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+              className="group/link inline-flex shrink-0 items-center gap-0.5 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
             >
               {link.label}
               <ArrowUpRight

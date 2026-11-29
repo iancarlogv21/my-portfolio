@@ -7,6 +7,7 @@ import Sidebar from "@/components/Sidebar";
 import MobileHeader from "@/components/MobileHeader";
 import HeroAbout from "@/components/HeroAbout";
 import WhatIDo from "@/components/WhatIDo";
+import AskAI from "@/components/AskAI";
 import BlogsSection from "@/components/BlogsSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import ExperienceSection from "@/components/ExperienceSection";
@@ -424,6 +425,9 @@ export default function PortfolioPage() {
         onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
         onNavigate={handleNavigate}
       />
+
+      {/* Floating "Ask Ian's AI" assistant */}
+      <AskAI />
 
     </div>
   );
