@@ -34,8 +34,6 @@ const links = [
     href: "https://www.linkedin.com/in/ian-carlo-ventura-18b8a6296/",
   },
   { label: "email", href: "mailto:iancarlogventura@gmail.com" },
-  { label: "facebook", href: "https://www.facebook.com/Iaaaaaannnnn" },
-  { label: "instagram", href: "https://www.instagram.com/ianarchivesss/" },
 ];
 
 const buildingWords = [
