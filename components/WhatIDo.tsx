@@ -71,7 +71,7 @@ const services: Service[] = [
     desc: "Testing, debugging, and command-line tools that catch problems before your users do.",
     tags: ["Python", "Testing", "CLI Tools"],
     details: [
-      "QA passes on real production systems",
+      "End-to-end testing on deployed full-stack web apps",
       "Python packages and CLI tools, published to PyPI",
       "Bug reports that are clear enough to fix fast",
     ],
