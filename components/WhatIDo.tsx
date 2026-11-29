@@ -108,10 +108,7 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
           id="what-i-do-title"
           className="font-mono text-xs uppercase tracking-wider text-zinc-400"
         >
-          00 — what i do{" "}
-          <span className="text-zinc-300 dark:text-zinc-600">
-            [{services.length}]
-          </span>
+          what i do
         </h2>
         <span className="hidden font-mono text-[10px] uppercase tracking-wider text-zinc-400 sm:block">
           tap a row to expand
@@ -119,7 +116,7 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
       </div>
 
       <ul className="border-t border-zinc-200 dark:border-zinc-800">
-        {services.map((service, index) => {
+        {services.map((service) => {
           const isOpen = openId === service.id;
           const Icon = service.icon;
           const panelId = `what-i-do-panel-${service.id}`;
@@ -136,18 +133,6 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
                 onClick={() => setOpenId(isOpen ? null : service.id)}
                 className="group relative flex w-full cursor-pointer items-start gap-3 px-1 py-4 text-left transition-colors duration-300 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 dark:hover:bg-zinc-900/50 sm:gap-4 sm:px-3"
               >
-                {/* Number */}
-                <span
-                  className={
-                    "mt-2.5 w-5 shrink-0 font-mono text-[10px] transition-colors duration-300 " +
-                    (isOpen
-                      ? "text-zinc-900 dark:text-zinc-100"
-                      : "text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100")
-                  }
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
                 {/* Icon tile */}
                 <span
                   className={
@@ -226,7 +211,7 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
                     transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="pb-5 pl-9 pr-1 sm:pl-[5.75rem] sm:pr-3">
+                    <div className="pb-5 pl-12 pr-1 sm:pl-[3.75rem] sm:pr-3">
                       <ul className="grid gap-2 sm:grid-cols-3">
                         {service.details.map((detail, i) => (
                           <motion.li
