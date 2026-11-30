@@ -158,7 +158,7 @@ export default function Sidebar({
                 )}
                 
                 <button 
-                  onClick={(e) => {
+                  onClick={() => {
                     playSound('click');
                     onNavigate(item.id);
                   }}

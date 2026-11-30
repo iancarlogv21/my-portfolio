@@ -98,7 +98,7 @@ interface WhatIDoProps {
 }
 
 export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>("ai");
 
   return (
     <MotionConfig reducedMotion="user">
@@ -133,18 +133,13 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
                 <span
                   className={
                     "relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110 " +
-                    (service.featured || isOpen
-                        ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
+                    (isOpen
+                        ? "icon-glow border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
                         : "border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300")
                   }
                 >
+                  {/* Only the open row is highlighted, with a soft continuous glow */}
                   <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-                  {service.featured && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 rounded-lg motion-safe:animate-ping motion-reduce:hidden bg-zinc-900/15 [animation-duration:2.5s] dark:bg-zinc-100/15"
-                    />
-                  )}
                 </span>
 
                 {/* Title + description */}

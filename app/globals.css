@@ -247,7 +247,7 @@ aside {
 }
 
 .preview-frame[data-auto="true"] .preview-img {
-  animation: preview-pan calc(var(--dur, 4s) * 2.6) cubic-bezier(0.45, 0, 0.55, 1) 0.4s infinite;
+  animation: preview-pan calc(var(--dur, 4s) * 2.2) cubic-bezier(0.45, 0, 0.55, 1) 0.4s infinite;
 }
 
 /* Note: the slow auto-preview intentionally keeps running even when the OS asks
@@ -305,4 +305,39 @@ aside {
 .gallery-frame[data-paused="true"] .gallery-zoom,
 .gallery-frame[data-paused="true"] .gallery-pan {
   animation-play-state: paused;
+}
+
+/* ---------- What I do: soft glow on the open row's icon ---------- */
+@keyframes icon-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(24 24 27 / 0.18), 0 0 10px 0 rgb(24 24 27 / 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgb(24 24 27 / 0), 0 0 18px 2px rgb(24 24 27 / 0.22);
+  }
+}
+
+@keyframes icon-glow-dark {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(250 250 250 / 0.18), 0 0 10px 0 rgb(250 250 250 / 0.08);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgb(250 250 250 / 0), 0 0 18px 2px rgb(250 250 250 / 0.2);
+  }
+}
+
+.icon-glow {
+  animation: icon-glow 2.4s ease-in-out infinite;
+}
+
+.dark .icon-glow {
+  animation-name: icon-glow-dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-glow {
+    animation: none;
+  }
 }

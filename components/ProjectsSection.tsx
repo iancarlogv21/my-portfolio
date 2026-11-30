@@ -3,12 +3,10 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Code2, Globe, PanelRightOpen } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Globe } from "lucide-react";
 import SectionLabel from "./SectionLabel";
-import { BrowserPreview, ProjectCard, StatusBadge, useMediaQuery } from "./ProjectCards";
+import { BrowserPreview, StackLogos, StatusBadge, useMediaQuery } from "./ProjectCards";
 import ProjectDrawer from "./ProjectDrawer";
-import TechIcon from "./TechIcon";
-import { getTech } from "@/data/tech-stack";
 import { portfolioItems, type ProjectItem } from "@/data/projects";
 
 interface ProjectsProps {
@@ -18,65 +16,67 @@ interface ProjectsProps {
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const featured = portfolioItems.find((p) => p.featured) ?? portfolioItems[0];
-const secondary = portfolioItems.filter((p) => p !== featured && p.category !== "design").slice(0, 2);
 const designs = portfolioItems.filter((p) => p.category === "design");
 
 /** Large AutoService showcase: preview on one side, the pitch on the other. */
-function FeaturedProject({ project, onOpen }: { project: ProjectItem; onOpen: () => void }) {
+export function FeaturedProject({ project, onOpen }: { project: ProjectItem; onOpen: () => void }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, ease }}
-      className="preview-host group grid gap-5 rounded-2xl border border-zinc-200 bg-white p-3 shadow-sm transition-shadow duration-300 hover:shadow-lg hover:shadow-zinc-900/5 md:grid-cols-5 md:gap-6 md:p-4 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:shadow-black/30"
+      className="group space-y-3"
     >
-      {/* Clickable preview (a div, not a button, so the preview can hold its own controls);
-          keyboard users use the "Details" button next to it */}
-      <div onClick={onOpen} className="cursor-pointer text-left md:col-span-3">
+      {/* The browser frame is the card: no extra border or padding around it */}
+      <div
+        onClick={onOpen}
+        className="relative cursor-pointer rounded-xl shadow-sm transition-shadow duration-300 group-hover:shadow-lg group-hover:shadow-zinc-900/5 dark:group-hover:shadow-black/30"
+      >
         <BrowserPreview project={project} autoPlay className="aspect-[16/10]" />
       </div>
 
-      <div className="flex flex-col justify-between gap-5 px-1 pb-1 md:col-span-2 md:py-2">
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusBadge status={project.status} />
-            <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">{project.tag}</span>
-          </div>
-          <h3 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">{project.title}</h3>
-          <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{project.desc}</p>
-          <div className="flex flex-wrap gap-1.5 pt-1">
-            {project.stack.map((name) => (
-              <span
-                key={name}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1 font-mono text-[10px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-              >
-                <TechIcon item={getTech(name)} className="h-3 w-3" />
-                {name}
-              </span>
-            ))}
-          </div>
+      {/* One slim row on desktop (identity left, actions right); stacked on phones */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <h3 className="truncate text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            {/* Title opens the details panel (keyboard users included) */}
+            <button
+              type="button"
+              onClick={onOpen}
+              className="cursor-pointer text-left"
+            >
+              {project.title}
+            </button>
+          </h3>
+          <StatusBadge status={project.status} />
+          <span className="hidden font-mono text-[10px] uppercase tracking-widest text-zinc-400 sm:inline">
+            {project.tag}
+          </span>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex shrink-0 items-center gap-2 [&>a]:flex-1 [&>a]:justify-center [&>button]:flex-1 [&>button]:justify-center sm:[&>a]:flex-none sm:[&>button]:flex-none">
+          <div className="mr-1 hidden lg:block">
+            <StackLogos stack={project.stack} max={5} />
+          </div>
+          <button
+            type="button"
+            onClick={onOpen}
+            className="group/details inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3.5 py-2 font-mono text-[10px] uppercase tracking-wider text-zinc-900 transition hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-600"
+          >
+            View details
+            <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover/details:translate-x-0.5" />
+          </button>
           <a
             href={project.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/btn inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-white transition hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+            className="group/btn inline-flex items-center gap-1.5 rounded-full bg-zinc-900 px-3.5 py-2 font-mono text-[10px] uppercase tracking-wider text-white transition hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
           >
             {project.linkType === "repo" ? <Code2 className="h-3.5 w-3.5" /> : <Globe className="h-3.5 w-3.5" />}
-            {project.linkType === "repo" ? "View code" : "Visit live"}
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+            {project.linkType === "repo" ? "Code" : "Live"}
+            <ArrowUpRight className="h-3 w-3 transition-transform group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
           </a>
-          <button
-            type="button"
-            onClick={onOpen}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-200 px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-zinc-900 transition hover:border-zinc-400 dark:border-zinc-800 dark:text-zinc-100 dark:hover:border-zinc-600"
-          >
-            <PanelRightOpen className="h-3.5 w-3.5" />
-            Details
-          </button>
         </div>
       </div>
     </motion.article>
@@ -104,29 +104,9 @@ function DesignCoverflow({ onOpen }: { onOpen: (p: ProjectItem) => void }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-baseline justify-between">
-        <h3 className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
-          Design work · {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
-        </h3>
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => go(-1)}
-            aria-label="Previous design"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition hover:border-zinc-400 hover:text-zinc-900 dark:border-zinc-800 dark:hover:border-zinc-600 dark:hover:text-zinc-100"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => go(1)}
-            aria-label="Next design"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition hover:border-zinc-400 hover:text-zinc-900 dark:border-zinc-800 dark:hover:border-zinc-600 dark:hover:text-zinc-100"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
+      <h3 className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+        Design work · {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+      </h3>
 
       {/* Stage */}
       <motion.div
@@ -195,14 +175,6 @@ function DesignCoverflow({ onOpen }: { onOpen: (p: ProjectItem) => void }) {
             Visit live
             <ArrowUpRight className="h-3 w-3 transition-transform group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
           </a>
-          <button
-            type="button"
-            onClick={() => onOpen(current)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-zinc-200 px-3.5 py-2 font-mono text-[10px] uppercase tracking-wider text-zinc-900 transition hover:border-zinc-400 dark:border-zinc-800 dark:text-zinc-100 dark:hover:border-zinc-600"
-          >
-            <PanelRightOpen className="h-3.5 w-3.5" />
-            Details
-          </button>
         </div>
 
         {/* Dots */}
@@ -248,11 +220,6 @@ export default function ProjectsSection({ onOpenAllProjects }: ProjectsProps) {
 
       {designs.length > 0 && <DesignCoverflow onOpen={open} />}
 
-      <div className="grid gap-5 md:grid-cols-2">
-        {secondary.map((p) => (
-          <ProjectCard key={p.id} project={p} onOpen={() => open(p)} />
-        ))}
-      </div>
 
       <ProjectDrawer
         projects={portfolioItems}

@@ -10,7 +10,7 @@ import {
   useDragControls,
   type PanInfo,
 } from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Code2, Globe, X } from "lucide-react";
+import { Check, ArrowUpRight, ChevronLeft, ChevronRight, Code2, Globe, X } from "lucide-react";
 import TechIcon from "./TechIcon";
 import { BrowserPreview, StatusBadge, useMediaQuery } from "./ProjectCards";
 import { getTech } from "@/data/tech-stack";
@@ -156,8 +156,8 @@ export default function ProjectDrawer({
                     transition={{ duration: 0.2 }}
                     className="space-y-6 p-5 md:p-6"
                   >
-                    <motion.div onPanEnd={onSwipe} className="preview-host touch-pan-y">
-                      <BrowserPreview project={project} className="aspect-[4/3]" />
+                    <motion.div onPanEnd={onSwipe} className="touch-pan-y">
+                      <BrowserPreview project={project} className="aspect-[16/10]" />
                     </motion.div>
 
                     <div className="space-y-3">
@@ -172,6 +172,20 @@ export default function ProjectDrawer({
                       </h2>
                       <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{project.desc}</p>
                     </div>
+
+                    {project.highlights && project.highlights.length > 0 && (
+                      <div className="space-y-2">
+                        <h3 className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">Highlights</h3>
+                        <ul className="space-y-1.5">
+                          {project.highlights.map((h) => (
+                            <li key={h} className="flex gap-2.5 text-[13px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+                              <Check aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-400" />
+                              {h}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
 
                     {project.caseStudy && (
                       <dl className="grid gap-2">

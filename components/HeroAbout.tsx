@@ -7,7 +7,6 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import Image from "next/image";
 import {
   AnimatePresence,
   MotionConfig,
@@ -35,13 +34,13 @@ const buildingWords = [
   "smart automations",
 ];
 
-/** Tech chip with the real brand logo: grayscale at rest, brand color + lift on hover. */
+/** Tech chip with the real brand logo, always grayscale; lifts slightly on hover. */
 function TechPill({ name }: { name: string }) {
   return (
-    <span className="group inline-flex -translate-y-px items-center gap-1.5 whitespace-nowrap rounded-full bg-zinc-100 px-2.5 align-middle text-[13px] font-medium leading-7 text-zinc-900 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white hover:shadow-sm hover:ring-1 hover:ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 dark:hover:ring-zinc-700">
+    <span className="group inline-flex -translate-y-px items-center gap-1.5 whitespace-nowrap rounded-full bg-zinc-100 px-2 align-middle text-[12px] font-medium leading-6 sm:px-2.5 sm:text-[13px] sm:leading-7 text-zinc-900 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white hover:shadow-sm hover:ring-1 hover:ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 dark:hover:ring-zinc-700">
       <span
         aria-hidden="true"
-        className="flex grayscale transition-[filter,transform] duration-300 group-hover:scale-110 group-hover:grayscale-0"
+        className="flex grayscale transition-transform duration-300 group-hover:scale-110"
       >
         <TechIcon item={getTech(name)} className="h-3.5 w-3.5" />
       </span>
@@ -53,7 +52,7 @@ function TechPill({ name }: { name: string }) {
 /** Inline chip that sits inside a sentence. */
 function Pill({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
-    <span className="inline-flex -translate-y-px items-center gap-1.5 whitespace-nowrap rounded-full bg-zinc-100 px-2.5 align-middle text-[13px] font-medium leading-7 text-zinc-900 transition-colors duration-200 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800">
+    <span className="inline-flex -translate-y-px items-center gap-1.5 whitespace-nowrap rounded-full bg-zinc-100 px-2 align-middle text-[12px] font-medium leading-6 sm:px-2.5 sm:text-[13px] sm:leading-7 text-zinc-900 transition-colors duration-200 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800">
       <span aria-hidden="true" className="flex">
         {icon}
       </span>
@@ -86,12 +85,12 @@ function AiStack() {
             transform: `rotate(${spread ? 0 : tilt[i]}deg) translateY(${spread ? -2 : 0}px)`,
             zIndex: i + 1,
           }}
-          className="relative flex h-8 w-8 items-center justify-center rounded-[10px] bg-white text-zinc-950 shadow-[0_1px_3px_rgba(0,0,0,0.25)] ring-1 ring-zinc-200 transition-all duration-300 ease-out dark:ring-zinc-950"
+          className="relative flex h-7 w-7 items-center justify-center rounded-[9px] sm:h-8 sm:w-8 sm:rounded-[10px] bg-white text-zinc-950 shadow-[0_1px_3px_rgba(0,0,0,0.25)] ring-1 ring-zinc-200 transition-all duration-300 ease-out dark:ring-zinc-950"
         >
           <svg
             viewBox={viewBox}
             aria-hidden="true"
-            className="h-[18px] w-[18px]"
+            className="h-4 w-4 sm:h-[18px] sm:w-[18px]"
             fill="currentColor"
           >
             {paths.map((d, j) => (
@@ -177,20 +176,28 @@ function AnimatedName() {
   return (
     <h1
       aria-label={NAME}
-      className="text-3xl font-bold font-mono tracking-tight"
+      className="font-mono text-[26px] font-bold leading-tight tracking-tight sm:text-3xl"
     >
-      {NAME.split("").map((char, i) => (
-        <motion.span
-          key={i}
-          aria-hidden="true"
-          initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ delay: 0.15 + i * 0.03, duration: 0.4, ease: "easeOut" }}
-          className="inline-block whitespace-pre"
-        >
-          {char}
-        </motion.span>
-      ))}
+      {/* Letters animate one by one; each word stays together so lines break between words */}
+      {NAME.split(" ").map((word, w, words) => {
+        const offset = words.slice(0, w).join(" ").length + (w > 0 ? 1 : 0);
+        return (
+          <span key={w} aria-hidden="true" className="inline-block whitespace-nowrap">
+            {word.split("").map((char, i) => (
+              <motion.span
+                key={i}
+                initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ delay: 0.15 + (offset + i) * 0.03, duration: 0.4, ease: "easeOut" }}
+                className="inline-block"
+              >
+                {char}
+              </motion.span>
+            ))}
+            {w < words.length - 1 && <span className="inline-block w-[0.6ch]" />}
+          </span>
+        );
+      })}
     </h1>
   );
 }
@@ -210,8 +217,6 @@ const rise: Variants = {
 };
 
 export default function HeroAbout() {
-  const [imageError, setImageError] = useState(false);
-
   return (
     <MotionConfig reducedMotion="user">
       <motion.section
@@ -219,39 +224,42 @@ export default function HeroAbout() {
         variants={stagger}
         initial="hidden"
         animate="show"
-        className="flex flex-col md:flex-row gap-8 items-start justify-between pb-12 border-b border-zinc-100 dark:border-zinc-900"
+        className="grid grid-cols-1 gap-y-5 border-b border-zinc-100 pb-12 lg:grid-cols-[260px_1fr] lg:items-start lg:gap-x-10 lg:gap-y-4 xl:grid-cols-[300px_1fr] dark:border-zinc-900"
       >
-        {/* Profile photo */}
+        {/* Profile photo: black-and-white dithered cutout (white dots in dark mode) */}
         <motion.div
           variants={rise}
-          className="relative group w-44 h-56 md:w-48 md:h-60 shrink-0 overflow-hidden rounded-xl bg-zinc-100 ring-1 ring-zinc-200 transition-[box-shadow] duration-300 hover:ring-zinc-300 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:ring-zinc-700 cursor-pointer"
+          role="img"
+          aria-label="Ian Carlo G. Ventura"
+          className="col-start-1 row-start-1 w-[min(78vw,300px)] justify-self-center select-none lg:row-span-2 lg:mt-[42px] lg:w-full lg:self-start"
         >
-          {imageError ? (
-            <div
-              role="img"
-              aria-label="Ian Carlo G. Ventura — photo unavailable"
-              className="absolute inset-0 flex items-center justify-center font-mono text-xs text-zinc-400"
-            >
-              [Ian Carlo Photo]
-            </div>
-          ) : (
-            <Image
-              src="/carlo.png"
-              alt="Ian Carlo G. Ventura"
-              fill
-              sizes="(min-width: 768px) 192px, 176px"
-              loading="eager"
-              fetchPriority="high"
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-active:scale-105"
-              onError={() => setImageError(true)}
-            />
-          )}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/carlo-dither-light-1x.png"
+            srcSet="/carlo-dither-light-1x.png 1x, /carlo-dither-light.png 2x, /carlo-dither-light-3x.png 3x"
+            alt=""
+            width={300}
+            height={286}
+            draggable={false}
+            fetchPriority="high"
+            className="h-auto w-full dark:hidden"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/carlo-dither-dark-1x.png"
+            srcSet="/carlo-dither-dark-1x.png 1x, /carlo-dither-dark.png 2x, /carlo-dither-dark-3x.png 3x"
+            alt=""
+            width={300}
+            height={286}
+            draggable={false}
+            className="hidden h-auto w-full dark:block"
+          />
         </motion.div>
 
-        {/* About content */}
-        <motion.div variants={stagger} className="flex-1 space-y-4">
+        {/* Header: badge + name */}
+        <motion.div variants={stagger} className="col-start-1 row-start-2 min-w-0 space-y-3 lg:col-start-2 lg:row-start-1 lg:space-y-4">
           <motion.div variants={rise}>
-            <div className="glow-border inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-100 px-2.5 py-1 font-mono text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+            <div className="glow-border inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-100 px-2 py-1 font-mono text-[10px] text-zinc-600 sm:px-2.5 sm:text-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
               <span aria-hidden="true" className="relative flex h-2 w-2">
                 <span className="status-pulse absolute inset-0 rounded-full bg-zinc-900 dark:bg-zinc-100" />
                 <span className="relative h-2 w-2 rounded-full bg-zinc-900 dark:bg-zinc-100" />
@@ -263,10 +271,14 @@ export default function HeroAbout() {
           <motion.div variants={rise}>
             <AnimatedName />
           </motion.div>
+        </motion.div>
+
+        {/* Body: bio, links, details (full width on mobile, right column on desktop) */}
+        <motion.div variants={stagger} className="col-start-1 row-start-3 space-y-4 lg:col-start-2 lg:row-start-2">
 
           <motion.p
             variants={rise}
-            className="text-[15px] leading-[2.4] text-zinc-600 dark:text-zinc-400"
+            className="text-[14px] leading-[2.15] text-zinc-600 max-[370px]:text-[13px] sm:text-[15px] sm:leading-[2.4] dark:text-zinc-400"
           >
             I&apos;m a full-stack developer who builds complete web apps end to end, from
             database to interface, mostly with <TechPill name="Next.js" />{" "}
@@ -275,10 +287,10 @@ export default function HeroAbout() {
 
           <motion.p
             variants={rise}
-            className="text-[15px] leading-[2.4] text-zinc-600 dark:text-zinc-400"
+            className="text-[14px] leading-[2.15] text-zinc-600 max-[370px]:text-[13px] sm:text-[15px] sm:leading-[2.4] dark:text-zinc-400"
           >
             Lately I&apos;ve been building with AI <AiStack />: LLM features, assistants
-            and automations inside real products. Currently working on{" "}
+            and automations in real products. Currently working on{" "}
             <Pill icon={<Rocket className="h-3.5 w-3.5" />}>
               <RotatingWord />
             </Pill>

@@ -19,7 +19,7 @@ export type GallerySlide = {
   path: string;
   /** Tall full-page image: scroll down through it while the slide is shown. */
   pan?: boolean;
-  /** Seconds this slide stays on screen (default 5). */
+  /** Seconds this slide stays on screen (default 3.5). */
   seconds?: number;
 };
 
@@ -45,6 +45,8 @@ export interface ProjectItem {
   stack: string[];
   /** Shown as a large tile in the all-projects grid. */
   featured?: boolean;
+  /** Key features, shown as a checklist in the details panel. */
+  highlights?: string[];
   /** Optional "Problem → What I built → Result" lines for the detail panel. */
   caseStudy?: { problem: string; built: string; result: string };
 }
@@ -76,7 +78,7 @@ export const portfolioItems: ProjectItem[] = [
     displayUrl: "autoservice",
     // Module slideshow (sample data only, no real customer information)
     gallery: [
-      { src: "/autoservice-full.png", label: "Landing page", path: "autoservice", pan: true, seconds: 8 },
+      { src: "/autoservice-full.png", label: "Landing page", path: "autoservice", pan: true, seconds: 6 },
       { src: "/autoservice/admin-operations.png", label: "Admin · Operations view", path: "autoservice/admin" },
       { src: "/autoservice/admin-bays.png", label: "Admin · Bays & slots", path: "autoservice/admin/bays" },
       { src: "/autoservice/admin-staff.png", label: "Admin · Staff & settings", path: "autoservice/admin/staff" },
@@ -86,6 +88,13 @@ export const portfolioItems: ProjectItem[] = [
     linkType: "live",
     status: "in-progress",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Vercel"],
+    highlights: [
+      "Separate portals for admins, service advisors and customers",
+      "Job orders, mechanic dispatching and live bay scheduling",
+      "Parts forecasting and customer approvals",
+      "Rule-based prescriptive analytics in the customer portal",
+      "Email and password sign-in with Supabase Auth and cookie sessions",
+    ],
     featured: true,
   },
   {
@@ -94,11 +103,25 @@ export const portfolioItems: ProjectItem[] = [
     tag: "Academic System",
     category: "websites-apps",
     desc: "High-performance digital catalog and circulation platform utilizing NoSQL MongoDB aggregation pipelines.",
-    src: "/FELMS.png",
+    src: "/felms/admin-dashboard.png",
     link: "https://felms.onrender.com",
+    displayUrl: "felms",
+    gallery: [
+      // Other students' names, IDs and photos are blurred in these screenshots
+      { src: "/felms/sign-in.png", label: "Librarian portal · Sign in", path: "felms" },
+      { src: "/felms/admin-dashboard.png", label: "Admin · Dashboard", path: "felms/dashboard", pan: true, seconds: 6 },
+      { src: "/felms/issue-book.png", label: "Librarian · Issue a book", path: "felms/issue-book", pan: true, seconds: 6 },
+    ],
     linkType: "live",
     status: "live",
-    stack: ["MongoDB & NoSQL", "Render"],
+    stack: ["PHP", "MongoDB & NoSQL", "Render"],
+    highlights: [
+      "Admin dashboard with circulation, genre and overdue analytics",
+      "Issue and return books by ISBN and student number",
+      "Automatic penalties for overdue books",
+      "Transaction history with search, filters and Excel export",
+      "Reports built on MongoDB aggregation pipelines",
+    ],
   },
   // Console Applications
   {
@@ -113,6 +136,12 @@ export const portfolioItems: ProjectItem[] = [
     linkType: "repo",
     status: "open-source",
     stack: ["Python", "GitHub"],
+    highlights: [
+      "Published on PyPI: pip install cs50p-python-reviewer-ian",
+      "Run it from the terminal with the cs50p-review command",
+      "Reviews Python code like a study tool for CS50P learners",
+      "Final project for Harvard's CS50P course",
+    ],
   },
   // Design (UI/UX). Almost Heaven is shown first.
   {

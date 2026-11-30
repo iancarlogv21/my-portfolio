@@ -54,7 +54,7 @@ export function displayUrl(url: string) {
 
 export function StatusBadge({ status }: { status: ProjectStatus }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white/90 px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-zinc-600 backdrop-blur dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-300">
+    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200 bg-white/90 px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-zinc-600 backdrop-blur dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-300">
       <span
         aria-hidden="true"
         className={`h-1.5 w-1.5 rounded-full ${
@@ -141,7 +141,7 @@ function SinglePreview({
 
   const style = {
     "--scroll": `-${dist}px`,
-    "--dur": `${Math.min(9, Math.max(2.5, dist / 300))}s`,
+    "--dur": `${Math.min(7, Math.max(2, dist / 400))}s`,
   } as CSSProperties;
 
   return (
@@ -248,7 +248,7 @@ function GalleryPreview({ project, className = "aspect-[16/10]", grow = false }:
   const [hovered, setHovered] = useState(false);
   const paused = hovered || !inView;
   const slide = slides[index];
-  const seconds = slide?.seconds ?? 5;
+  const seconds = slide?.seconds ?? 3.5;
 
   const next = () => setIndex((i) => (i + 1) % slides.length);
 
@@ -404,8 +404,7 @@ export function ProjectCard({
       <div className={`relative ${featured ? "flex flex-1 flex-col" : ""}`}>
         <BrowserPreview
           project={project}
-          grow={featured}
-          className={featured ? "aspect-[16/10] lg:aspect-auto lg:min-h-[360px] lg:flex-1" : "aspect-[16/10]"}
+          className="aspect-[16/10]"
         />
         <span className="absolute left-3 top-12">
           <StatusBadge status={project.status} />

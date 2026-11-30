@@ -7,6 +7,7 @@ import { portfolioItems, projectCategories } from "@/data/projects";
 import MobileHeader from "@/components/MobileHeader";
 import { ProjectCard } from "@/components/ProjectCards";
 import ProjectDrawer from "@/components/ProjectDrawer";
+import { FeaturedProject } from "@/components/ProjectsSection";
 
 interface AllProjectsModalProps {
   isOpen?: boolean;
@@ -32,6 +33,10 @@ export default function AllProjectsModal({
         : portfolioItems.filter((item) => item.category === activeTab),
     [activeTab]
   );
+
+  // The highlighted project gets a large showcase above the grid
+  const featuredItem = filteredItems.find((item) => item.featured);
+  const gridItems = filteredItems.filter((item) => item !== featuredItem);
 
   if (!isOpen) return null;
 
@@ -103,10 +108,19 @@ export default function AllProjectsModal({
               No items found in this category yet.
             </div>
           ) : (
+            <div className="space-y-8">
+            {/* Highlighted project (AutoService): large showcase, same design as the homepage */}
+            {featuredItem && (
+              <FeaturedProject
+                key={featuredItem.id}
+                project={featuredItem}
+                onOpen={() => setOpenIndex(filteredItems.indexOf(featuredItem))}
+              />
+            )}
+
             <motion.div layout className="grid grid-flow-dense gap-5 sm:grid-cols-2 lg:grid-cols-3">
               <AnimatePresence mode="popLayout" initial={false}>
-                {filteredItems.map((item, i) => {
-                  const featured = Boolean(item.featured) && filteredItems.length > 2;
+                {gridItems.map((item, i) => {
                   return (
                     <motion.div
                       key={item.id}
@@ -115,18 +129,17 @@ export default function AllProjectsModal({
                       animate={{ opacity: 1, scale: 1, transition: { delay: i * 0.03 } }}
                       exit={{ opacity: 0, scale: 0.96 }}
                       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                      className={featured ? "h-full sm:col-span-2 lg:row-span-2" : "h-full"}
                     >
                       <ProjectCard
                         project={item}
-                        featured={featured}
-                        onOpen={() => setOpenIndex(i)}
+                        onOpen={() => setOpenIndex(filteredItems.indexOf(item))}
                       />
                     </motion.div>
                   );
                 })}
               </AnimatePresence>
             </motion.div>
+            </div>
           )}
 
         </div>
