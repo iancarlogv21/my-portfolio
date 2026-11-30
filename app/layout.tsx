@@ -38,9 +38,13 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
   },
   icons: {
-    icon: "/IanCarlo.png",
-    shortcut: "/IanCarlo.png",
-    apple: "/IanCarlo.png",
+    // Same black-and-white profile photo as the hero, cropped to the head
+    icon: [
+      { url: "/profile-icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/profile-icon.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/profile-icon-48.png",
+    apple: "/profile-icon.png",
   },
 };
 
