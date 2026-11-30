@@ -248,45 +248,6 @@ export default function CommunitySidebarWidget() {
   );
 }
 
-/* ---------- mobile header button ---------- */
-
-/** Compact "avatars + count" pill for the mobile top bar; opens the chat sheet. */
-export function CommunityMobileButton() {
-  const { enabled, viewers, count, toggle } = useContext(CommunityContext);
-  if (!enabled) return null;
-
-  return (
-    <MotionConfig reducedMotion="user">
-      <button
-        type="button"
-        onClick={toggle}
-        aria-label={`Open community chat, ${count} ${count === 1 ? "person" : "people"} viewing now`}
-        className="flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 pl-1.5 pr-2.5 text-zinc-700 active:scale-95 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-      >
-        <span className="flex -space-x-1.5">
-          <AnimatePresence initial={false}>
-            {viewers.slice(0, 2).map((v) => (
-              <motion.span
-                key={v.key}
-                initial={{ opacity: 0, scale: 0.4 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.4 }}
-                className="rounded-full ring-2 ring-zinc-50 dark:ring-zinc-900"
-              >
-                <Avatar seed={v.seed} size={20} />
-              </motion.span>
-            ))}
-          </AnimatePresence>
-        </span>
-        <span className="font-mono text-[11px]">
-          <RollingCount value={count} />
-        </span>
-        <MessagesSquare aria-hidden="true" className="h-3.5 w-3.5" />
-      </button>
-    </MotionConfig>
-  );
-}
-
 /* ---------- chat panel ---------- */
 
 function ChatPanel({
