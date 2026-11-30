@@ -13,6 +13,7 @@ import {
   Mail
 } from "lucide-react";
 import { playSound } from "@/utils/sound";
+import CommunityChat from "./CommunityChat";
 
 interface SidebarProps {
   isDarkMode: boolean;
@@ -175,6 +176,11 @@ export default function Sidebar({
             );
           })}
         </nav>
+      </div>
+
+      {/* Live viewers + community chat (hidden until Supabase is configured) */}
+      <div className="mt-auto pb-4 pt-6">
+        <CommunityChat />
       </div>
 
       {/* Footer Controls */}
