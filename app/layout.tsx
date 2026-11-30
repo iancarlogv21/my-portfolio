@@ -1,6 +1,7 @@
 // app/layout.tsx
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
@@ -63,6 +64,8 @@ export default function RootLayout({
         {children}
         {/* Real-visitor performance metrics (Vercel Speed Insights) */}
         <SpeedInsights />
+        {/* Visitor analytics (Vercel Web Analytics): visits, countries, referrers */}
+        <Analytics />
       </body>
     </html>
   );
