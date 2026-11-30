@@ -21,6 +21,7 @@ import {
   BODY_MAX,
   NICK_MAX,
   NICK_MIN,
+  avatarIndex,
   avatarUri,
   cleanNickname,
   getSupabase,
@@ -29,22 +30,25 @@ import {
   randomSeed,
   saveProfile,
   timeAgo,
+  uniqueAvatarIndexes,
   type ChatMessage,
   type Profile,
 } from "@/lib/community";
 
-type Viewer = { key: string; nickname: string; seed: string };
+// `look` is the avatar picked for this viewer, unique among everyone online
+type Viewer = { key: string; nickname: string; seed: string; look: number };
 type Typist = { nickname: string; seed: string; until: number };
 
 const HISTORY = 60;
 const GROUP_GAP_MS = 5 * 60 * 1000;
 const ease = [0.22, 1, 0.36, 1] as const;
 
-function Avatar({ seed, size = 28, className = "" }: { seed: string; size?: number; className?: string }) {
+// Black-and-white person avatar; `look` overrides the seed's default (used for viewers)
+function Avatar({ seed, look, size = 28, className = "" }: { seed: string; look?: number; size?: number; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={avatarUri(seed)}
+      src={avatarUri(look ?? avatarIndex(seed))}
       alt=""
       width={size}
       height={size}
@@ -86,13 +90,16 @@ function usePresence(profile: Profile | null) {
     channel
       .on("presence", { event: "sync" }, () => {
         const state = channel.presenceState<{ nickname: string; seed: string }>();
-        setViewers(
-          Object.entries(state).map(([key, metas]) => ({
-            key,
-            nickname: metas[0]?.nickname ?? "Visitor",
-            seed: metas[0]?.seed ?? key,
-          }))
-        );
+        // One entry per person (the same visitor in several tabs counts once),
+        // sorted so every visitor's screen hands out the same avatars
+        const people = new Map<string, { key: string; nickname: string; seed: string }>();
+        for (const [key, metas] of Object.entries(state)) {
+          const seed = metas[0]?.seed ?? key;
+          if (!people.has(seed)) people.set(seed, { key, nickname: metas[0]?.nickname ?? "Visitor", seed });
+        }
+        const list = [...people.values()].sort((a, b) => a.seed.localeCompare(b.seed));
+        const looks = uniqueAvatarIndexes(list.map((p) => p.seed));
+        setViewers(list.map((p) => ({ ...p, look: looks.get(p.seed) ?? avatarIndex(p.seed) })));
       })
       .subscribe(async (status) => {
         if (status === "SUBSCRIBED") await channel.track(loadProfile());
@@ -213,9 +220,9 @@ export default function CommunitySidebarWidget() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.4 }}
                   transition={{ type: "spring", stiffness: 420, damping: 26 }}
-                  className="rounded-full ring-2 ring-white dark:ring-zinc-950"
+                  className="rounded-full"
                 >
-                  <Avatar seed={v.seed} size={24} />
+                  <Avatar seed={v.seed} look={v.look} size={24} />
                 </motion.span>
               ))}
             </AnimatePresence>
@@ -513,8 +520,8 @@ function ChatPanel({
                 <div className="flex items-center gap-3">
                   <div className="hidden -space-x-1.5 sm:flex">
                     {viewers.slice(0, 4).map((v) => (
-                      <span key={v.key} title={v.nickname} className="rounded-full ring-2 ring-white dark:ring-zinc-950">
-                        <Avatar seed={v.seed} size={24} />
+                      <span key={v.key} title={v.nickname} className="rounded-full">
+                        <Avatar seed={v.seed} look={v.look} size={24} />
                       </span>
                     ))}
                   </div>
@@ -613,7 +620,7 @@ function ChatPanel({
                       >
                         <div className="flex -space-x-1.5">
                           {typingList.slice(0, 3).map((t) => (
-                            <span key={t.seed} className="rounded-full ring-2 ring-white dark:ring-zinc-950">
+                            <span key={t.seed} className="rounded-full">
                               <Avatar seed={t.seed} size={20} />
                             </span>
                           ))}

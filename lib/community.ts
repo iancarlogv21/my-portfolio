@@ -34,93 +34,138 @@ export function getSupabase() {
 }
 
 /* ---------- Avatars ---------- */
-// Original monochrome characters drawn from a seed: same seed, same face.
+// Original black-and-white people: men and women with different hair, glasses,
+// beards, earrings and shirts. A seed always gives the same person.
 
-function rng(seed: string) {
-  let h = 1779033703 ^ seed.length;
-  for (let i = 0; i < seed.length; i++) {
-    h = Math.imul(h ^ seed.charCodeAt(i), 3432918353);
-    h = (h << 13) | (h >>> 19);
+function hash(seed: string) {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
+  h = Math.imul(h ^ (h >>> 15), 2246822507);
+  h = Math.imul(h ^ (h >>> 13), 3266489909);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
+const INK = "#18181b";
+
+// Hair drawn behind the head (long styles), then in front of it
+const HAIRS: { male: boolean; back?: string; front: string }[] = [
+  // men
+  { male: true, front: `<path d="M20.5 29 q-1-15 11.5-15 q12.5 0 11.5 15 q-3-8 -11.5-8 q-8.5 0 -11.5 8z"/>` },
+  { male: true, front: `<path d="M20.5 30 q-2-16 13-16 q11 1 10 13 q-6-7 -16-5 q-5 2 -7 8z"/>` },
+  { male: true, front: `<g><circle cx="22.5" cy="23" r="4.5"/><circle cx="27" cy="18.5" r="5"/><circle cx="32.5" cy="17" r="5"/><circle cx="38" cy="18.5" r="5"/><circle cx="42" cy="23" r="4.5"/></g>` },
+  { male: true, front: `<path d="M20.5 28 l1-10 l4 4 l2.5-8 l3.5 6 l3-7 l3 7 l3.5-5 l1 13 q-5-6 -11-6 q-6 0 -11 6z"/>` },
+  { male: true, front: `<path d="M21.5 25.5 q1.5-9.5 10.5-9.5 q9 0 10.5 9.5 q-4.5-3.5 -10.5-3.5 q-6 0 -10.5 3.5z"/>` },
+  { male: true, front: `<path d="M19.5 26 q0-14 12.5-14 q12.5 0 12.5 14z"/><rect x="19" y="22.5" width="26" height="5" rx="2.5" fill="#71717a"/>` },
+  // women
+  { male: false, back: `<path d="M19 30 q-1-16 13-16 q14 0 13 16 v21 h-26z"/>`, front: `<path d="M20.5 28 q2-12 11.5-12 q9.5 0 11.5 12 q-4-6 -11.5-6 q-7.5 0 -11.5 6z"/>` },
+  { male: false, back: `<path d="M18 34 q-2-20 14-20 q16 0 14 20 q-1 5 -6 5 v-9 h-16 v9 q-5 0 -6-5z"/>`, front: `<path d="M20.5 29 q3-13 13.5-12 q9 1 9.5 11 q-9-5 -23 1z"/>` },
+  { male: false, back: `<ellipse cx="44.5" cy="33" rx="4" ry="9.5"/>`, front: `<path d="M20.5 28 q1-12 11.5-12 q10.5 0 11.5 12 q-4.5-6.5 -11.5-6.5 q-7 0 -11.5 6.5z"/>` },
+  { male: false, back: `<circle cx="32" cy="12.5" r="6"/>`, front: `<path d="M20.5 28 q1-12 11.5-12 q10.5 0 11.5 12 q-4.5-6.5 -11.5-6.5 q-7 0 -11.5 6.5z"/>` },
+  { male: false, back: `<path d="M18 30 q-2-17 14-17 q16 0 14 17 q3 6 -1 12 q2 6 -3 10 h-20 q-5-4 -3-10 q-4-6 -1-12z"/>`, front: `<path d="M20.5 28.5 q2-12.5 11.5-12.5 q9.5 0 11.5 12.5 q-6-2.5 -11.5-9 q-5.5 6.5 -11.5 9z"/>` },
+  { male: false, front: `<path d="M20.5 31 q-2.5-17 12.5-17 q12.5 1 11 14 q-4-5.5 -9-5.5 q-6 0 -10 4 q-3 1.5 -4.5 4.5z"/>` },
+];
+
+// 0 none, 1 round glasses, 2 sunglasses, 3 beard (men) / earrings (women)
+function extra(kind: number, male: boolean, skin: string) {
+  if (kind === 1)
+    return `<g fill="none" stroke="${INK}" stroke-width="1.4"><circle cx="27.5" cy="31" r="3.3"/><circle cx="36.5" cy="31" r="3.3"/><path d="M30.8 31 h2.4"/></g>`;
+  if (kind === 2)
+    return `<g stroke="${INK}" stroke-width="1.4"><rect x="23.8" y="28.4" width="7.2" height="5.2" rx="1.2" fill="${INK}"/><rect x="33" y="28.4" width="7.2" height="5.2" rx="1.2" fill="${INK}"/><path d="M31 30.5 h2"/></g>`;
+  if (kind === 3 && male)
+    return `<path d="M21 31 q0 13 11 13 q11 0 11-13 q-2 6 -5 6 q-3-2 -6-2 q-3 0 -6 2 q-3 0 -5-6z" fill="${INK}"/><path d="M29.5 39.2 q2.5 1.4 5 0" stroke="${skin}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+  if (kind === 3) return `<circle cx="20.3" cy="35" r="1.6" fill="${INK}"/><circle cx="43.7" cy="35" r="1.6" fill="${INK}"/>`;
+  return "";
+}
+
+const HAIR_COUNT = HAIRS.length; // 12
+const EXTRA_COUNT = 4;
+const MOUTH_COUNT = 3;
+const SHIRT_COUNT = 3;
+const BG_COUNT = 3;
+const LOOKS = HAIR_COUNT * EXTRA_COUNT;
+/** Number of different people the generator can draw. */
+export const AVATAR_VARIANTS = LOOKS * MOUTH_COUNT * SHIRT_COUNT * BG_COUNT;
+
+/** The default look for a seed (an index into AVATAR_VARIANTS). */
+export function avatarIndex(seed: string) {
+  return hash(seed) % AVATAR_VARIANTS;
+}
+
+/**
+ * Give every seed in the list its own avatar, so no two people online look the same.
+ * Each person keeps their default look unless someone earlier in the list already has
+ * that hair + glasses/beard combination; then they move to the next free one.
+ */
+export function uniqueAvatarIndexes(seeds: string[]) {
+  const taken = new Set<number>();
+  const takenLooks = new Set<number>();
+  const result = new Map<string, number>();
+  for (const seed of seeds) {
+    if (result.has(seed)) continue;
+    const start = avatarIndex(seed);
+    let index = start;
+    for (let step = 0; step < AVATAR_VARIANTS; step++) {
+      const candidate = (start + step) % AVATAR_VARIANTS;
+      if (taken.has(candidate)) continue;
+      if (takenLooks.size < LOOKS && takenLooks.has(candidate % LOOKS)) continue;
+      index = candidate;
+      break;
+    }
+    taken.add(index);
+    takenLooks.add(index % LOOKS);
+    result.set(seed, index);
   }
-  return () => {
-    h = Math.imul(h ^ (h >>> 16), 2246822507);
-    h = Math.imul(h ^ (h >>> 13), 3266489909);
-    h ^= h >>> 16;
-    return (h >>> 0) / 4294967296;
-  };
+  return result;
 }
 
-const avatarCache = new Map<string, string>();
+export function avatarSvg(index: number) {
+  let n = index % AVATAR_VARIANTS;
+  const hairI = n % HAIR_COUNT;
+  n = Math.floor(n / HAIR_COUNT);
+  const extraI = n % EXTRA_COUNT;
+  n = Math.floor(n / EXTRA_COUNT);
+  const mouthI = n % MOUTH_COUNT;
+  n = Math.floor(n / MOUTH_COUNT);
+  const shirtI = n % SHIRT_COUNT;
+  n = Math.floor(n / SHIRT_COUNT);
+  const bgI = n % BG_COUNT;
 
-export function avatarSvg(seed: string) {
-  const r = rng(seed);
-  const pick = <T,>(list: T[]) => list[Math.floor(r() * list.length)];
+  const hair = HAIRS[hairI];
+  const bg = ["#f4f4f5", "#e4e4e7", "#a1a1aa"][bgI];
+  const skin = "#ffffff";
+  const shirt = ["#18181b", "#71717a", "#fafafa"][shirtI];
+  const mouth = [
+    `<path d="M29 36.5 q3 2.6 6 0" stroke="${INK}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`,
+    `<path d="M28.5 36 q3.5 4 7 0z" fill="${INK}"/>`,
+    `<path d="M29.5 37 h5" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/>`,
+  ][mouthI];
+  const neckline =
+    shirtI === 2
+      ? `<path d="M28 49 l4 5 l4-5" stroke="${INK}" stroke-width="1.4" fill="none" stroke-linejoin="round"/>`
+      : "";
 
-  // 1 in 4 characters are inverted (dark face, light features)
-  const dark = r() < 0.25;
-  const bg = dark ? pick(["#18181b", "#27272a", "#3f3f46"]) : pick(["#f4f4f5", "#e4e4e7", "#d4d4d8", "#fafafa"]);
-  const ink = dark ? "#fafafa" : "#18181b";
-  const soft = dark ? "#71717a" : "#a1a1aa";
-
-  const tilt = Math.round((r() - 0.5) * 16);
-  const dx = Math.round((r() - 0.5) * 6);
-  const dy = Math.round((r() - 0.5) * 4);
-  const gap = 9 + Math.floor(r() * 4);
-
-  const eyes = pick([
-    // dots
-    `<circle cx="${32 - gap}" cy="29" r="3.2" fill="${ink}"/><circle cx="${32 + gap}" cy="29" r="3.2" fill="${ink}"/>`,
-    // tall ovals
-    `<ellipse cx="${32 - gap}" cy="29" rx="2.4" ry="4" fill="${ink}"/><ellipse cx="${32 + gap}" cy="29" rx="2.4" ry="4" fill="${ink}"/>`,
-    // happy arcs
-    `<path d="M${29 - gap} 30 q3 -5 6 0 M${29 + gap} 30 q3 -5 6 0" stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
-    // wink
-    `<circle cx="${32 - gap}" cy="29" r="3.2" fill="${ink}"/><path d="M${29 + gap} 29 h6" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`,
-    // square pixels
-    `<rect x="${29 - gap}" y="26" width="6" height="6" rx="1.2" fill="${ink}"/><rect x="${29 + gap}" y="26" width="6" height="6" rx="1.2" fill="${ink}"/>`,
-    // sleepy lines
-    `<path d="M${29 - gap} 29 h6 M${29 + gap} 29 h6" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`,
-  ]);
-
-  const mouth = pick([
-    `<path d="M26 40 q6 6 12 0" stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
-    `<path d="M27 41 h10" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`,
-    `<circle cx="32" cy="41" r="2.8" fill="${ink}"/>`,
-    `<path d="M25 39 q7 9 14 0 z" fill="${ink}"/>`,
-    `<path d="M27 42 q2.5 -3 5 0 q2.5 3 5 0" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
-  ]);
-
-  const extra = pick([
-    "",
-    "",
-    // glasses
-    `<g stroke="${ink}" stroke-width="1.8" fill="none"><circle cx="${32 - gap}" cy="29" r="6"/><circle cx="${32 + gap}" cy="29" r="6"/><path d="M${38 - gap} 29 h${2 * gap - 12}"/></g>`,
-    // blush
-    `<circle cx="${30 - gap - 2}" cy="37" r="2.6" fill="${soft}" opacity=".6"/><circle cx="${34 + gap + 2}" cy="37" r="2.6" fill="${soft}" opacity=".6"/>`,
-    // antenna
-    `<path d="M32 18 v-5" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/><circle cx="32" cy="12" r="2.2" fill="${ink}"/>`,
-    // brows
-    `<path d="M${28 - gap} 21 l6 -1.5 M${30 + gap} 19.5 l6 1.5" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`,
-    // freckles
-    `<g fill="${soft}"><circle cx="${29 - gap}" cy="36" r="1"/><circle cx="${32 - gap}" cy="37.5" r="1"/><circle cx="${32 + gap}" cy="37.5" r="1"/><circle cx="${35 + gap}" cy="36" r="1"/></g>`,
-  ]);
-
-  // Subtle "hair" or ring shape behind the face
-  const top = pick([
-    "",
-    `<path d="M14 22 q18 -18 36 0" stroke="${soft}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-    `<circle cx="32" cy="32" r="27" stroke="${soft}" stroke-width="1.5" fill="none" stroke-dasharray="2 4"/>`,
-  ]);
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="${bg}"/>${top}<g transform="translate(${dx} ${dy}) rotate(${tilt} 32 32) translate(32 34) scale(1.3) translate(-32 -34)">${extra}${eyes}${mouth}</g></svg>`;
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><clipPath id="c"><circle cx="32" cy="32" r="32"/></clipPath><g clip-path="url(#c)"><rect width="64" height="64" fill="${bg}"/><g transform="translate(32 36) scale(1.22) translate(-32 -34)">` +
+    `<g fill="${INK}">${hair.back ?? ""}</g>` +
+    `<path d="M8 66 q0-17 24-18 q24 1 24 18z" fill="${shirt}" stroke="${INK}" stroke-width="1.5"/>` +
+    `<rect x="28" y="39" width="8" height="10" rx="3" fill="${skin}" stroke="${INK}" stroke-width="1.5"/>` +
+    neckline +
+    `<ellipse cx="32" cy="30.5" rx="11.5" ry="12.5" fill="${skin}" stroke="${INK}" stroke-width="1.5"/>` +
+    `<circle cx="27.5" cy="31" r="1.4" fill="${INK}"/><circle cx="36.5" cy="31" r="1.4" fill="${INK}"/>` +
+    mouth +
+    extra(extraI, hair.male, skin) +
+    `<g fill="${INK}">${hair.front}</g></g></g></svg>`
+  );
 }
 
-/** Data URI for an avatar (cached per seed). */
-export function avatarUri(seed: string) {
-  let uri = avatarCache.get(seed);
+const avatarCache = new Map<number, string>();
+
+/** Data URI for an avatar look (cached). */
+export function avatarUri(index: number) {
+  let uri = avatarCache.get(index);
   if (!uri) {
-    uri = `data:image/svg+xml;utf8,${encodeURIComponent(avatarSvg(seed))}`;
-    avatarCache.set(seed, uri);
+    uri = `data:image/svg+xml;utf8,${encodeURIComponent(avatarSvg(index))}`;
+    avatarCache.set(index, uri);
   }
   return uri;
 }
