@@ -11,7 +11,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
-import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { AnimatePresence, motion, useInView, useMotionValue, useSpring } from "framer-motion";
 import { ArrowUpRight, Lock, MousePointer2 } from "lucide-react";
 import TechIcon from "./TechIcon";
 import { getTech } from "@/data/tech-stack";
@@ -35,6 +35,16 @@ export function useMediaQuery(query: string) {
 export function hostname(url: string) {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+/** Domain plus path, e.g. "iancarlo.my.canva.site/zol-esports". */
+export function displayUrl(url: string) {
+  try {
+    const u = new URL(url);
+    return (u.hostname.replace(/^www\./, "") + u.pathname).replace(/\/$/, "");
   } catch {
     return url;
   }
@@ -85,15 +95,18 @@ export function StackLogos({ stack, max = 5 }: { stack: string[]; max?: number }
  * Screenshot inside a mini browser window. Tall screenshots glide down on hover
  * (desktop) or when scrolled into view (touch).
  */
-export function BrowserPreview({
+function SinglePreview({
   project,
   className = "aspect-[16/10]",
   autoOnTouch = true,
+  autoPlay = true,
   grow = false,
 }: {
   project: ProjectItem;
   className?: string;
   autoOnTouch?: boolean;
+  /** Scroll the preview automatically on every device while in view. */
+  autoPlay?: boolean;
   /** Stretch to fill a flex parent (used by the large featured tile). */
   grow?: boolean;
 }) {
@@ -146,7 +159,10 @@ export function BrowserPreview({
         </span>
         <span className="mx-auto flex min-w-0 max-w-[75%] items-center gap-1.5 rounded-md bg-zinc-100 px-2.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
           <Lock aria-hidden="true" className="h-2.5 w-2.5 shrink-0" />
-          <span className="truncate">{hostname(project.link)}</span>
+          {/* RTL truncation: if it doesn't fit, cut the start so the unique path stays visible */}
+          <span className="min-w-0 truncate [direction:rtl]">
+            <bdi dir="ltr">{project.displayUrl ?? displayUrl(project.link)}</bdi>
+          </span>
         </span>
         <span aria-hidden="true" className="w-[30px]" />
       </div>
@@ -155,7 +171,7 @@ export function BrowserPreview({
       <div
         ref={frameRef}
         style={style}
-        data-auto={autoOnTouch && isTouch && inView && dist > 0 ? "true" : "false"}
+        data-auto={(autoPlay || (autoOnTouch && isTouch)) && inView && dist > 0 ? "true" : "false"}
         className={`preview-frame relative overflow-hidden ${fit ? "bg-zinc-50 dark:bg-zinc-950" : ""} ${className}`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -174,9 +190,154 @@ export function BrowserPreview({
         {dist > 0 && (
           <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-zinc-900/75 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-white backdrop-blur transition-opacity duration-300 [.preview-host:hover_&]:opacity-0">
             <MousePointer2 aria-hidden="true" className="h-2.5 w-2.5" />
-            {isTouch ? "auto preview" : "hover to scroll"}
+            {autoPlay || isTouch ? "auto preview" : "hover to scroll"}
           </span>
         )}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- module slideshow preview ---------- */
+
+type PreviewProps = {
+  project: ProjectItem;
+  className?: string;
+  autoOnTouch?: boolean;
+  /** Scroll / play the preview automatically while in view. */
+  autoPlay?: boolean;
+  /** Stretch to fill a flex parent (used by the large featured tile). */
+  grow?: boolean;
+};
+
+/** Browser frame: a module slideshow when the project has a gallery, otherwise one screenshot. */
+export function BrowserPreview(props: PreviewProps) {
+  return props.project.gallery?.length ? <GalleryPreview {...props} /> : <SinglePreview {...props} />;
+}
+
+function BrowserChrome({ address }: { address: string }) {
+  return (
+    <div className="flex items-center gap-2 border-b border-zinc-200 bg-white px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900">
+      <span aria-hidden="true" className="flex gap-1">
+        <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+        <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+        <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+      </span>
+      <span className="mx-auto flex min-w-0 max-w-[75%] items-center gap-1.5 rounded-md bg-zinc-100 px-2.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+        <Lock aria-hidden="true" className="h-2.5 w-2.5 shrink-0" />
+        <span className="min-w-0 truncate [direction:rtl]">
+          <bdi dir="ltr">{address}</bdi>
+        </span>
+      </span>
+      <span aria-hidden="true" className="w-[30px]" />
+    </div>
+  );
+}
+
+/**
+ * Story-style slideshow of app modules: segmented progress bar, crossfade with a
+ * slow zoom (tall slides scroll down instead), module label and per-slide address.
+ * Advances when the active progress segment finishes, so pausing (hover, off-screen)
+ * pauses everything together.
+ */
+function GalleryPreview({ project, className = "aspect-[16/10]", grow = false }: PreviewProps) {
+  const slides = project.gallery ?? [];
+  const frameRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(frameRef, { amount: 0.4 });
+  const [index, setIndex] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const paused = hovered || !inView;
+  const slide = slides[index];
+  const seconds = slide?.seconds ?? 5;
+
+  const next = () => setIndex((i) => (i + 1) % slides.length);
+
+  return (
+    <div
+      className={`overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 ${
+        grow ? "flex flex-1 flex-col" : ""
+      }`}
+    >
+      <BrowserChrome address={slide?.path ?? project.displayUrl ?? displayUrl(project.link)} />
+
+      <div
+        ref={frameRef}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        data-paused={paused ? "true" : "false"}
+        style={{ "--slide-dur": `${seconds}s` } as CSSProperties}
+        className={`gallery-frame relative overflow-hidden bg-zinc-50 dark:bg-zinc-950 ${className}`}
+      >
+        {/* Slides */}
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={index}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={slide.src}
+              alt={`${project.title}: ${slide.label}`}
+              draggable={false}
+              className={
+                slide.pan
+                  ? "gallery-pan absolute inset-x-0 top-0 h-auto w-full"
+                  : "gallery-zoom h-full w-full object-cover object-top"
+              }
+            />
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Invisible timer: its CSS animation lasts one slide and pauses with the frame */}
+        <span
+          key={`timer-${index}`}
+          aria-hidden="true"
+          onAnimationEnd={next}
+          className="seg-fill pointer-events-none absolute left-0 top-0 h-px opacity-0"
+        />
+
+        {/* Caption bar: role + module name, and position dots (display only) */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-3 bg-gradient-to-t from-black/70 via-black/35 to-transparent px-3 pb-2.5 pt-10">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={slide.label}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="min-w-0"
+            >
+              {(() => {
+                const [role, screen] = slide.label.includes(" · ")
+                  ? slide.label.split(" · ")
+                  : ["", slide.label];
+                return (
+                  <>
+                    {role && (
+                      <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/65">{role}</p>
+                    )}
+                    <p className="truncate text-[13px] font-semibold leading-tight text-white">{screen}</p>
+                  </>
+                );
+              })()}
+            </motion.div>
+          </AnimatePresence>
+
+          <div aria-hidden="true" className="flex shrink-0 items-center gap-1 pb-1">
+            {slides.map((s, i) => (
+              <span
+                key={s.src}
+                className={`h-1.5 rounded-full transition-all duration-500 ${
+                  i === index ? "w-4 bg-white" : "w-1.5 bg-white/45"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

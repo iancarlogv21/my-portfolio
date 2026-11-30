@@ -98,7 +98,7 @@ interface WhatIDoProps {
 }
 
 export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
-  const [openId, setOpenId] = useState<string | null>("ai");
+  const [openId, setOpenId] = useState<string | null>(null);
 
   return (
     <MotionConfig reducedMotion="user">

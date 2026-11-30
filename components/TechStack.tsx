@@ -31,7 +31,7 @@ export default function TechStack({ onOpenAllTech }: TechStackProps) {
   return (
     <section id="tech-stack" className="space-y-6">
       <div className="flex items-center justify-between">
-        <SectionLabel index="04">stack</SectionLabel>
+        <SectionLabel index="03">stack</SectionLabel>
         {onOpenAllTech && (
           <button
             onClick={() => {

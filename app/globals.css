@@ -224,16 +224,85 @@ aside {
   will-change: transform;
 }
 
-.preview-host:hover .preview-img,
-.preview-frame[data-auto="true"] .preview-img {
+/* Hover (previews that aren't auto-playing) */
+.preview-host:hover .preview-frame:not([data-auto="true"]) .preview-img {
   transform: translateY(var(--scroll, 0px));
   transition-duration: var(--dur, 4s);
   transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .preview-img {
-    transition: none !important;
-    transform: none !important;
+/* Auto-preview: scroll down to the bottom, pause, back up, repeat */
+@keyframes preview-pan {
+  0%,
+  12% {
+    transform: translateY(0);
   }
+  50%,
+  62% {
+    transform: translateY(var(--scroll, 0px));
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.preview-frame[data-auto="true"] .preview-img {
+  animation: preview-pan calc(var(--dur, 4s) * 2.6) cubic-bezier(0.45, 0, 0.55, 1) 0.4s infinite;
+}
+
+/* Note: the slow auto-preview intentionally keeps running even when the OS asks
+   for reduced motion (e.g. Windows "Animation effects" off), so project previews
+   work on every device. */
+
+/* ---------- Module slideshow (AutoService preview) ---------- */
+.gallery-frame {
+  container-type: size;
+}
+
+@keyframes seg-fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.seg-fill {
+  animation: seg-fill var(--slide-dur, 5s) linear forwards;
+}
+
+@keyframes gallery-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.gallery-zoom {
+  transform-origin: 50% 0%;
+  animation: gallery-zoom var(--slide-dur, 5s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Tall slide: hold at the top, then scroll to the bottom */
+@keyframes gallery-pan {
+  0%,
+  12% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(calc(-100% + 100cqh));
+  }
+}
+
+.gallery-pan {
+  animation: gallery-pan var(--slide-dur, 8s) cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+.gallery-frame[data-paused="true"] .seg-fill,
+.gallery-frame[data-paused="true"] .gallery-zoom,
+.gallery-frame[data-paused="true"] .gallery-pan {
+  animation-play-state: paused;
 }

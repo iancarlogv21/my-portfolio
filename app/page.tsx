@@ -319,26 +319,32 @@ export default function PortfolioPage() {
       {/* Main Content Area */}
       <div className="relative z-10 flex-1 flex justify-center overflow-x-hidden w-full">
         <main className="w-full max-w-4xl px-4 md:px-12 py-8 md:py-16 space-y-16 md:space-y-24">
-          <div id="about" className="space-y-12 md:space-y-16">
+          {/* Hero */}
+          <div id="about">
             <HeroAbout />
-            <WhatIDo
-              onOpenProjects={(category: string) => {
-                handleCloseAllModals();
-                setProjectModalTab(category);
-                setIsAllProjectsOpen(true);
-              }}
-            />
           </div>
-          <div id="blogs"><SafeBlogsSection onOpenModal={() => { handleCloseAllModals(); setIsBlogModalOpen(true); }} /></div>
+
+          {/* Selected work first: recruiters and clients see projects right away (01) */}
           <div id="projects">
-            <SafeProjectsSection 
-              onOpenAllProjects={() => { handleCloseAllModals(); setProjectModalTab("all"); setIsAllProjectsOpen(true); }} 
+            <SafeProjectsSection
+              onOpenAllProjects={() => { handleCloseAllModals(); setProjectModalTab("all"); setIsAllProjectsOpen(true); }}
               onOpenModal={() => { handleCloseAllModals(); setProjectModalTab("all"); setIsAllProjectsOpen(true); }}
             />
           </div>
+
+          {/* Services, collapsed by default to keep the page short */}
+          <WhatIDo
+            onOpenProjects={(category: string) => {
+              handleCloseAllModals();
+              setProjectModalTab(category);
+              setIsAllProjectsOpen(true);
+            }}
+          />
+
           <div id="experience"><SafeExperienceSection onOpenModal={() => { handleCloseAllModals(); setIsExpModalOpen(true); }} /></div>
           <div id="tech-stack"><SafeTechStack onOpenAllTech={() => { handleCloseAllModals(); setIsTechModalOpen(true); }} /></div>
           <div id="certifications"><SafeCertificationsSection onOpenModal={() => { handleCloseAllModals(); setIsCertModalOpen(true); }} /></div>
+          <div id="blogs"><SafeBlogsSection onOpenModal={() => { handleCloseAllModals(); setIsBlogModalOpen(true); }} /></div>
           <div id="recommendations"><SafeRecommendationsSection onOpenModal={() => { handleCloseAllModals(); setIsRecModalOpen(true); }} /></div>
           
           {/* GitHub Activity Section (07) */}

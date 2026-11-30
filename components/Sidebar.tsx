@@ -237,9 +237,10 @@ export default function Sidebar({
           <button
             onClick={handleToggleMute}
             className="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 active:scale-95 transition-all duration-200 ease-out cursor-pointer"
-            title={isMuted ? "Unmute Sounds" : "Mute Sounds"}
+            title={mounted && isMuted ? "Unmute Sounds" : "Mute Sounds"}
           >
-            {isMuted ? <VolumeX className="h-4 w-4 text-zinc-900 dark:text-zinc-100" /> : <Volume2 className="h-4 w-4" />}
+            {/* Saved mute state is only known in the browser: wait for mount to avoid a hydration mismatch */}
+            {mounted && isMuted ? <VolumeX className="h-4 w-4 text-zinc-900 dark:text-zinc-100" /> : <Volume2 className="h-4 w-4" />}
           </button>
         </div>
 

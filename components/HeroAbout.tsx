@@ -15,17 +15,10 @@ import {
   useReducedMotion,
   type Variants,
 } from "framer-motion";
-import {
-  ArrowUpRight,
-  CodeXml,
-  GraduationCap,
-  MapPin,
-  Monitor,
-  PencilLine,
-  Rocket,
-  Smartphone,
-} from "lucide-react";
+import { ArrowUpRight, GraduationCap, MapPin, Rocket } from "lucide-react";
 import { aiBrands } from "./ai-brands";
+import TechIcon from "./TechIcon";
+import { getTech } from "@/data/tech-stack";
 
 const links = [
   { label: "github", href: "https://github.com/Iancarlogv21" },
@@ -38,10 +31,24 @@ const links = [
 
 const buildingWords = [
   "our capstone project",
-  "LLM-powered apps",
+  "LLM-powered features",
   "smart automations",
-  "cool new stuff",
 ];
+
+/** Tech chip with the real brand logo: grayscale at rest, brand color + lift on hover. */
+function TechPill({ name }: { name: string }) {
+  return (
+    <span className="group inline-flex -translate-y-px items-center gap-1.5 whitespace-nowrap rounded-full bg-zinc-100 px-2.5 align-middle text-[13px] font-medium leading-7 text-zinc-900 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white hover:shadow-sm hover:ring-1 hover:ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 dark:hover:ring-zinc-700">
+      <span
+        aria-hidden="true"
+        className="flex grayscale transition-[filter,transform] duration-300 group-hover:scale-110 group-hover:grayscale-0"
+      >
+        <TechIcon item={getTech(name)} className="h-3.5 w-3.5" />
+      </span>
+      {name}
+    </span>
+  );
+}
 
 /** Inline chip that sits inside a sentence. */
 function Pill({ icon, children }: { icon: ReactNode; children: ReactNode }) {
@@ -114,7 +121,9 @@ function RotatingWord() {
   return (
     <span className="relative inline-grid overflow-hidden">
       {/* Reserve width for the longest word so the line does not jump */}
-      <span className="invisible col-start-1 row-start-1">our capstone project</span>
+      <span className="invisible col-start-1 row-start-1">
+        {buildingWords.reduce((a, b) => (b.length > a.length ? b : a))}
+      </span>
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={buildingWords[index]}
@@ -215,7 +224,7 @@ export default function HeroAbout() {
         {/* Profile photo */}
         <motion.div
           variants={rise}
-          className="relative group w-44 h-56 md:w-48 md:h-60 shrink-0 overflow-hidden rounded-xl border-2 border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 shadow-md hover:shadow-2xl active:shadow-2xl transition-shadow duration-300 cursor-pointer"
+          className="relative group w-44 h-56 md:w-48 md:h-60 shrink-0 overflow-hidden rounded-xl bg-zinc-100 ring-1 ring-zinc-200 transition-[box-shadow] duration-300 hover:ring-zinc-300 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:ring-zinc-700 cursor-pointer"
         >
           {imageError ? (
             <div
@@ -259,29 +268,21 @@ export default function HeroAbout() {
             variants={rise}
             className="text-[15px] leading-[2.4] text-zinc-600 dark:text-zinc-400"
           >
-            I&apos;m a{" "}
-            <Pill icon={<CodeXml className="h-3.5 w-3.5" />}>full-stack</Pill>{" "}
-            developer. I build modern{" "}
-            <Pill icon={<Monitor className="h-3.5 w-3.5" />}>web</Pill> &amp;{" "}
-            <Pill icon={<Smartphone className="h-3.5 w-3.5" />}>mobile apps</Pill>,
-            and these days I&apos;m all-in on <AiStack />{" "}
-            <span className="font-medium text-zinc-900 dark:text-zinc-100">
-              generative AI
-            </span>
-            .
+            I&apos;m a full-stack developer who builds complete web apps end to end, from
+            database to interface, mostly with <TechPill name="Next.js" />{" "}
+            <TechPill name="TypeScript" /> and <TechPill name="Supabase" />.
           </motion.p>
 
           <motion.p
             variants={rise}
             className="text-[15px] leading-[2.4] text-zinc-600 dark:text-zinc-400"
           >
-            Right now I&apos;m building{" "}
+            Lately I&apos;ve been building with AI <AiStack />: LLM features, assistants
+            and automations inside real products. Currently working on{" "}
             <Pill icon={<Rocket className="h-3.5 w-3.5" />}>
               <RotatingWord />
-            </Pill>{" "}
-            every day. I love turning{" "}
-            <Pill icon={<PencilLine className="h-3.5 w-3.5" />}>rough ideas</Pill>{" "}
-            into things people actually use.
+            </Pill>
+            .
           </motion.p>
 
           <motion.div
