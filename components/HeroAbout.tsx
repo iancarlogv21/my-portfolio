@@ -224,35 +224,25 @@ export default function HeroAbout() {
         variants={stagger}
         initial="hidden"
         animate="show"
-        className="grid grid-cols-1 gap-y-5 border-b border-zinc-100 pb-12 lg:grid-cols-[260px_1fr] lg:items-start lg:gap-x-10 lg:gap-y-4 xl:grid-cols-[300px_1fr] dark:border-zinc-900"
+        className="grid grid-cols-1 gap-y-5 border-b border-zinc-100 pb-12 lg:grid-cols-[320px_1fr] lg:items-start lg:gap-x-10 lg:gap-y-4 xl:grid-cols-[360px_1fr] dark:border-zinc-900"
       >
         {/* Profile photo: black-and-white dithered cutout (white dots in dark mode) */}
         <motion.div
           variants={rise}
           role="img"
           aria-label="Ian Carlo G. Ventura"
-          className="col-start-1 row-start-1 w-[min(78vw,300px)] justify-self-center select-none lg:row-span-2 lg:mt-[42px] lg:w-full lg:self-start"
+          className="col-start-1 row-start-1 w-[min(92vw,360px)] justify-self-center select-none lg:row-span-2 lg:mt-[42px] lg:w-full lg:self-start"
         >
+          {/* Grayscale photo with a light dot texture: stays the same on Windows, phones and any zoom level */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/carlo-dither-light-1x.png"
-            srcSet="/carlo-dither-light-1x.png 1x, /carlo-dither-light.png 2x, /carlo-dither-light-3x.png 3x"
+            src="/carlo-dither.png"
             alt=""
-            width={300}
-            height={286}
+            width={360}
+            height={276}
             draggable={false}
             fetchPriority="high"
-            className="h-auto w-full dark:hidden"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/carlo-dither-dark-1x.png"
-            srcSet="/carlo-dither-dark-1x.png 1x, /carlo-dither-dark.png 2x, /carlo-dither-dark-3x.png 3x"
-            alt=""
-            width={300}
-            height={286}
-            draggable={false}
-            className="hidden h-auto w-full dark:block"
+            className="dither-img h-auto w-full"
           />
         </motion.div>
 

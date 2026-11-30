@@ -341,3 +341,16 @@ aside {
     animation: none;
   }
 }
+
+/* ---------- Hero photo dots ---------- */
+/* Smooth scaling by default (in-between zoom levels like 80% / 125%), sharp dots when each
+   dot maps to a whole number of screen pixels (100%, 200%, 300%: Windows 100%, phones, retina). */
+.dither-img {
+  image-rendering: auto;
+}
+
+@media (resolution: 1dppx), (resolution: 2dppx), (resolution: 3dppx) {
+  .dither-img {
+    image-rendering: pixelated;
+  }
+}
