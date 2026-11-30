@@ -15,16 +15,20 @@ import {
 import { playSound } from "@/utils/sound";
 import CommunityChat from "./CommunityChat";
 
+export type ThemeMode = "system" | "light" | "dark";
+
 interface SidebarProps {
   isDarkMode: boolean;
-  setIsDarkMode: (val: boolean | ((prev: boolean) => boolean)) => void;
+  themeMode: ThemeMode;
+  setThemeMode: (mode: ThemeMode) => void;
   onNavigate: (sectionId: string) => void;
   activeSection?: string;
 }
 
-export default function Sidebar({ 
-  isDarkMode, 
-  setIsDarkMode, 
+export default function Sidebar({
+  isDarkMode,
+  themeMode,
+  setThemeMode,
   onNavigate,
   activeSection
 }: SidebarProps) {
@@ -42,11 +46,14 @@ export default function Sidebar({
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   // Coordinate-driven circular ripple view transition
-  const transitionTheme = (newDark: boolean, event?: React.MouseEvent<HTMLButtonElement>) => {
-    if (newDark === isDarkMode || isTransitioning) return;
+  const transitionTheme = (mode: ThemeMode, event?: React.MouseEvent<HTMLButtonElement>) => {
+    if (isTransitioning || mode === themeMode) return;
+    const newDark =
+      mode === "system" ? window.matchMedia("(prefers-color-scheme: dark)").matches : mode === "dark";
 
-    if (typeof document === 'undefined') {
-      setIsDarkMode(newDark);
+    // Colors don't change (e.g. picking System while already matching): no animation needed
+    if (newDark === isDarkMode) {
+      setThemeMode(mode);
       return;
     }
 
@@ -55,7 +62,7 @@ export default function Sidebar({
     };
 
     if (!doc.startViewTransition) {
-      setIsDarkMode(newDark);
+      setThemeMode(mode);
       return;
     }
 
@@ -72,7 +79,7 @@ export default function Sidebar({
 
     try {
       const transition = doc.startViewTransition?.(() => {
-        setIsDarkMode(newDark);
+        setThemeMode(mode);
       });
 
       transition?.ready?.then(() => {
@@ -95,7 +102,7 @@ export default function Sidebar({
         setIsTransitioning(false);
       }, 500);
     } catch {
-      setIsDarkMode(newDark);
+      setThemeMode(mode);
       setIsTransitioning(false);
     }
   };
@@ -189,19 +196,22 @@ export default function Sidebar({
           {/* Theme Pill Toggle */}
           <div className="flex items-center p-1 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 gap-0.5">
             <button
-              onClick={(e) => {
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                transitionTheme(prefersDark, e);
-              }}
-              className="p-1.5 rounded-full text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all duration-200 ease-out cursor-pointer"
-              title="System Theme"
+              onClick={(e) => transitionTheme("system", e)}
+              aria-pressed={mounted && themeMode === "system"}
+              className={`p-1.5 rounded-full transition-all duration-200 ease-out cursor-pointer ${
+                mounted && themeMode === "system"
+                  ? "bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs" 
+                  : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+              }`}
+              title="System Theme (follows your device)"
             >
               <Monitor className="h-3.5 w-3.5" />
             </button>
             <button
-              onClick={(e) => transitionTheme(false, e)}
+              onClick={(e) => transitionTheme("light", e)}
+              aria-pressed={mounted && themeMode === "light"}
               className={`p-1.5 rounded-full transition-all duration-200 ease-out cursor-pointer ${
-                mounted && !isDarkMode 
+                mounted && themeMode === "light" 
                   ? "bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs" 
                   : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
               }`}
@@ -210,9 +220,10 @@ export default function Sidebar({
               <Sun className="h-3.5 w-3.5" />
             </button>
             <button
-              onClick={(e) => transitionTheme(true, e)}
+              onClick={(e) => transitionTheme("dark", e)}
+              aria-pressed={mounted && themeMode === "dark"}
               className={`p-1.5 rounded-full transition-all duration-200 ease-out cursor-pointer ${
-                mounted && isDarkMode 
+                mounted && themeMode === "dark" 
                   ? "bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs" 
                   : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
               }`}

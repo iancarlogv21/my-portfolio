@@ -2,7 +2,8 @@
 // app/page.tsx
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
+import type { ThemeMode } from "@/components/Sidebar";
 import Sidebar from "@/components/Sidebar";
 import MobileHeader from "@/components/MobileHeader";
 import HeroAbout from "@/components/HeroAbout";
@@ -52,12 +53,25 @@ export default function PortfolioPage() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("about");
   
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    if (typeof window === "undefined") return false;
-    const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    return savedTheme === "dark" || (!savedTheme && prefersDark);
+  // Theme: "system" (default) follows the device's light/dark setting live;
+  // "light" / "dark" are explicit choices from the sidebar and are remembered.
+  const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
+    if (typeof window === "undefined") return "system";
+    const saved = localStorage.getItem("theme_mode");
+    return saved === "light" || saved === "dark" ? saved : "system";
   });
+
+  const systemDark = useSyncExternalStore(
+    (onChange) => {
+      const mql = window.matchMedia("(prefers-color-scheme: dark)");
+      mql.addEventListener("change", onChange);
+      return () => mql.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia("(prefers-color-scheme: dark)").matches,
+    () => false
+  );
+
+  const isDarkMode = themeMode === "system" ? systemDark : themeMode === "dark";
   
   const [isCertModalOpen, setIsCertModalOpen] = useState(false);
   const [isAllProjectsOpen, setIsAllProjectsOpen] = useState(false);
@@ -152,15 +166,15 @@ export default function PortfolioPage() {
   }, []);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (isDarkMode) {
-      root.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      root.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    }
+    document.documentElement.classList.toggle("dark", isDarkMode);
   }, [isDarkMode]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("theme_mode", themeMode);
+      localStorage.removeItem("theme"); // old key: saved light/dark even without a choice
+    } catch {}
+  }, [themeMode]);
 
   // 👉 Place it right here:
   useEffect(() => {
@@ -279,7 +293,8 @@ export default function PortfolioPage() {
       <aside className={`fixed md:sticky top-0 inset-y-0 left-0 z-100001 w-64 h-screen bg-white dark:bg-zinc-950 transition-transform duration-300 ease-in-out border-r border-zinc-200 dark:border-zinc-800 ${isMobileMenuOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full md:translate-x-0"}`}>
         <Sidebar 
           isDarkMode={isDarkMode}
-          setIsDarkMode={setIsDarkMode}
+          themeMode={themeMode}
+          setThemeMode={setThemeMode}
           onNavigate={handleNavigate}
           activeSection={
             isBlogModalOpen ? "blogs" :
