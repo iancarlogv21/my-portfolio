@@ -127,8 +127,16 @@ export function avatarUri(seed: string) {
 
 /* ---------- Profile (nickname + avatar seed, saved in the browser) ---------- */
 
-const ADJECTIVES = ["Curious", "Sunny", "Quiet", "Swift", "Clever", "Cosmic", "Brave", "Chill", "Lucky", "Witty", "Bright", "Calm"];
-const NOUNS = ["Otter", "Falcon", "Panda", "Comet", "Fox", "Koala", "Pixel", "Tiger", "Owl", "Lynx", "Mango", "Rocket"];
+// Single-word default names built from syllables ("Kavio", "Zelin", "Morix"…),
+// giving tens of thousands of combinations.
+const STARTS = ["ka", "ze", "mo", "ri", "lu", "va", "ny", "so", "ta", "ki", "be", "da", "fi", "jo", "le", "mi", "no", "pa", "qu", "ro", "sa", "ti", "vo", "wy", "xa", "yo", "za", "cy", "el", "ar", "is", "or"];
+const MIDS = ["ra", "li", "no", "ve", "ta", "mi", "so", "ka", "ri", "lo", "ne", "vi", "da", "ru", "se", "zu", "ma", "ko", "te", "ly"];
+const ENDS = ["", "", "n", "x", "r", "s", "l", "o", "a", "i", "th", "k", "ra", "on", "en", "ia"];
+
+// Never generate these (EN/Filipino); a match triggers a re-roll.
+const BLOCKED = /puta|puke|tite|gago|bobo|tanga|ulol|kupal|leche|shit|fuck|dick|cunt|slut|nigg|kantot|jakol|pokpok|sex|ass/i;
+
+const OLD_DEFAULT = /^(Curious|Sunny|Quiet|Swift|Clever|Cosmic|Brave|Chill|Lucky|Witty|Bright|Calm) (Otter|Falcon|Panda|Comet|Fox|Koala|Pixel|Tiger|Owl|Lynx|Mango|Rocket)$/;
 
 export function randomSeed() {
   return Math.random().toString(36).slice(2, 10);
@@ -136,7 +144,22 @@ export function randomSeed() {
 
 export function randomNickname() {
   const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
-  return `${pick(ADJECTIVES)} ${pick(NOUNS)}`;
+  for (let tries = 0; tries < 30; tries++) {
+    // 1–4 syllables: start + 0–2 middles + optional ending
+    const r = Math.random();
+    const middles = r < 0.3 ? 0 : r < 0.8 ? 1 : 2;
+    let name = pick(STARTS);
+    for (let i = 0; i < middles; i++) name += pick(MIDS);
+    name += pick(ENDS);
+    const awkward =
+      name.length < 4 ||
+      name.length > 9 ||
+      /(.)\1/.test(name) || // doubled letters ("Voon", "Mii")
+      /[aeiouy]{3}/.test(name) || // three vowels in a row ("Joriia")
+      /^[aeiou][^aeiouy]+$/.test(name); // "Isth", "Orl"
+    if (!awkward && !BLOCKED.test(name)) return name[0].toUpperCase() + name.slice(1);
+  }
+  return "Visitor";
 }
 
 const PROFILE_KEY = "community_profile";
@@ -144,7 +167,15 @@ const PROFILE_KEY = "community_profile";
 export function loadProfile(): Profile {
   try {
     const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) ?? "null");
-    if (saved?.nickname && saved?.seed) return saved;
+    if (saved?.nickname && saved?.seed) {
+      // Upgrade old two-word defaults ("Curious Otter") to a single name
+      if (OLD_DEFAULT.test(saved.nickname)) {
+        const upgraded = { ...saved, nickname: randomNickname() };
+        saveProfile(upgraded);
+        return upgraded;
+      }
+      return saved;
+    }
   } catch {}
   const fresh = { nickname: randomNickname(), seed: randomSeed() };
   saveProfile(fresh);
