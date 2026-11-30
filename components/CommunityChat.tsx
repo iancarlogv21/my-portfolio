@@ -598,9 +598,6 @@ function ChatPanel({
                                 >
                                   {m.body}
                                 </p>
-                                <span className="mt-0.5 h-3 font-mono text-[9px] text-zinc-400 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                                  {timeAgo(m.created_at)}
-                                </span>
                               </div>
                             </motion.div>
                           </div>
