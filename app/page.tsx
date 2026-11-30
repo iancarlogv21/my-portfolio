@@ -28,7 +28,7 @@ const AllProjectsModal = dynamic(() => import("@/components/AllProjectsModal"), 
 
 import TechStackModal from "@/components/TechStackModal";
 
-import { playSound } from "@/utils/sound";
+import { playSound, preloadSounds } from "@/utils/sound";
 import MomentsSection from "@/components/MomentsSection";
 import Spotlight from "@/components/Spotlight";
 
@@ -120,20 +120,34 @@ export default function PortfolioPage() {
     };
   }, []);
 
+  // Click sound for interactive elements. Mouse: plays on press (feels instant).
+  // Touch/keyboard: plays on click, so scrolling with a finger stays silent.
   useEffect(() => {
-    const handleGlobalClick = (e: MouseEvent) => {
-      const target = e.target instanceof Element 
-        ? e.target.closest('button, a, [role="button"], .group, img, [class*="cursor-pointer"]') 
-        : null;
-      if (target) {
-        playSound('click');
-      }
+    preloadSounds();
+
+    const CLICKABLE = 'button, a, [role="button"], .group, img, [class*="cursor-pointer"]';
+    const isClickable = (target: EventTarget | null) => {
+      const node = target as Node | null;
+      const element = node?.nodeType === 3 ? node.parentElement : (node as Element | null);
+      return Boolean(element?.closest?.(CLICKABLE));
     };
 
-    document.addEventListener('click', handleGlobalClick);
-    
+    let lastMousePress = 0;
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || e.button !== 0 || !isClickable(e.target)) return;
+      lastMousePress = Date.now();
+      playSound("click");
+    };
+    const onClick = (e: MouseEvent) => {
+      if (Date.now() - lastMousePress < 800) return; // already played on press
+      if (isClickable(e.target)) playSound("click");
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("click", onClick);
     return () => {
-      document.removeEventListener('click', handleGlobalClick);
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("click", onClick);
     };
   }, []);
 
@@ -189,40 +203,6 @@ export default function PortfolioPage() {
       window.history.pushState({ modalOpen: true }, "");
     }
   }, [isAnyModalOpen]);
-
-  useEffect(() => {
-    const handleGlobalClick = (e: MouseEvent) => {
-      const node = e.target as Node;
-      const element = node?.nodeType === 3 ? node.parentElement : (node as Element);
-      const target = element?.closest?.('button, a, [role="button"], .group, img, [class*="cursor-pointer"]');
-      if (target) {
-        playSound('click');
-      }
-    };
-
-    document.addEventListener('click', handleGlobalClick);
-    
-    return () => {
-      document.removeEventListener('click', handleGlobalClick);
-    };
-  }, []);
-
-  useEffect(() => {
-    const handleGlobalClick = (e: MouseEvent) => {
-      const node = e.target as Node;
-      const element = node?.nodeType === 3 ? node.parentElement : (node as Element);
-      const target = element?.closest?.('button, a, [role="button"], .group, img, [class*="cursor-pointer"]');
-      if (target) {
-        playSound('click');
-      }
-    };
-
-    document.addEventListener('click', handleGlobalClick);
-    
-    return () => {
-      document.removeEventListener('click', handleGlobalClick);
-    };
-  }, []);
 
   
 
