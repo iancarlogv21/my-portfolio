@@ -95,7 +95,7 @@ export async function POST(request: Request) {
   }
 
   // Location: Vercel's edge headers in production, an IP lookup as fallback (local dev).
-  // Philippines → province (e.g. "Pampanga"); elsewhere → city.
+  // Shown as "City, CC" (e.g. "San Fernando, PH").
   const countryRaw = request.headers.get("x-vercel-ip-country");
   let geo: Geo | null =
     countryRaw && /^[A-Z]{2}$/.test(countryRaw)
