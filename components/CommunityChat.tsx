@@ -304,6 +304,28 @@ function ChatPanel({
 }) {
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const isDesktop = useMediaQuery("(min-width: 768px)");
+  // Mobile: keep the sheet above the on-screen keyboard and stop the page behind from scrolling
+  const [sheet, setSheet] = useState<{ height: number; bottom: number } | null>(null);
+  useEffect(() => {
+    if (!open || isDesktop) return;
+    const vv = window.visualViewport;
+    const fit = () => {
+      const viewH = vv?.height ?? window.innerHeight;
+      const keyboard = Math.max(0, window.innerHeight - viewH - (vv?.offsetTop ?? 0));
+      setSheet({ height: Math.min(window.innerHeight * 0.88, viewH - 8), bottom: keyboard });
+    };
+    fit();
+    vv?.addEventListener("resize", fit);
+    vv?.addEventListener("scroll", fit);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      vv?.removeEventListener("resize", fit);
+      vv?.removeEventListener("scroll", fit);
+      document.body.style.overflow = prevOverflow;
+      setSheet(null);
+    };
+  }, [open, isDesktop]);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [total, setTotal] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
@@ -510,8 +532,9 @@ function ChatPanel({
               role="dialog"
               aria-label="Community chat"
               {...panelMotion}
+              style={!isDesktop && sheet ? { height: sheet.height, bottom: sheet.bottom } : undefined}
               transition={{ duration: 0.45, ease }}
-              className="fixed inset-x-0 bottom-0 z-[100003] flex h-[88dvh] flex-col overflow-hidden rounded-t-3xl border-t border-zinc-200 bg-white shadow-2xl md:inset-y-0 md:left-64 md:right-auto md:z-[100000] md:h-full md:w-[400px] md:rounded-none md:border-r md:border-t-0 md:shadow-[24px_0_48px_-24px_rgba(0,0,0,0.15)] dark:border-zinc-800 dark:bg-zinc-950"
+              className="fixed inset-x-0 bottom-0 z-[100003] flex h-[88dvh] touch-manipulation flex-col overflow-hidden overscroll-contain rounded-t-3xl border-t border-zinc-200 bg-white shadow-2xl md:inset-y-0 md:left-64 md:right-auto md:z-[100000] md:h-full md:w-[400px] md:rounded-none md:border-r md:border-t-0 md:shadow-[24px_0_48px_-24px_rgba(0,0,0,0.15)] dark:border-zinc-800 dark:bg-zinc-950"
             >
               {/* Mobile handle */}
               <div className="flex justify-center pt-3 md:hidden">
@@ -702,7 +725,7 @@ function ChatPanel({
                     onChange={(e) => onType(e.target.value)}
                     placeholder="Say something nice…"
                     aria-label="Message"
-                    className="min-w-0 flex-1 bg-transparent py-1.5 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 dark:text-zinc-100"
+                    className="min-w-0 flex-1 bg-transparent py-1.5 text-base text-zinc-900 outline-none placeholder:text-zinc-400 md:text-sm dark:text-zinc-100"
                   />
                   {input.length > BODY_MAX - 40 && (
                     <span className="font-mono text-[10px] text-zinc-400">{BODY_MAX - input.length}</span>
@@ -735,7 +758,7 @@ function ChatPanel({
                         onBlur={saveNick}
                         aria-label="Nickname"
                         placeholder="leave blank for a random name"
-                        className="w-36 rounded-md border border-zinc-300 bg-white px-1.5 py-0.5 font-mono text-[10px] font-bold text-zinc-900 outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                        className="w-40 rounded-md border border-zinc-300 bg-white px-1.5 py-0.5 font-mono text-base font-bold md:w-36 md:text-[10px] text-zinc-900 outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
                       />
                       <button type="submit" aria-label="Save nickname" className="cursor-pointer hover:text-zinc-900 dark:hover:text-zinc-100">
                         <Check className="h-3 w-3" />

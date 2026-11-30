@@ -93,7 +93,7 @@ export default function TechStackModal({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search tools…"
                 aria-label="Search tools"
-                className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2 pl-9 pr-9 font-mono text-xs text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-zinc-400 focus:bg-white dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-zinc-600 dark:focus:bg-zinc-900"
+                className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2 pl-9 pr-9 font-mono text-base text-zinc-900 outline-none transition placeholder:text-zinc-400 sm:text-xs focus:border-zinc-400 focus:bg-white dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-zinc-600 dark:focus:bg-zinc-900"
               />
               {query ? (
                 <button
