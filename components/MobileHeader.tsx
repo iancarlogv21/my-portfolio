@@ -4,6 +4,7 @@
 import React from "react";
 import { Menu } from "lucide-react";
 import { playSound } from "@/utils/sound";
+import { CommunityMobileButton } from "@/components/CommunityChat";
 
 interface MobileHeaderProps {
   onOpenMobileMenu: () => void;
@@ -30,6 +31,10 @@ export default function MobileHeader({
         <p className="text-[10px] font-mono text-zinc-400">Full-Stack Developer</p>
       </button>
 
+      <div className="flex items-center gap-2">
+      {/* Live viewers + community chat */}
+      <CommunityMobileButton />
+
       {/* Menu Trigger */}
       <button
         onClick={() => {
@@ -41,6 +46,7 @@ export default function MobileHeader({
       >
         <Menu className="h-4 w-4" />
       </button>
+      </div>
     </header>
   );
 }

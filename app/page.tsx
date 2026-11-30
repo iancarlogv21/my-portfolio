@@ -8,6 +8,7 @@ import MobileHeader from "@/components/MobileHeader";
 import HeroAbout from "@/components/HeroAbout";
 import WhatIDo from "@/components/WhatIDo";
 import AskAI from "@/components/AskAI";
+import { CommunityProvider } from "@/components/CommunityChat";
 import BlogsSection from "@/components/BlogsSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import ExperienceSection from "@/components/ExperienceSection";
@@ -280,6 +281,7 @@ export default function PortfolioPage() {
   };
 
   return (
+    <CommunityProvider>
     <div suppressHydrationWarning className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-sans flex flex-col md:flex-row relative w-full">
       
       {/* Mobile Liquid Glass Header Bar */}
@@ -403,5 +405,6 @@ export default function PortfolioPage() {
       <AskAI />
 
     </div>
+    </CommunityProvider>
   );
 }

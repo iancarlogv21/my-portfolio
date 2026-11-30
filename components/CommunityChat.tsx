@@ -2,13 +2,16 @@
 "use client";
 
 import {
+  createContext,
   useCallback,
+  useContext,
   useEffect,
   useMemo,
   useRef,
   useState,
   useSyncExternalStore,
   type FormEvent,
+  type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
@@ -109,9 +112,26 @@ function usePresence(profile: Profile | null) {
   return viewers;
 }
 
-/* ---------- sidebar widget ---------- */
+/* ---------- shared state (one presence connection per visitor) ---------- */
 
-export default function CommunityChat() {
+type CommunityState = {
+  enabled: boolean;
+  viewers: Viewer[];
+  count: number;
+  open: boolean;
+  toggle: () => void;
+};
+
+const CommunityContext = createContext<CommunityState>({
+  enabled: false,
+  viewers: [],
+  count: 0,
+  open: false,
+  toggle: () => {},
+});
+
+/** Wrap the page once; the sidebar widget and mobile header button read from it. */
+export function CommunityProvider({ children }: { children: ReactNode }) {
   const enabled = useSyncExternalStore(
     () => () => {},
     () => getSupabase() !== null,
@@ -134,10 +154,47 @@ export default function CommunityChat() {
   }, []);
 
   const close = useCallback(() => setOpen(false), []);
-
-  if (!enabled) return null;
-
+  const toggle = useCallback(() => setOpen((v) => !v), []);
   const count = Math.max(viewers.length, profile ? 1 : 0);
+
+  const value = useMemo(
+    () => ({ enabled, viewers, count, open, toggle }),
+    [enabled, viewers, count, open, toggle]
+  );
+
+  return (
+    <CommunityContext.Provider value={value}>
+      {children}
+      {enabled && profile && (
+        <ChatPanel open={open} onClose={close} profile={profile} onProfileChange={updateProfile} viewers={viewers} />
+      )}
+    </CommunityContext.Provider>
+  );
+}
+
+function RollingCount({ value }: { value: number }) {
+  return (
+    <span className="relative inline-flex overflow-hidden font-bold text-zinc-900 dark:text-zinc-100">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={value}
+          initial={{ y: "100%", opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: "-100%", opacity: 0 }}
+          transition={{ duration: 0.3, ease }}
+        >
+          {value}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
+/* ---------- sidebar widget ---------- */
+
+export default function CommunitySidebarWidget() {
+  const { enabled, viewers, count, open, toggle } = useContext(CommunityContext);
+  if (!enabled) return null;
   const shown = viewers.slice(0, 5);
 
   return (
@@ -169,25 +226,13 @@ export default function CommunityChat() {
         </div>
 
         <p className="flex items-center gap-1.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-          <span className="relative inline-flex overflow-hidden font-bold text-zinc-900 dark:text-zinc-100">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.span
-                key={count}
-                initial={{ y: "100%", opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: "-100%", opacity: 0 }}
-                transition={{ duration: 0.3, ease }}
-              >
-                {count}
-              </motion.span>
-            </AnimatePresence>
-          </span>
+          <RollingCount value={count} />
           {count === 1 ? "person" : "people"} viewing now
         </p>
 
         <button
           type="button"
-          onClick={() => setOpen((v) => !v)}
+          onClick={toggle}
           aria-expanded={open}
           className={`group -mx-2.5 flex w-[calc(100%+1.25rem)] cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 font-mono text-xs transition-colors ${
             open
@@ -199,16 +244,45 @@ export default function CommunityChat() {
           community chat
         </button>
       </div>
+    </MotionConfig>
+  );
+}
 
-      {profile && (
-        <ChatPanel
-          open={open}
-          onClose={close}
-          profile={profile}
-          onProfileChange={updateProfile}
-          viewers={viewers}
-        />
-      )}
+/* ---------- mobile header button ---------- */
+
+/** Compact "avatars + count" pill for the mobile top bar; opens the chat sheet. */
+export function CommunityMobileButton() {
+  const { enabled, viewers, count, toggle } = useContext(CommunityContext);
+  if (!enabled) return null;
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={`Open community chat, ${count} ${count === 1 ? "person" : "people"} viewing now`}
+        className="flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 pl-1.5 pr-2.5 text-zinc-700 active:scale-95 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+      >
+        <span className="flex -space-x-1.5">
+          <AnimatePresence initial={false}>
+            {viewers.slice(0, 2).map((v) => (
+              <motion.span
+                key={v.key}
+                initial={{ opacity: 0, scale: 0.4 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.4 }}
+                className="rounded-full ring-2 ring-zinc-50 dark:ring-zinc-900"
+              >
+                <Avatar seed={v.seed} size={20} />
+              </motion.span>
+            ))}
+          </AnimatePresence>
+        </span>
+        <span className="font-mono text-[11px]">
+          <RollingCount value={count} />
+        </span>
+        <MessagesSquare aria-hidden="true" className="h-3.5 w-3.5" />
+      </button>
     </MotionConfig>
   );
 }
