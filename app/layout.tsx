@@ -13,9 +13,28 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_DESCRIPTION =
+  "Full-stack development and software engineering portfolio highlighting real-world applications and technical implementations.";
+
 export const metadata: Metadata = {
-  title: "Ian Carlo  - Web Developer",
-  description: "Full-stack development and software engineering portfolio highlighting real-world applications and technical implementations.",
+  // Official address: lets link previews and the canonical URL use ianventura.com
+  metadataBase: new URL("https://ianventura.com"),
+  title: "Ian Carlo - Web Developer",
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Ian Carlo G. Ventura",
+    title: "Ian Carlo G. Ventura — Full-Stack Web Developer",
+    description: SITE_DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ian Carlo G. Ventura — Full-Stack Web Developer",
+    description: SITE_DESCRIPTION,
+  },
   icons: {
     icon: "/IanCarlo.png",
     shortcut: "/IanCarlo.png",
