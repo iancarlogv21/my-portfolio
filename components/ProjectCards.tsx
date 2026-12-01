@@ -208,11 +208,81 @@ type PreviewProps = {
   autoPlay?: boolean;
   /** Stretch to fill a flex parent (used by the large featured tile). */
   grow?: boolean;
+  /** Tall frame showing the whole phone (details panel). Only affects phone previews. */
+  portrait?: boolean;
 };
 
-/** Browser frame: a module slideshow when the project has a gallery, otherwise one screenshot. */
+/**
+ * Preview frame: a phone with a scrolling mobile screenshot when the project has one,
+ * a module slideshow when it has a gallery, otherwise one screenshot.
+ */
 export function BrowserPreview(props: PreviewProps) {
+  if (props.project.phoneScreen) return <PhonePreview {...props} />;
   return props.project.gallery?.length ? <GalleryPreview {...props} /> : <SinglePreview {...props} />;
+}
+
+/* ---------- phone preview ---------- */
+
+// iPhone screen shape (CSS pixels) the mobile screenshots are captured at
+const PHONE_W = 393;
+const PHONE_H = 852;
+
+/**
+ * An iPhone-style frame with a full-page mobile screenshot gliding up inside it,
+ * stopping briefly at each section. Pure CSS transform, so it stays smooth.
+ * Portrait mode (details panel) shows the whole phone; otherwise the phone is
+ * larger and runs off the bottom of the frame so the screen is easy to read.
+ */
+function PhonePreview({ project, className = "aspect-[16/10]", grow = false, portrait = false }: PreviewProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(frameRef, { amount: 0.3 });
+  const screen = project.phoneScreen!;
+  // How far the screenshot moves: everything below the first screenful
+  const visible = (PHONE_H / PHONE_W) / (screen.height / screen.width);
+  const style = { "--end": `-${((1 - visible) * 100).toFixed(2)}%` } as CSSProperties;
+
+  return (
+    <div
+      className={`overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 ${
+        grow ? "flex flex-1 flex-col" : ""
+      }`}
+    >
+      {/* Same address bar as the other cards, so the grid lines up */}
+      {!portrait && <BrowserChrome address={project.displayUrl ?? displayUrl(project.link)} />}
+
+      <div
+        ref={frameRef}
+        data-paused={inView ? "false" : "true"}
+        className={`relative overflow-hidden bg-gradient-to-b from-zinc-100 to-zinc-200/70 dark:from-zinc-900 dark:to-zinc-950 ${
+          portrait ? "flex aspect-[4/5] items-center justify-center" : className
+        } ${grow ? "flex-1" : ""}`}
+      >
+        {/* Phone: the screen has the screenshot's exact shape; the bezel is drawn around it */}
+        <div
+          className={`aspect-[393/852] rounded-[14%/6.5%] bg-white shadow-[0_0_0_5px_#18181b,0_0_0_6px_#52525b,0_20px_30px_-12px_rgba(24,24,27,0.4)] transition-transform duration-500 ease-out [.preview-host:hover_&]:-translate-y-1 ${
+            portrait ? "relative h-[90%]" : "absolute left-1/2 top-[9%] h-[135%] -translate-x-1/2"
+          }`}
+        >
+          <div className="h-full w-full overflow-hidden rounded-[inherit]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={screen.src}
+              alt={`${project.title} on a phone`}
+              width={screen.width}
+              height={screen.height}
+              loading="lazy"
+              draggable={false}
+              style={style}
+              className="phone-scroll block h-auto w-full"
+            />
+          </div>
+          {/* Dynamic island */}
+          <span aria-hidden="true" className="absolute left-1/2 top-[1.6%] h-[3.2%] w-[30%] -translate-x-1/2 rounded-full bg-zinc-900" />
+        </div>
+
+      </div>
+    </div>
+  );
 }
 
 function BrowserChrome({ address }: { address: string }) {

@@ -35,8 +35,9 @@ export default function AllProjectsModal({
   );
 
   // The highlighted project gets a large showcase above the grid
-  const featuredItem = filteredItems.find((item) => item.featured);
-  const gridItems = filteredItems.filter((item) => item !== featuredItem);
+  // Featured and showcase projects get the large layout; the rest go in the grid
+  const showcaseItems = filteredItems.filter((item) => item.featured || item.showcase);
+  const gridItems = filteredItems.filter((item) => !showcaseItems.includes(item));
 
   if (!isOpen) return null;
 
@@ -109,14 +110,14 @@ export default function AllProjectsModal({
             </div>
           ) : (
             <div className="space-y-8">
-            {/* Highlighted project (AutoService): large showcase, same design as the homepage */}
-            {featuredItem && (
+            {/* Highlighted projects (AutoService, Pawi): large showcases, same design as the homepage */}
+            {showcaseItems.map((item) => (
               <FeaturedProject
-                key={featuredItem.id}
-                project={featuredItem}
-                onOpen={() => setOpenIndex(filteredItems.indexOf(featuredItem))}
+                key={item.id}
+                project={item}
+                onOpen={() => setOpenIndex(filteredItems.indexOf(item))}
               />
-            )}
+            ))}
 
             <motion.div layout className="grid grid-flow-dense gap-5 sm:grid-cols-2 lg:grid-cols-3">
               <AnimatePresence mode="popLayout" initial={false}>

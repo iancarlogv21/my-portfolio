@@ -354,3 +354,64 @@ aside {
     image-rendering: pixelated;
   }
 }
+
+/* Phone preview: the mobile screenshot glides up and pauses at each section.
+   --end is set per image (how far it can move). Transform only, so it stays smooth. */
+.phone-scroll {
+  animation: phone-scroll 34s infinite;
+  will-change: transform;
+}
+
+[data-paused="true"] .phone-scroll {
+  animation-play-state: paused;
+}
+
+@keyframes phone-scroll {
+  0%, 8% { transform: translateY(0); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  14%, 20% { transform: translateY(calc(var(--end) * 0.16)); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  26%, 32% { transform: translateY(calc(var(--end) * 0.32)); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  38%, 44% { transform: translateY(calc(var(--end) * 0.48)); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  50%, 56% { transform: translateY(calc(var(--end) * 0.64)); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  62%, 68% { transform: translateY(calc(var(--end) * 0.8)); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  74%, 82% { transform: translateY(var(--end)); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  94%, 100% { transform: translateY(0); }
+}
+
+/* Pawi mascot: floats, paddles its flippers and "types" with its shell dots */
+.pawi-swim {
+  animation: pawi-float 3.2s ease-in-out infinite;
+  overflow: visible;
+}
+.pawi-swim .pawi-flip-l,
+.pawi-swim .pawi-flip-r,
+.pawi-swim .pawi-flip-back-l,
+.pawi-swim .pawi-flip-back-r {
+  transform-box: fill-box;
+  animation: pawi-paddle 1.6s ease-in-out infinite;
+}
+.pawi-swim .pawi-flip-l { transform-origin: 85% 50%; }
+.pawi-swim .pawi-flip-r { transform-origin: 15% 50%; animation-name: pawi-paddle-r; }
+.pawi-swim .pawi-flip-back-l { transform-origin: 85% 30%; animation-delay: -0.8s; }
+.pawi-swim .pawi-flip-back-r { transform-origin: 15% 30%; animation-name: pawi-paddle-r; animation-delay: -0.8s; }
+.pawi-swim .pawi-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pawi-type 1.2s ease-in-out infinite;
+}
+
+@keyframes pawi-float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-6%) rotate(3deg); }
+}
+@keyframes pawi-paddle {
+  0%, 100% { rotate: 0deg; }
+  50% { rotate: -18deg; }
+}
+@keyframes pawi-paddle-r {
+  0%, 100% { rotate: 0deg; }
+  50% { rotate: 18deg; }
+}
+@keyframes pawi-type {
+  0%, 60%, 100% { translate: 0 0; opacity: 0.55; }
+  30% { translate: 0 -22%; opacity: 1; }
+}

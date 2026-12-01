@@ -157,7 +157,7 @@ export default function ProjectDrawer({
                     className="space-y-6 p-5 md:p-6"
                   >
                     <motion.div onPanEnd={onSwipe} className="touch-pan-y">
-                      <BrowserPreview project={project} className="aspect-[16/10]" />
+                      <BrowserPreview project={project} className="aspect-[16/10]" portrait />
                     </motion.div>
 
                     <div className="space-y-3">

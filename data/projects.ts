@@ -23,6 +23,9 @@ export type GallerySlide = {
   seconds?: number;
 };
 
+/** A full-page screenshot and its pixel size. */
+export type ScreenCapture = { src: string; width: number; height: number };
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -34,6 +37,18 @@ export interface ProjectItem {
   link: string;
   /** Shown in the browser frame instead of the real address (the link itself stays the same). */
   displayUrl?: string;
+  /** Optional full-page mobile screenshot (393px-wide capture), scrolled inside a phone frame instead of `src`. */
+  phoneScreen?: ScreenCapture;
+  /** Optional screen recording for the phone (plays instead of scrolling `phoneScreen`). */
+  phoneVideo?: string;
+  /** Optional full-page desktop screenshot, scrolled in the device showcase. */
+  desktopScreen?: ScreenCapture;
+  /** Optional screen recording for the desktop window. */
+  desktopVideo?: string;
+  /** Animated mascot shown in the device showcase. */
+  mascot?: "pawi";
+  /** Gets its own large device showcase (home page and All Projects) instead of a grid card. */
+  showcase?: boolean;
   /** Optional module slideshow shown in the preview instead of `src`. */
   gallery?: GallerySlide[];
   /** What `link` points to: a live site or a code repository. */
@@ -96,6 +111,42 @@ export const portfolioItems: ProjectItem[] = [
       "Email and password sign-in with Supabase Auth and cookie sessions",
     ],
     featured: true,
+  },
+  {
+    id: "pawi",
+    title: "Pawi",
+    tag: "AI Chatbot SaaS",
+    category: "websites-apps",
+    desc: "A multi-tenant AI chatbot SaaS for Philippine small businesses. It answers customers 24/7 in English, Tagalog and Taglish from the owner's own info and FAQs, captures leads and takes booking requests. Built with AI pair-programming (Claude Code).",
+    // Full-page capture of the live landing page, so the preview can scroll
+    src: "/pawi/landing-full.png",
+    // Full-page capture of the mobile site, scrolled inside a phone frame
+    phoneScreen: { src: "/pawi/mobile-full.webp", width: 786, height: 12626 },
+    desktopScreen: { src: "/pawi/desktop-full.webp", width: 1440, height: 2589 },
+    mascot: "pawi",
+    showcase: true,
+    link: "https://pawi.ianventura.com",
+    displayUrl: "pawi.ianventura.com",
+    linkType: "live",
+    status: "live",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Gemini", "Claude", "Vercel"],
+    highlights: [
+      "AI chat that replies in English, Tagalog or Taglish and never invents prices or availability",
+      "Saves leads and booking requests through AI tool calls, validated on the server",
+      "Chat page link plus a one-line website chat bubble for any site builder",
+      "Owner dashboard for business info, FAQs, conversations, leads and bookings",
+      "Multi-tenant security with Supabase Row Level Security on every table",
+      "Plans with a 14-day free trial, GCash/Maya payments and an admin approval panel",
+      "Installable app for owners and Data Privacy Act (RA 10173) compliance",
+    ],
+    caseStudy: {
+      problem:
+        "Small Filipino businesses answer the same questions all day on Facebook, websites and the phone, miss inquiries at night, and existing chatbots are English-only, expensive or make up answers.",
+      built:
+        "A SaaS where each business adds its info and FAQs and gets an AI chat page and a website chat bubble that answer only from that info and send leads and bookings to the owner's dashboard.",
+      result:
+        "A working MVP live on Vercel, tested on desktop and iPhone, supporting 8 business categories and 3 language modes.",
+    },
   },
   {
     id: "felms",

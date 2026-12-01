@@ -7,6 +7,7 @@ import { ArrowRight, ArrowUpRight, Code2, Globe } from "lucide-react";
 import SectionLabel from "./SectionLabel";
 import { BrowserPreview, StackLogos, StatusBadge, useMediaQuery } from "./ProjectCards";
 import ProjectDrawer from "./ProjectDrawer";
+import DeviceShowcase from "./DeviceShowcase";
 import { portfolioItems, type ProjectItem } from "@/data/projects";
 
 interface ProjectsProps {
@@ -16,9 +17,10 @@ interface ProjectsProps {
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const featured = portfolioItems.find((p) => p.featured) ?? portfolioItems[0];
+const showcases = portfolioItems.filter((p) => p.showcase && p !== featured);
 const designs = portfolioItems.filter((p) => p.category === "design");
 
-/** Large AutoService showcase: preview on one side, the pitch on the other. */
+/** Large project showcase: the preview (browser frame or device showcase) above one slim info row. */
 export function FeaturedProject({ project, onOpen }: { project: ProjectItem; onOpen: () => void }) {
   return (
     <motion.article
@@ -33,7 +35,11 @@ export function FeaturedProject({ project, onOpen }: { project: ProjectItem; onO
         onClick={onOpen}
         className="relative cursor-pointer rounded-xl shadow-sm transition-shadow duration-300 group-hover:shadow-lg group-hover:shadow-zinc-900/5 dark:group-hover:shadow-black/30"
       >
-        <BrowserPreview project={project} autoPlay className="aspect-[16/10]" />
+        {project.showcase ? (
+          <DeviceShowcase project={project} />
+        ) : (
+          <BrowserPreview project={project} autoPlay className="aspect-[16/10]" />
+        )}
       </div>
 
       {/* One slim row on desktop (identity left, actions right); stacked on phones */}
@@ -50,7 +56,7 @@ export function FeaturedProject({ project, onOpen }: { project: ProjectItem; onO
             </button>
           </h3>
           <StatusBadge status={project.status} />
-          <span className="hidden font-mono text-[10px] uppercase tracking-widest text-zinc-400 sm:inline">
+          <span className="hidden whitespace-nowrap font-mono text-[10px] uppercase tracking-widest text-zinc-400 sm:inline">
             {project.tag}
           </span>
         </div>
@@ -217,6 +223,10 @@ export default function ProjectsSection({ onOpenAllProjects }: ProjectsProps) {
       </div>
 
       <FeaturedProject project={featured} onOpen={() => open(featured)} />
+
+      {showcases.map((p) => (
+        <FeaturedProject key={p.id} project={p} onOpen={() => open(p)} />
+      ))}
 
       {designs.length > 0 && <DesignCoverflow onOpen={open} />}
 
