@@ -10,7 +10,7 @@ import {
   useDragControls,
   type PanInfo,
 } from "framer-motion";
-import { Check, ArrowUpRight, ChevronLeft, ChevronRight, Code2, Globe, X } from "lucide-react";
+import { Check, ArrowUpRight, ChevronLeft, ChevronRight, Code2, Globe, Smartphone, X } from "lucide-react";
 import TechIcon from "./TechIcon";
 import { BrowserPreview, StatusBadge, useMediaQuery } from "./ProjectCards";
 import { getTech } from "@/data/tech-stack";
@@ -184,6 +184,43 @@ export default function ProjectDrawer({
                             </li>
                           ))}
                         </ul>
+                      </div>
+                    )}
+
+                    {project.installSteps && project.installSteps.length > 0 && (
+                      <div className="space-y-2">
+                        <div className="flex items-baseline justify-between gap-3">
+                          <h3 className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+                            Add to home screen
+                          </h3>
+                          <span className="font-mono text-[10px] text-zinc-400">No app store needed</span>
+                        </div>
+                        <div className="grid gap-2 sm:grid-cols-2">
+                          {project.installSteps.map((item) => (
+                            <div
+                              key={item.device}
+                              className="rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900"
+                            >
+                              <p className="flex items-center gap-1.5 text-[13px] font-semibold text-zinc-900 dark:text-zinc-100">
+                                <Smartphone aria-hidden="true" className="h-3.5 w-3.5 text-zinc-400" />
+                                {item.device}
+                                <span className="font-mono text-[10px] font-normal uppercase tracking-wider text-zinc-400">
+                                  {item.browser}
+                                </span>
+                              </p>
+                              <ol className="mt-2 space-y-1">
+                                {item.steps.map((step, i) => (
+                                  <li key={step} className="flex gap-2 text-[13px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+                                    <span className="mt-0.75 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-white font-mono text-[9px] text-zinc-500 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:ring-zinc-700">
+                                      {i + 1}
+                                    </span>
+                                    {step}
+                                  </li>
+                                ))}
+                              </ol>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     )}
 

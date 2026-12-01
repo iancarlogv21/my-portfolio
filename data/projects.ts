@@ -47,6 +47,8 @@ export interface ProjectItem {
   desktopVideo?: string;
   /** Animated mascot shown in the device showcase. */
   mascot?: "pawi";
+  /** "Add to home screen" steps per phone, shown in the details panel. */
+  installSteps?: { device: string; browser: string; steps: string[] }[];
   /** Gets its own large device showcase (home page and All Projects) instead of a grid card. */
   showcase?: boolean;
   /** Optional module slideshow shown in the preview instead of `src`. */
@@ -117,7 +119,7 @@ export const portfolioItems: ProjectItem[] = [
     title: "Pawi",
     tag: "AI Chatbot SaaS",
     category: "websites-apps",
-    desc: "A multi-tenant AI chatbot SaaS for Philippine small businesses. It answers customers 24/7 in English, Tagalog and Taglish from the owner's own info and FAQs, captures leads and takes booking requests. Built with AI pair-programming (Claude Code).",
+    desc: "A multi-tenant AI chatbot SaaS for Philippine small businesses. It answers customers 24/7 in English, Tagalog and Taglish from the owner's own info and FAQs, captures leads and takes booking requests.",
     // Full-page capture of the live landing page, so the preview can scroll
     src: "/pawi/landing-full.png",
     // Full-page capture of the mobile site, scrolled inside a phone frame
@@ -125,6 +127,10 @@ export const portfolioItems: ProjectItem[] = [
     desktopScreen: { src: "/pawi/desktop-full.webp", width: 1440, height: 2589 },
     mascot: "pawi",
     showcase: true,
+    installSteps: [
+      { device: "iPhone", browser: "Safari", steps: ["Tap Share", "Add to Home Screen"] },
+      { device: "Android", browser: "Chrome", steps: ["Tap the ⋮ menu", "Add to Home screen or Install app"] },
+    ],
     link: "https://pawi.ianventura.com",
     displayUrl: "pawi.ianventura.com",
     linkType: "live",
@@ -137,7 +143,8 @@ export const portfolioItems: ProjectItem[] = [
       "Owner dashboard for business info, FAQs, conversations, leads and bookings",
       "Multi-tenant security with Supabase Row Level Security on every table",
       "Plans with a 14-day free trial, GCash/Maya payments and an admin approval panel",
-      "Installable app for owners and Data Privacy Act (RA 10173) compliance",
+      "Owners can add the dashboard to their phone's home screen and open it like an app, no app store needed",
+      "Follows the Data Privacy Act (RA 10173): privacy policy, account deletion and automatic data cleanup",
     ],
     caseStudy: {
       problem:
