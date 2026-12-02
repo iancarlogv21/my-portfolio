@@ -147,7 +147,11 @@ export default function Sidebar({
 
         {/* Navigation: the open page gets a sliding highlight and an arrow */}
         <nav className="font-mono text-xs">
-          <p className="mb-2 px-2.5 text-[10px] uppercase tracking-[0.18em] text-zinc-400">Explore</p>
+          {/* Section heading, not a button: lines up with the name and trails off in a hairline */}
+          <p aria-hidden="true" className="mb-2 flex items-center gap-3 text-[9px] uppercase tracking-[0.2em] text-zinc-400 dark:text-zinc-600">
+            Explore
+            <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800/70" />
+          </p>
           <ul className="space-y-0.5">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
