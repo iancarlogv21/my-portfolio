@@ -20,30 +20,33 @@ const featured = portfolioItems.find((p) => p.featured) ?? portfolioItems[0];
 const showcases = portfolioItems.filter((p) => p.showcase && p !== featured);
 const designs = portfolioItems.filter((p) => p.category === "design");
 
-/** Large project showcase: the preview (browser frame or device showcase) above one slim info row. */
-export function FeaturedProject({ project, onOpen }: { project: ProjectItem; onOpen: () => void }) {
+/**
+ * Large project showcase: the preview (browser frame or device showcase) above one slim info row.
+ * `compact` is for two side by side: the info row stacks and the device showcase fills the preview height.
+ */
+export function FeaturedProject({ project, onOpen, compact = false }: { project: ProjectItem; onOpen: () => void; compact?: boolean }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, ease }}
-      className="group space-y-3"
+      className={`group ${compact ? "flex flex-col gap-3" : "space-y-3"}`}
     >
       {/* The browser frame is the card: no extra border or padding around it */}
       <div
         onClick={onOpen}
-        className="relative cursor-pointer rounded-xl shadow-sm transition-shadow duration-300 group-hover:shadow-lg group-hover:shadow-zinc-900/5 dark:group-hover:shadow-black/30"
+        className={`relative cursor-pointer rounded-xl shadow-sm ${compact ? "flex-1" : ""} transition-shadow duration-300 group-hover:shadow-lg group-hover:shadow-zinc-900/5 dark:group-hover:shadow-black/30`}
       >
         {project.showcase ? (
-          <DeviceShowcase project={project} />
+          <DeviceShowcase project={project} className={compact ? "lg:absolute lg:inset-0 lg:aspect-auto" : ""} />
         ) : (
           <BrowserPreview project={project} autoPlay className="aspect-[16/10]" />
         )}
       </div>
 
       {/* One slim row on desktop (identity left, actions right); stacked on phones */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className={`flex flex-col gap-3 ${compact ? "lg:gap-2.5" : "sm:flex-row sm:items-center sm:justify-between"}`}>
         <div className="flex min-w-0 items-center gap-2.5">
           <h3 className="truncate text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
             {/* Title opens the details panel (keyboard users included) */}
@@ -62,7 +65,7 @@ export function FeaturedProject({ project, onOpen }: { project: ProjectItem; onO
         </div>
 
         <div className="flex shrink-0 items-center gap-2 [&>a]:flex-1 [&>a]:justify-center [&>button]:flex-1 [&>button]:justify-center sm:[&>a]:flex-none sm:[&>button]:flex-none">
-          <div className="mr-1 hidden lg:block">
+          <div className={`mr-1 hidden ${compact ? "" : "lg:block"}`}>
             <StackLogos stack={project.stack} max={5} />
           </div>
           <button
@@ -90,7 +93,7 @@ export function FeaturedProject({ project, onOpen }: { project: ProjectItem; onO
 }
 
 /** 3D carousel of design work: the center design faces front and auto-previews its page. */
-function DesignCoverflow({ onOpen }: { onOpen: (p: ProjectItem) => void }) {
+export function DesignCoverflow({ onOpen, compact = false }: { onOpen: (p: ProjectItem) => void; compact?: boolean }) {
   const [active, setActive] = useState(0);
   const isMobile = useMediaQuery("(max-width: 639px)");
   const n = designs.length;
@@ -106,11 +109,11 @@ function DesignCoverflow({ onOpen }: { onOpen: (p: ProjectItem) => void }) {
   };
 
   const spread = isMobile ? 62 : 58; // % of card width
-  const cardWidth = isMobile ? "78%" : "56%";
+  const cardWidth = isMobile ? "78%" : compact ? "62%" : "56%";
 
   return (
     <div className="space-y-4">
-      <h3 className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+      <h3 className={`font-mono text-[10px] uppercase tracking-widest text-zinc-400 ${compact ? "hidden" : ""}`}>
         Design work · {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
       </h3>
 
@@ -120,7 +123,7 @@ function DesignCoverflow({ onOpen }: { onOpen: (p: ProjectItem) => void }) {
           if (Math.abs(info.offset.x) > 50 && Math.abs(info.offset.x) > Math.abs(info.offset.y)) go(info.offset.x < 0 ? 1 : -1);
         }}
         className="relative touch-pan-y select-none"
-        style={{ perspective: 1400, height: isMobile ? 240 : 360 }}
+        style={{ perspective: 1400, height: isMobile ? 240 : compact ? 300 : 360 }}
       >
         {designs.map((p, i) => {
           const d = offsetOf(i);
@@ -222,13 +225,14 @@ export default function ProjectsSection({ onOpenAllProjects }: ProjectsProps) {
         </button>
       </div>
 
-      <FeaturedProject project={featured} onOpen={() => open(featured)} />
+      {/* AutoService and Pawi side by side on wide screens, stacked on phones and tablets */}
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-5">
+        <FeaturedProject project={featured} onOpen={() => open(featured)} compact />
+        {showcases.map((p) => (
+          <FeaturedProject key={p.id} project={p} onOpen={() => open(p)} compact />
+        ))}
+      </div>
 
-      {showcases.map((p) => (
-        <FeaturedProject key={p.id} project={p} onOpen={() => open(p)} />
-      ))}
-
-      {designs.length > 0 && <DesignCoverflow onOpen={open} />}
 
 
       <ProjectDrawer

@@ -7,39 +7,33 @@ import type { ThemeMode } from "@/components/Sidebar";
 import Sidebar from "@/components/Sidebar";
 import MobileHeader from "@/components/MobileHeader";
 import HeroAbout from "@/components/HeroAbout";
-import WhatIDo from "@/components/WhatIDo";
-import AskAI from "@/components/AskAI";
 import { CommunityProvider } from "@/components/CommunityChat";
-import BlogsSection from "@/components/BlogsSection";
 import ProjectsSection from "@/components/ProjectsSection";
-import ExperienceSection from "@/components/ExperienceSection";
-import TechStack from "@/components/TechStack";
-import CertificationsSection from "@/components/CertificationsSection";
-import RecommendationsSection from "@/components/RecommendationsSection";
 import GithubSection from "@/components/GithubSection";
 
 /* Full-Screen Modals with Dynamic Imports */
-import BlogsModal from "@/components/BlogsModal";
 import ExperienceModal from "@/components/ExperienceModal";
-import RecommendationsModal from "@/components/RecommendationsModal";
 import dynamic from "next/dynamic";
 
 const CertificationsModal = dynamic(() => import("@/components/CertificationsModal"), { ssr: false });
 const AllProjectsModal = dynamic(() => import("@/components/AllProjectsModal"), { ssr: false });
+// Loaded only when needed, so the first visit downloads less JavaScript
+const BlogsModal = dynamic(() => import("@/components/BlogsModal"), { ssr: false });
+const RecommendationsModal = dynamic(() => import("@/components/RecommendationsModal"), { ssr: false });
+const TechStackModal = dynamic(() => import("@/components/TechStackModal"), { ssr: false });
+const AskAI = dynamic(() => import("@/components/AskAI"), { ssr: false });
 
-import TechStackModal from "@/components/TechStackModal";
 
 import { playSound, preloadSounds } from "@/utils/sound";
 import MomentsSection from "@/components/MomentsSection";
+import SectionLabel from "@/components/SectionLabel";
+import { FeaturedCert } from "@/components/CertCards";
+import { totalCerts } from "@/data/certifications";
+import { BlogTile, DesignTile, ExperienceTile, QuoteTile, ServicesTile, StackTile, Tile, TileAction } from "@/components/Bento";
 import Spotlight from "@/components/Spotlight";
 
 /* Safe Component Casts to completely bypass external prop type restrictions */
-const SafeBlogsSection = BlogsSection as any;
 const SafeProjectsSection = ProjectsSection as any;
-const SafeExperienceSection = ExperienceSection as any;
-const SafeTechStack = TechStack as any;
-const SafeCertificationsSection = CertificationsSection as any;
-const SafeRecommendationsSection = RecommendationsSection as any;
 const SafeGithubSection = GithubSection as any;
 const SafeAllProjectsModal = AllProjectsModal as any;
 const SafeCertificationsModal = CertificationsModal as any;
@@ -303,7 +297,8 @@ export default function PortfolioPage() {
             isTechModalOpen ? "tech-stack" :
             isCertModalOpen ? "certifications" :
             isRecModalOpen ? "recommendations" :
-            activeSection
+            // Scrolling the home page doesn't move the arrow: it only marks the page you opened
+            "about"
           }
         />
       </aside>
@@ -318,13 +313,13 @@ export default function PortfolioPage() {
 
       {/* Main Content Area */}
       <div className="relative z-10 flex-1 flex justify-center overflow-x-hidden w-full">
-        <main className="w-full max-w-4xl px-4 md:px-12 py-8 md:py-16 space-y-16 md:space-y-24">
+        <main className="w-full max-w-6xl space-y-10 px-4 py-8 md:space-y-12 md:px-8 md:py-12 xl:px-12">
           {/* Hero */}
-          <div id="about">
+          <div id="about" className="mx-auto max-w-5xl">
             <HeroAbout />
           </div>
 
-          {/* Selected work first: recruiters and clients see projects right away (01) */}
+          {/* Selected work: AutoService and Pawi side by side */}
           <div id="projects">
             <SafeProjectsSection
               onOpenAllProjects={() => { handleCloseAllModals(); setProjectModalTab("all"); setIsAllProjectsOpen(true); }}
@@ -332,26 +327,36 @@ export default function PortfolioPage() {
             />
           </div>
 
-          {/* Services, collapsed by default to keep the page short */}
-          <WhatIDo
-            onOpenProjects={(category: string) => {
-              handleCloseAllModals();
-              setProjectModalTab(category);
-              setIsAllProjectsOpen(true);
-            }}
-          />
+          {/* Everything else as one compact bento grid */}
+          <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-6 lg:grid-cols-12">
+            <DesignTile className="md:col-span-6 lg:col-span-7" />
+            <ServicesTile
+              className="md:col-span-6 lg:col-span-5"
+              onOpenProjects={(category: string) => {
+                handleCloseAllModals();
+                setProjectModalTab(category);
+                setIsAllProjectsOpen(true);
+              }}
+            />
 
-          <div id="experience"><SafeExperienceSection onOpenModal={() => { handleCloseAllModals(); setIsExpModalOpen(true); }} /></div>
-          <div id="tech-stack"><SafeTechStack onOpenAllTech={() => { handleCloseAllModals(); setIsTechModalOpen(true); }} /></div>
-          <div id="certifications"><SafeCertificationsSection onOpenModal={() => { handleCloseAllModals(); setIsCertModalOpen(true); }} /></div>
-          <div id="blogs"><SafeBlogsSection onOpenModal={() => { handleCloseAllModals(); setIsBlogModalOpen(true); }} /></div>
-          <div id="recommendations"><SafeRecommendationsSection onOpenModal={() => { handleCloseAllModals(); setIsRecModalOpen(true); }} /></div>
-          
-          {/* GitHub Activity Section (07) */}
-          <div id="github"><SafeGithubSection /></div>
+            <ExperienceTile className="md:col-span-3 lg:col-span-4" onOpen={() => { handleCloseAllModals(); setIsExpModalOpen(true); }} />
+            <StackTile className="md:col-span-3 lg:col-span-4" onOpen={() => { handleCloseAllModals(); setIsTechModalOpen(true); }} />
+            <QuoteTile className="md:col-span-6 lg:col-span-4" onOpen={() => { handleCloseAllModals(); setIsRecModalOpen(true); }} />
 
-          {/* Personal & Moments (08) */}
-          <div id="gallery"><MomentsSection /></div>
+            <section id="certifications" className="min-w-0 space-y-4 md:col-span-6 lg:col-span-7">
+              <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800/70">
+                <SectionLabel>certifications</SectionLabel>
+                <TileAction onClick={() => { handleCloseAllModals(); setIsCertModalOpen(true); }}>all {totalCerts} →</TileAction>
+              </div>
+              <FeaturedCert />
+            </section>
+            <BlogTile className="md:col-span-6 lg:col-span-5" onOpen={() => { handleCloseAllModals(); setIsBlogModalOpen(true); }} />
+
+            <div className="min-w-0 md:col-span-6 lg:col-span-8"><SafeGithubSection /></div>
+            <Tile id="gallery" label="moments" className="md:col-span-6 lg:col-span-4">
+              <MomentsSection compact />
+            </Tile>
+          </div>
         </main>
       </div>
 

@@ -12,7 +12,7 @@ interface TechStackProps {
 }
 
 /** [label shown here, name in the full stack list] */
-const stack: [string, string][] = [
+export const stack: [string, string][] = [
   ["PHP", "PHP"],
   ["Laravel", "Laravel"],
   ["React", "React.js"],

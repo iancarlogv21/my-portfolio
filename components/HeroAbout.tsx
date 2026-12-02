@@ -176,7 +176,7 @@ function AnimatedName() {
   return (
     <h1
       aria-label={NAME}
-      className="font-mono text-[26px] font-bold leading-tight tracking-tight sm:text-3xl"
+      className="font-mono text-[28px] font-normal leading-tight tracking-tight sm:text-4xl"
     >
       {/* Letters animate one by one; each word stays together so lines break between words */}
       {NAME.split(" ").map((word, w, words) => {

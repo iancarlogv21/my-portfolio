@@ -72,8 +72,8 @@ export default function RecommendationsModal({
             {recommendations.map((rec, i) => (
               <div key={i} className="p-8 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 space-y-4 shadow-sm">
                 <p 
-                  className="text-base md:text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed"
-                  style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                  className="font-serif text-base md:text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed"
+                 
                 >
                   &ldquo;{rec.text}&rdquo;
                 </p>

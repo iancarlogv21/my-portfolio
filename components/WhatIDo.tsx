@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import SectionLabel from "./SectionLabel";
 
-type Service = {
+export type Service = {
   id: string;
   title: string;
   icon: ComponentType<SVGProps<SVGSVGElement>>;
@@ -26,7 +26,7 @@ type Service = {
   category?: string;
 };
 
-const services: Service[] = [
+export const services: Service[] = [
   {
     id: "ai",
     title: "Generative AI",

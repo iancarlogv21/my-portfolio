@@ -10,7 +10,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function Image() {
-  const photo = await readFile(join(process.cwd(), "public/carlo.png"), "base64");
+  const photo = await readFile(join(process.cwd(), "public/carlo.jpg"), "base64");
 
   return new ImageResponse(
     (
@@ -31,7 +31,7 @@ export default async function Image() {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={`data:image/png;base64,${photo}`}
+          src={`data:image/jpeg;base64,${photo}`}
           alt=""
           width={300}
           height={400}

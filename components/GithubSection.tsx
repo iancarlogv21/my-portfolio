@@ -123,7 +123,7 @@ export default function GithubSection() {
   return (
     <section id="github" className="w-full space-y-5">
       <div className="flex w-full items-center justify-between">
-        <SectionLabel index="07">github activity</SectionLabel>
+        <SectionLabel>github activity</SectionLabel>
         <a
           href={`https://github.com/${USERNAME}`}
           target="_blank"

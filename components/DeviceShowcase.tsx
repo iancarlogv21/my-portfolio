@@ -93,7 +93,7 @@ function Screen({
  * scrolling through the live site, with the animated mascot. No labels or address bar.
  * Phones get the phone alone, large and portrait.
  */
-export default function DeviceShowcase({ project }: { project: ProjectItem }) {
+export default function DeviceShowcase({ project, className = "" }: { project: ProjectItem; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.2 });
 
@@ -109,7 +109,7 @@ export default function DeviceShowcase({ project }: { project: ProjectItem }) {
     <div
       ref={ref}
       data-paused={inView ? "false" : "true"}
-      className="relative flex justify-center overflow-hidden rounded-2xl border border-zinc-200 bg-gradient-to-br from-zinc-50 via-white to-zinc-100 py-10 sm:block sm:aspect-[16/9] sm:py-0 dark:border-zinc-800 dark:from-zinc-900 dark:via-zinc-950 dark:to-zinc-900"
+      className={`relative flex justify-center overflow-hidden rounded-2xl border border-zinc-200 bg-gradient-to-br from-zinc-50 via-white to-zinc-100 py-10 sm:block sm:aspect-[16/9] sm:py-0 dark:border-zinc-800 dark:from-zinc-900 dark:via-zinc-950 dark:to-zinc-900 ${className}`}
     >
       {/* Soft dot texture */}
       <div

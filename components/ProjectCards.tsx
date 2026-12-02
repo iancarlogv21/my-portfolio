@@ -12,8 +12,9 @@ import {
   type PointerEvent,
 } from "react";
 import { AnimatePresence, motion, useInView, useMotionValue, useSpring } from "framer-motion";
-import { ArrowUpRight, Lock, MousePointer2 } from "lucide-react";
+import { ArrowUpRight, Lock } from "lucide-react";
 import TechIcon from "./TechIcon";
+import { PawiMascot } from "./DeviceShowcase";
 import { getTech } from "@/data/tech-stack";
 import { projectStatusLabel, type ProjectItem, type ProjectStatus } from "@/data/projects";
 
@@ -101,6 +102,7 @@ function SinglePreview({
   autoOnTouch = true,
   autoPlay = true,
   grow = false,
+  bare = false,
 }: {
   project: ProjectItem;
   className?: string;
@@ -109,6 +111,8 @@ function SinglePreview({
   autoPlay?: boolean;
   /** Stretch to fill a flex parent (used by the large featured tile). */
   grow?: boolean;
+  /** No browser bar on top. */
+  bare?: boolean;
 }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -151,6 +155,8 @@ function SinglePreview({
       }`}
     >
       {/* Browser chrome */}
+      {!bare && (
+        <>
       <div className="flex items-center gap-2 border-b border-zinc-200 bg-white px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900">
         <span aria-hidden="true" className="flex gap-1">
           <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
@@ -166,6 +172,9 @@ function SinglePreview({
         </span>
         <span aria-hidden="true" className="w-[30px]" />
       </div>
+
+        </>
+      )}
 
       {/* Viewport */}
       <div
@@ -187,12 +196,6 @@ function SinglePreview({
               : "preview-img absolute inset-x-0 top-0 h-auto w-full"
           }
         />
-        {dist > 0 && (
-          <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-zinc-900/75 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-white backdrop-blur transition-opacity duration-300 [.preview-host:hover_&]:opacity-0">
-            <MousePointer2 aria-hidden="true" className="h-2.5 w-2.5" />
-            {autoPlay || isTouch ? "auto preview" : "hover to scroll"}
-          </span>
-        )}
       </div>
     </div>
   );
@@ -210,6 +213,8 @@ type PreviewProps = {
   grow?: boolean;
   /** Tall frame showing the whole phone (details panel). Only affects phone previews. */
   portrait?: boolean;
+  /** No browser bar on top; phones are shown whole, centered in the frame. */
+  bare?: boolean;
 };
 
 /**
@@ -233,7 +238,8 @@ const PHONE_H = 852;
  * Portrait mode (details panel) shows the whole phone; otherwise the phone is
  * larger and runs off the bottom of the frame so the screen is easy to read.
  */
-function PhonePreview({ project, className = "aspect-[16/10]", grow = false, portrait = false }: PreviewProps) {
+function PhonePreview({ project, className = "aspect-[16/10]", grow = false, portrait = false, bare = false }: PreviewProps) {
+  const whole = portrait || bare;
   const frameRef = useRef<HTMLDivElement>(null);
   const inView = useInView(frameRef, { amount: 0.3 });
   const screen = project.phoneScreen!;
@@ -248,19 +254,19 @@ function PhonePreview({ project, className = "aspect-[16/10]", grow = false, por
       }`}
     >
       {/* Same address bar as the other cards, so the grid lines up */}
-      {!portrait && <BrowserChrome address={project.displayUrl ?? displayUrl(project.link)} />}
+      {!whole && <BrowserChrome address={project.displayUrl ?? displayUrl(project.link)} />}
 
       <div
         ref={frameRef}
         data-paused={inView ? "false" : "true"}
         className={`relative overflow-hidden bg-gradient-to-b from-zinc-100 to-zinc-200/70 dark:from-zinc-900 dark:to-zinc-950 ${
-          portrait ? "flex aspect-[4/5] items-center justify-center" : className
+          portrait ? "flex aspect-[4/5] items-center justify-center" : bare ? `flex items-center justify-center ${className}` : className
         } ${grow ? "flex-1" : ""}`}
       >
         {/* Phone: the screen has the screenshot's exact shape; the bezel is drawn around it */}
         <div
           className={`aspect-[393/852] rounded-[14%/6.5%] bg-white shadow-[0_0_0_5px_#18181b,0_0_0_6px_#52525b,0_20px_30px_-12px_rgba(24,24,27,0.4)] transition-transform duration-500 ease-out [.preview-host:hover_&]:-translate-y-1 ${
-            portrait ? "relative h-[90%]" : "absolute left-1/2 top-[9%] h-[135%] -translate-x-1/2"
+            whole ? "relative h-[90%]" : "absolute left-1/2 top-[9%] h-[135%] -translate-x-1/2"
           }`}
         >
           <div className="h-full w-full overflow-hidden rounded-[inherit]">
@@ -278,6 +284,13 @@ function PhonePreview({ project, className = "aspect-[16/10]", grow = false, por
           </div>
           {/* Dynamic island */}
           <span aria-hidden="true" className="absolute left-1/2 top-[1.6%] h-[3.2%] w-[30%] -translate-x-1/2 rounded-full bg-zinc-900" />
+
+          {/* Animated mascot beside the phone */}
+          {project.mascot === "pawi" && (
+            <span className="absolute -left-[42%] top-[6%] flex aspect-square w-[30%] items-center justify-center rounded-full bg-white shadow-[0_8px_24px_-8px_rgba(15,118,110,0.45)] ring-1 ring-teal-100">
+              <PawiMascot className="h-[78%] w-[78%]" />
+            </span>
+          )}
         </div>
 
       </div>

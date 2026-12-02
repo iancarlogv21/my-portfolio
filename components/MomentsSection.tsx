@@ -8,10 +8,10 @@ import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 import SectionLabel from "./SectionLabel";
 
 const moments = [
-  { src: "/carlo.png", title: "Portrait" },
-  { src: "/personal-2.jpg", title: "Workspace" },
-  { src: "/personal-3.jpg", title: "Out & About" },
-  { src: "/personal-4.jpg", title: "Memories" },
+  { src: "/carlo.jpg", title: "Portrait" },
+  { src: "/personal-2.webp", title: "Workspace" },
+  { src: "/personal-3.webp", title: "Out & About" },
+  { src: "/personal-4.webp", title: "Memories" },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -153,20 +153,21 @@ function Lightbox({
   );
 }
 
-export default function MomentsSection() {
+/** `compact`: no header, a 2×2 grid of square photos (for a bento tile). */
+export default function MomentsSection({ compact = false }: { compact?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="space-y-6">
-        <div className="flex items-center justify-between">
+      <div className={compact ? "" : "space-y-6"}>
+        <div className={`flex items-center justify-between ${compact ? "hidden" : ""}`}>
           <SectionLabel index="08">personal &amp; moments</SectionLabel>
           <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
             {String(moments.length).padStart(2, "0")} photos
           </span>
         </div>
 
-        <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-4 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+        <div className={compact ? "grid grid-cols-2 gap-2.5" : "-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-4 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"}>
           {moments.map((m, i) => (
             <motion.button
               key={m.src}
@@ -177,7 +178,7 @@ export default function MomentsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, delay: i * 0.08, ease }}
-              className={`group relative cursor-pointer overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 text-left outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 aspect-[4/5] w-[42%] shrink-0 snap-start sm:w-[30%] md:w-auto`}
+              className={`group relative cursor-pointer overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 text-left outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 ${compact ? "aspect-square rounded-xl" : "aspect-[4/5] w-[42%] shrink-0 snap-start sm:w-[30%] md:w-auto"}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
