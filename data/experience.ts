@@ -35,6 +35,17 @@ export const timeline: Experience[] = [
     current: true,
   },
   {
+    id: "shipped-apps",
+    year: "2026",
+    title: "Shipped Apps: Api, Tali & Pawi",
+    org: "Personal Projects · Live on ianventura.com",
+    desc: "Built and launched three live web apps end to end: a real-time quiz game, an AI study planner, and an AI chatbot for small businesses.",
+    type: "project",
+    tags: ["Next.js", "Supabase", "Gemini", "PWA"],
+    current: true,
+    link: "https://api.ianventura.com",
+  },
+  {
     id: "capstone",
     year: "2026",
     title: "Capstone Project",

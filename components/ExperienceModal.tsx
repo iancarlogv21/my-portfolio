@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useMemo, useRef, useState } from "react";
+import { portfolioItems } from "@/data/projects";
 import {
   AnimatePresence,
   MotionConfig,
@@ -225,7 +226,8 @@ function ExperienceContent() {
           <div className="grid grid-cols-3 gap-2 sm:max-w-md">
             {[
               { value: String(timeline.length), label: "Milestones" },
-              { value: String(timeline.filter((t) => t.type === "project").length), label: "Projects" },
+              // Same count as the Projects page, so it grows on its own with every new project
+              { value: String(portfolioItems.length), label: "Projects" },
               { value: span, label: "Journey" },
             ].map((s) => (
               <div
