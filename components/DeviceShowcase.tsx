@@ -79,7 +79,7 @@ function Screen({
     <img
       src={capture.src}
       srcSet={captureSrcSet(capture)}
-      sizes={ratio === PHONE_RATIO ? "(max-width: 639px) 62vw, 300px" : undefined}
+      sizes={ratio === PHONE_RATIO ? "(max-width: 639px) 34vw, 300px" : undefined}
       alt={alt}
       width={capture.width}
       height={capture.height}

@@ -44,13 +44,8 @@ function Phone({ app, playing }: { app: ProjectItem; playing: boolean }) {
       data-paused={playing ? "false" : "true"}
       // Real iPhone 15 Pro body: 71.6 x 146.6 mm
       style={{ aspectRatio: "71.6 / 146.6" }}
-      className="relative h-full [transform-style:preserve-3d]"
+      className="relative h-full"
     >
-      {/* Side walls: give the phone real thickness when it turns */}
-      <span aria-hidden="true" className="absolute inset-y-[6%] left-0 w-[9px] origin-left bg-gradient-to-b from-zinc-500 via-zinc-700 to-zinc-500 [transform:rotateY(90deg)]" />
-      <span aria-hidden="true" className="absolute inset-y-[6%] right-0 w-[9px] origin-right bg-gradient-to-b from-zinc-500 via-zinc-700 to-zinc-500 [transform:rotateY(-90deg)]" />
-
-
       {/* Metal band */}
       <div className="absolute inset-0 rounded-[17%/8.3%] bg-gradient-to-br from-zinc-300 via-zinc-500 to-zinc-300 p-[1%] shadow-[0_18px_22px_-14px_rgba(24,24,27,0.4)] dark:from-zinc-500 dark:via-zinc-700 dark:to-zinc-500">
         {/* Bezel */}
@@ -74,11 +69,11 @@ function Phone({ app, playing }: { app: ProjectItem; playing: boolean }) {
               <img
                 src={screen.src}
                 srcSet={captureSrcSet(screen)}
-                sizes="(max-width: 639px) 60vw, 260px"
+                // Phones: the 450px copy (iOS Safari leaves very tall images blank when memory runs short)
+                sizes="(max-width: 639px) 34vw, 260px"
                 alt={`${app.title} on a phone`}
                 width={screen.width}
                 height={screen.height}
-                loading="lazy"
                 decoding="async"
                 draggable={false}
                 style={style}
@@ -170,14 +165,15 @@ export default function AppTrio({
               // Phones: one at a time, the others slide out of view. Wider screens: all three, close together
               animate={{
                 x: `${-50 + d * (narrow ? 140 : 96)}%`,
-                rotateY: center ? 0 : d < 0 ? 22 : -22,
+                // Phones get no 3D at all: iOS Safari can blank out rounded screens inside 3D transforms
+                rotateY: center || narrow ? 0 : d < 0 ? 22 : -22,
                 // The front phone stays flat so its text renders crisp
-                rotateX: center ? 0 : 2,
+                rotateX: center || narrow ? 0 : 2,
                 scale: center ? 1 : 0.84,
                 opacity: narrow && !center ? 0 : 1,
               }}
               transition={{ type: "spring", stiffness: 210, damping: 26 }}
-              style={{ zIndex: center ? 10 : 5, transformStyle: center ? "flat" : "preserve-3d" }}
+              style={{ zIndex: center ? 10 : 5 }}
               className={`absolute left-1/2 top-[2%] h-[90%] cursor-pointer outline-none transition-[filter] duration-300 focus-visible:ring-2 focus-visible:ring-zinc-400 ${
                 center ? "" : "pointer-events-none grayscale-[35%] hover:grayscale-0 sm:pointer-events-auto"
               }`}
