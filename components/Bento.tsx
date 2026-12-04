@@ -217,7 +217,7 @@ export function StackTile({ className = "", onOpen }: { className?: string; onOp
             <span
               key={label}
               style={{ "--brand": brandColor(item) } as CSSProperties}
-              className="group inline-flex cursor-default items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1.5 font-mono text-[11px] text-zinc-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-[color:var(--brand)] hover:bg-white dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+              className="group inline-flex cursor-default items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1.5 font-mono text-[11px] text-zinc-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-[color:var(--brand)] hover:bg-white dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-[color:var(--brand)] dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
             >
               <span className="grayscale transition group-hover:grayscale-0">
                 <TechIcon item={item} className="h-3 w-3" />
