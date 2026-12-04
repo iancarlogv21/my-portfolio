@@ -197,12 +197,17 @@ function RollingCount({ value }: { value: number }) {
   );
 }
 
+/** Most viewer faces shown side by side before the rest become "+N". */
+const MAX_FACES = 3;
+
 /* ---------- sidebar widget ---------- */
 
 export default function CommunitySidebarWidget() {
   const { enabled, viewers, count, open, toggle } = useContext(CommunityContext);
   if (!enabled) return null;
-  const shown = viewers.slice(0, 5);
+  // Up to three faces; everyone else is counted in a "+N" bubble at the end of the stack
+  const shown = viewers.slice(0, MAX_FACES);
+  const extra = viewers.length - shown.length;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -225,11 +230,21 @@ export default function CommunitySidebarWidget() {
                   <Avatar seed={v.seed} look={v.look} size={24} />
                 </motion.span>
               ))}
+              {extra > 0 && (
+                <motion.span
+                  key="extra"
+                  layout
+                  initial={{ opacity: 0, scale: 0.4 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.4 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 26 }}
+                  className="flex h-6 min-w-6 items-center justify-center rounded-full bg-zinc-100 px-1 font-mono text-[9px] font-semibold text-zinc-600 ring-2 ring-white dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-950"
+                >
+                  +{extra}
+                </motion.span>
+              )}
             </AnimatePresence>
           </div>
-          {viewers.length > shown.length && (
-            <span className="font-mono text-[10px] text-zinc-400">+{viewers.length - shown.length}</span>
-          )}
         </div>
 
         <p className="flex items-center gap-1.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
@@ -519,11 +534,16 @@ function ChatPanel({
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="hidden -space-x-1.5 sm:flex">
-                    {viewers.slice(0, 4).map((v) => (
+                    {viewers.slice(0, MAX_FACES).map((v) => (
                       <span key={v.key} title={v.nickname} className="rounded-full">
                         <Avatar seed={v.seed} look={v.look} size={24} />
                       </span>
                     ))}
+                    {viewers.length > MAX_FACES && (
+                      <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-zinc-100 px-1 font-mono text-[9px] font-semibold text-zinc-600 ring-2 ring-white dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-950">
+                        +{viewers.length - MAX_FACES}
+                      </span>
+                    )}
                   </div>
                   <button
                     type="button"
