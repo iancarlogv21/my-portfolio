@@ -122,18 +122,21 @@ aside {
 /* ---------- Cursor spotlight on the dot grid ---------- */
 /* A brighter copy of the dots, only visible in a circle around the pointer. */
 .bg-spotlight {
-  --spot-x: -999px;
-  --spot-y: -999px;
+  /* A small 440px circle that moves with transform (no full-screen repaint on every mouse move).
+     JS shifts its background by the same amount, so the dots stay lined up with the grid. */
   --spot-dot: rgb(24 24 27 / 0.45);
   --spot-glow: rgb(24 24 27 / 0.05);
+  width: 440px;
+  height: 440px;
   background-image:
     radial-gradient(circle at 1px 1px, var(--spot-dot) 1px, transparent 0),
-    radial-gradient(420px circle at var(--spot-x) var(--spot-y), var(--spot-glow), transparent 70%);
+    radial-gradient(circle at center, var(--spot-glow), transparent 70%);
   background-size: 24px 24px, 100% 100%;
-  mask-image: radial-gradient(220px circle at var(--spot-x) var(--spot-y), black, transparent 75%);
-  -webkit-mask-image: radial-gradient(220px circle at var(--spot-x) var(--spot-y), black, transparent 75%);
+  mask-image: radial-gradient(circle at center, black, transparent 50%);
+  -webkit-mask-image: radial-gradient(circle at center, black, transparent 50%);
   opacity: 0;
   transition: opacity 400ms ease;
+  will-change: transform;
 }
 
 .bg-spotlight[data-active="true"] {
@@ -287,14 +290,18 @@ aside {
   animation: gallery-zoom var(--slide-dur, 5s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Tall slide: hold at the top, then scroll to the bottom */
+/* Tall slide: hold at the top, scroll to the bottom, then back up before the next slide */
 @keyframes gallery-pan {
   0%,
-  12% {
+  8% {
     transform: translateY(0);
   }
-  100% {
+  46%,
+  56% {
     transform: translateY(calc(-100% + 100cqh));
+  }
+  100% {
+    transform: translateY(0);
   }
 }
 

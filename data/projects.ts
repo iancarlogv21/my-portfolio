@@ -24,7 +24,13 @@ export type GallerySlide = {
 };
 
 /** A full-page screenshot and its pixel size. */
-export type ScreenCapture = { src: string; width: number; height: number };
+export type ScreenCapture = {
+  src: string;
+  width: number;
+  height: number;
+  /** Smaller copies (same name + "-300" / "-450"), so the phone screens stay crisp at 100% zoom. */
+  responsive?: boolean;
+};
 
 export interface ProjectItem {
   id: string;
@@ -43,8 +49,14 @@ export interface ProjectItem {
   phoneVideo?: string;
   /** Optional full-page desktop screenshot, scrolled in the device showcase. */
   desktopScreen?: ScreenCapture;
-  /** Optional screen recording for the desktop window. */
+  /** Optional screen recording for the desktop window (short, silent, loops). */
   desktopVideo?: string;
+  /** Optional full product demo (with sound), opened from a "Watch demo" button. */
+  demoVideo?: string;
+  /** Still frame shown before the demo video plays. */
+  demoPoster?: string;
+  /** App icon (square), shown in the apps showcase. */
+  icon?: string;
   /** Animated mascot shown in the device showcase. */
   mascot?: "pawi";
   /** "Add to home screen" steps per phone, shown in the details panel. */
@@ -83,36 +95,58 @@ export const projectCategories: { id: "all" | ProjectCategory; label: string }[]
 
 export const portfolioItems: ProjectItem[] = [
   // Websites & Apps
+  // Shipped apps first: the Projects page highlights them (Api first)
   {
-    id: "autoservice",
-    title: "AutoService",
-    tag: "Capstone",
+    id: "api",
+    title: "Api",
+    tag: "Live Quiz App",
     category: "websites-apps",
-    desc: "Workshop management and analytics for independent auto repair shops: a marketing landing page plus customer, admin, and service-advisor portals. Built with Next.js, TypeScript, Tailwind CSS, and Supabase Auth.",
-    // Full-page capture of the live site, so the preview can scroll
-    src: "/autoservice-full.webp",
-    link: "https://auto-service-lemon.vercel.app/",
-    displayUrl: "autoservice",
-    // Module slideshow (sample data only, no real customer information)
-    gallery: [
-      { src: "/autoservice-full.webp", label: "Landing page", path: "autoservice", pan: true, seconds: 6 },
-      { src: "/autoservice/admin-operations.png", label: "Admin · Operations view", path: "autoservice/admin" },
-      { src: "/autoservice/admin-bays.png", label: "Admin · Bays & slots", path: "autoservice/admin/bays" },
-      { src: "/autoservice/admin-staff.png", label: "Admin · Staff & settings", path: "autoservice/admin/staff" },
-      { src: "/autoservice/advisor-intake.png", label: "Service advisor · Intake & scheduling", path: "autoservice/intake" },
-      { src: "/autoservice/customer-booking.png", label: "Customer · Book appointment", path: "autoservice/book" },
-    ],
+    desc: "A real-time quiz bee for classrooms, friends and family. Questions show on the big screen and everyone answers on their phones, with no app to install.",
+    src: "/apps/api-mobile.webp",
+    phoneScreen: { src: "/apps/api-mobile.webp", width: 590, height: 7155, responsive: true },
+    desktopScreen: { src: "/apps/api-desktop.webp", width: 1440, height: 2576 },
+    demoVideo: "/videos/api-demo.mp4",
+    demoPoster: "/videos/api-poster.webp",
+    icon: "/apps/api.svg",
+    showcase: true,
+    link: "https://api.ianventura.com",
+    displayUrl: "api.ianventura.com",
     linkType: "live",
-    status: "in-progress",
+    status: "live",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Vercel"],
     highlights: [
-      "Separate portals for admins, service advisors and customers",
-      "Job orders, mechanic dispatching and live bay scheduling",
-      "Parts forecasting and customer approvals",
-      "Rule-based prescriptive analytics in the customer portal",
-      "Email and password sign-in with Supabase Auth and cookie sessions",
+      "Host on the big screen, players join from their phones with a code or QR",
+      "Quiz bee, recitation and practice modes, with teams and a live leaderboard",
+      "Real-time answers and scores with Supabase",
+      "Starter decks plus shareable decks, and results by class section",
+      "Works like an app on phones, no install needed",
     ],
-    featured: true,
+  },
+  {
+    id: "tali",
+    title: "Tali",
+    tag: "Study App",
+    category: "websites-apps",
+    desc: "An AI study planner and Pomodoro timer with focus analytics, guided by Tali the beagle. Syncs across devices and installs on the home screen.",
+    src: "/apps/tali-mobile.webp",
+    phoneScreen: { src: "/apps/tali-mobile.webp", width: 590, height: 16185, responsive: true },
+    desktopScreen: { src: "/apps/tali-desktop.webp", width: 1440, height: 6541 },
+    demoVideo: "/videos/tali-demo.mp4",
+    demoPoster: "/videos/tali-poster.webp",
+    icon: "/apps/tali.svg",
+    showcase: true,
+    link: "https://tali.ianventura.com",
+    displayUrl: "tali.ianventura.com",
+    linkType: "live",
+    status: "live",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Gemini", "Vercel"],
+    highlights: [
+      "Pomodoro timer with focus analytics and study streaks",
+      "AI study planner and study coach powered by Gemini",
+      "Focus soundscapes and shareable progress cards",
+      "Sign in to sync sessions across devices with Supabase",
+      "Installable on iPhone and Android home screens",
+    ],
   },
   {
     id: "pawi",
@@ -123,9 +157,10 @@ export const portfolioItems: ProjectItem[] = [
     // Full-page capture of the live landing page, so the preview can scroll
     src: "/pawi/landing-full.webp",
     // Full-page capture of the mobile site, scrolled inside a phone frame
-    phoneScreen: { src: "/pawi/mobile-full.webp", width: 786, height: 12626 },
+    phoneScreen: { src: "/pawi/mobile-full.webp", width: 786, height: 12626, responsive: true },
     desktopScreen: { src: "/pawi/desktop-full.webp", width: 1440, height: 2589 },
     mascot: "pawi",
+    icon: "/apps/pawi.svg",
     showcase: true,
     installSteps: [
       { device: "iPhone", browser: "Safari", steps: ["Tap Share", "Add to Home Screen"] },
@@ -156,6 +191,37 @@ export const portfolioItems: ProjectItem[] = [
     },
   },
   {
+    id: "autoservice",
+    title: "AutoService",
+    tag: "Capstone",
+    category: "websites-apps",
+    desc: "Workshop management and analytics for independent auto repair shops: a marketing landing page plus customer, admin, and service-advisor portals. Built with Next.js, TypeScript, Tailwind CSS, and Supabase Auth.",
+    // Full-page capture of the live site, so the preview can scroll
+    src: "/autoservice-full.webp",
+    link: "https://auto-service-lemon.vercel.app/",
+    displayUrl: "autoservice",
+    // Module slideshow (sample data only, no real customer information)
+    gallery: [
+      { src: "/autoservice-full.webp", label: "Landing page", path: "autoservice", pan: true, seconds: 13 },
+      { src: "/autoservice/admin-operations.png", label: "Admin · Operations view", path: "autoservice/admin" },
+      { src: "/autoservice/admin-bays.png", label: "Admin · Bays & slots", path: "autoservice/admin/bays" },
+      { src: "/autoservice/admin-staff.png", label: "Admin · Staff & settings", path: "autoservice/admin/staff" },
+      { src: "/autoservice/advisor-intake.png", label: "Service advisor · Intake & scheduling", path: "autoservice/intake" },
+      { src: "/autoservice/customer-booking.png", label: "Customer · Book appointment", path: "autoservice/book" },
+    ],
+    linkType: "live",
+    status: "in-progress",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Vercel"],
+    highlights: [
+      "Separate portals for admins, service advisors and customers",
+      "Job orders, mechanic dispatching and live bay scheduling",
+      "Parts forecasting and customer approvals",
+      "Rule-based prescriptive analytics in the customer portal",
+      "Email and password sign-in with Supabase Auth and cookie sessions",
+    ],
+    featured: true,
+  },
+  {
     id: "felms",
     title: "FELMS — Library Management System",
     tag: "Academic System",
@@ -167,8 +233,8 @@ export const portfolioItems: ProjectItem[] = [
     gallery: [
       // Other students' names, IDs and photos are blurred in these screenshots
       { src: "/felms/sign-in.webp", label: "Librarian portal · Sign in", path: "felms" },
-      { src: "/felms/admin-dashboard.webp", label: "Admin · Dashboard", path: "felms/dashboard", pan: true, seconds: 6 },
-      { src: "/felms/issue-book.webp", label: "Librarian · Issue a book", path: "felms/issue-book", pan: true, seconds: 6 },
+      { src: "/felms/admin-dashboard.webp", label: "Admin · Dashboard", path: "felms/dashboard", pan: true, seconds: 13 },
+      { src: "/felms/issue-book.webp", label: "Librarian · Issue a book", path: "felms/issue-book", pan: true, seconds: 13 },
     ],
     linkType: "live",
     status: "live",
@@ -268,3 +334,10 @@ export const portfolioItems: ProjectItem[] = [
     stack: ["Canva"],
   },
 ];
+
+/** srcSet for a capture with smaller copies, or undefined. */
+export function captureSrcSet(c: ScreenCapture) {
+  if (!c.responsive) return undefined;
+  const base = c.src.replace(/\.webp$/, "");
+  return `${base}-300.webp 300w, ${base}-450.webp 450w, ${c.src} ${c.width}w`;
+}

@@ -153,7 +153,7 @@ function Lightbox({
   );
 }
 
-/** `compact`: no header, a 2×2 grid of square photos (for a bento tile). */
+/** `compact`: no header; square photos on phones, a short strip of four on wider screens (for a bento tile). */
 export default function MomentsSection({ compact = false }: { compact?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
 
@@ -167,7 +167,7 @@ export default function MomentsSection({ compact = false }: { compact?: boolean 
           </span>
         </div>
 
-        <div className={compact ? "grid grid-cols-2 gap-2.5" : "-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-4 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"}>
+        <div className={compact ? "grid grid-cols-2 gap-2.5 md:grid-cols-4" : "-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-4 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"}>
           {moments.map((m, i) => (
             <motion.button
               key={m.src}
@@ -178,7 +178,7 @@ export default function MomentsSection({ compact = false }: { compact?: boolean 
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, delay: i * 0.08, ease }}
-              className={`group relative cursor-pointer overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 text-left outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 ${compact ? "aspect-square rounded-xl" : "aspect-[4/5] w-[42%] shrink-0 snap-start sm:w-[30%] md:w-auto"}`}
+              className={`group relative cursor-pointer overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 text-left outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 ${compact ? "aspect-square rounded-xl md:aspect-[4/3] xl:aspect-[16/10]" : "aspect-[4/5] w-[42%] shrink-0 snap-start sm:w-[30%] md:w-auto"}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

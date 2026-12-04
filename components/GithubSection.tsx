@@ -103,6 +103,31 @@ export default function GithubSection() {
     return labels;
   }, [weeks]);
 
+  // The ~370 day squares, created once per data load. Hover only changes `active`,
+  // which updates the footer; React reuses this same element tree and skips the grid.
+  // Highlight is pure CSS (hover/focus), with no per-cell layers, so it stays smooth.
+  const cells = useMemo(
+    () =>
+      weeks.map((week, wi) =>
+        week.map((day, di) =>
+          day ? (
+            <button
+              key={day.date}
+              type="button"
+              aria-label={`${day.count} contributions on ${fmtDay(day.date)}`}
+              onMouseEnter={() => setActive(day)}
+              onFocus={() => setActive(day)}
+              onBlur={() => setActive(null)}
+              onClick={() => setActive(day)}
+              style={{ gridRow: di + 2, gridColumn: wi + 2 }}
+              className={`aspect-square w-full cursor-pointer rounded-[3px] outline-none transition-transform duration-150 ease-out hover:relative hover:z-20 hover:scale-[1.45] focus-visible:relative focus-visible:z-20 focus-visible:scale-[1.45] focus-visible:ring-1 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-300 ${levelClass[day.level]}`}
+            />
+          ) : null
+        )
+      ),
+    [weeks]
+  );
+
   const stats = useMemo(() => (days?.length ? computeStats(days) : null), [days]);
 
   // Start scrolled to the most recent weeks on small screens
@@ -214,26 +239,8 @@ export default function GithubSection() {
                   </span>
                 ))}
 
-                {/* Day cells */}
-                {weeks.map((week, wi) =>
-                  week.map((day, di) =>
-                    day ? (
-                      <button
-                        key={day.date}
-                        type="button"
-                        aria-label={`${day.count} contributions on ${fmtDay(day.date)}`}
-                        onMouseEnter={() => setActive(day)}
-                        onFocus={() => setActive(day)}
-                        onBlur={() => setActive(null)}
-                        onClick={() => setActive(day)}
-                        style={{ gridRow: di + 2, gridColumn: wi + 2 }}
-                        className={`aspect-square w-full cursor-pointer rounded-[3px] outline-none transition-[transform,box-shadow] duration-200 ease-out will-change-transform hover:z-20 hover:scale-[1.45] hover:shadow-sm focus-visible:ring-2 focus-visible:ring-zinc-500 ${levelClass[day.level]} ${
-                          active?.date === day.date ? "z-20 scale-[1.45] ring-1 ring-zinc-500 dark:ring-zinc-300" : ""
-                        }`}
-                      />
-                    ) : null
-                  )
-                )}
+                {/* Day cells (built once, so hovering only updates the footer text) */}
+                {cells}
               </motion.div>
             </div>
 

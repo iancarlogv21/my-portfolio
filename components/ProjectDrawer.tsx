@@ -12,6 +12,7 @@ import {
 } from "framer-motion";
 import { Check, ArrowUpRight, ChevronLeft, ChevronRight, Code2, Globe, Smartphone, X } from "lucide-react";
 import TechIcon from "./TechIcon";
+import DemoPlayer from "./DemoPlayer";
 import { BrowserPreview, StatusBadge, useMediaQuery } from "./ProjectCards";
 import { getTech } from "@/data/tech-stack";
 import type { ProjectItem } from "@/data/projects";
@@ -156,8 +157,17 @@ export default function ProjectDrawer({
                     transition={{ duration: 0.2 }}
                     className="space-y-6 p-5 md:p-6"
                   >
-                    <motion.div onPanEnd={onSwipe} className="touch-pan-y">
+                    <motion.div onPanEnd={onSwipe} className="relative touch-pan-y">
                       <BrowserPreview project={project} className="aspect-[16/10]" portrait />
+                      {/* Full product demo with sound */}
+                      {project.demoVideo && (
+                        <DemoPlayer
+                          src={project.demoVideo}
+                          poster={project.demoPoster}
+                          title={project.title}
+                          className="absolute bottom-3 left-3 z-10"
+                        />
+                      )}
                     </motion.div>
 
                     <div className="space-y-3">

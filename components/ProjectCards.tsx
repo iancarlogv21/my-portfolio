@@ -11,7 +11,8 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
-import { AnimatePresence, motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
+import { useSoloPlay } from "@/utils/useSoloPlay";
 import { ArrowUpRight, Lock } from "lucide-react";
 import TechIcon from "./TechIcon";
 import { PawiMascot } from "./DeviceShowcase";
@@ -120,7 +121,16 @@ function SinglePreview({
   /** True when the whole screenshot fits: show it uncropped instead of scrolling. */
   const [fit, setFit] = useState(false);
   const isTouch = useMediaQuery("(hover: none)");
-  const inView = useInView(frameRef, { amount: 0.6 });
+  const inView = useSoloPlay(frameRef);
+  const wantsAuto = (autoPlay || (autoOnTouch && isTouch)) && inView && dist > 0;
+  /** Keeps scrolling after another preview takes over, until it is back at the top. */
+  const [finishing, setFinishing] = useState(false);
+  const [wasAuto, setWasAuto] = useState(false);
+  if (wantsAuto !== wasAuto) {
+    setWasAuto(wantsAuto);
+    if (!wantsAuto) setFinishing(true);
+  }
+  const auto = wantsAuto || finishing;
 
   const measure = useCallback(() => {
     const frame = frameRef.current;
@@ -180,7 +190,7 @@ function SinglePreview({
       <div
         ref={frameRef}
         style={style}
-        data-auto={(autoPlay || (autoOnTouch && isTouch)) && inView && dist > 0 ? "true" : "false"}
+        data-auto={auto ? "true" : "false"}
         className={`preview-frame relative overflow-hidden ${fit ? "bg-zinc-50 dark:bg-zinc-950" : ""} ${className}`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -190,6 +200,10 @@ function SinglePreview({
           alt={`${project.title} screenshot`}
           loading="lazy"
           onLoad={measure}
+          // Each loop ends back at the top: a preview that lost its turn stops there
+          onAnimationIteration={() => {
+            if (!wantsAuto) setFinishing(false);
+          }}
           className={
             fit
               ? "absolute inset-0 m-auto h-auto max-h-[calc(100%-1.5rem)] w-auto max-w-[calc(100%-1.5rem)] rounded-md border border-zinc-300 shadow-sm transition-transform duration-500 ease-out [.preview-host:hover_&]:scale-[1.02] dark:border-zinc-700"
@@ -241,7 +255,7 @@ const PHONE_H = 852;
 function PhonePreview({ project, className = "aspect-[16/10]", grow = false, portrait = false, bare = false }: PreviewProps) {
   const whole = portrait || bare;
   const frameRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(frameRef, { amount: 0.3 });
+  const inView = useSoloPlay(frameRef);
   const screen = project.phoneScreen!;
   // How far the screenshot moves: everything below the first screenful
   const visible = (PHONE_H / PHONE_W) / (screen.height / screen.width);
@@ -323,10 +337,10 @@ function BrowserChrome({ address }: { address: string }) {
  * Advances when the active progress segment finishes, so pausing (hover, off-screen)
  * pauses everything together.
  */
-function GalleryPreview({ project, className = "aspect-[16/10]", grow = false }: PreviewProps) {
+function GalleryPreview({ project, className = "aspect-[16/10]", grow = false, bare = false }: PreviewProps) {
   const slides = project.gallery ?? [];
   const frameRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(frameRef, { amount: 0.4 });
+  const inView = useSoloPlay(frameRef);
   const [index, setIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
   const paused = hovered || !inView;
@@ -337,11 +351,12 @@ function GalleryPreview({ project, className = "aspect-[16/10]", grow = false }:
 
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 ${
-        grow ? "flex flex-1 flex-col" : ""
-      }`}
+      className={`overflow-hidden bg-zinc-100 dark:bg-zinc-900 ${
+        // Bare: no address bar, just a hairline edge
+        bare ? "rounded-2xl ring-1 ring-zinc-900/[0.06] dark:ring-white/10" : "rounded-xl border border-zinc-200 dark:border-zinc-800"
+      } ${grow ? "flex flex-1 flex-col" : ""}`}
     >
-      <BrowserChrome address={slide?.path ?? project.displayUrl ?? displayUrl(project.link)} />
+      {!bare && <BrowserChrome address={slide?.path ?? project.displayUrl ?? displayUrl(project.link)} />}
 
       <div
         ref={frameRef}
@@ -410,16 +425,6 @@ function GalleryPreview({ project, className = "aspect-[16/10]", grow = false }:
             </motion.div>
           </AnimatePresence>
 
-          <div aria-hidden="true" className="flex shrink-0 items-center gap-1 pb-1">
-            {slides.map((s, i) => (
-              <span
-                key={s.src}
-                className={`h-1.5 rounded-full transition-all duration-500 ${
-                  i === index ? "w-4 bg-white" : "w-1.5 bg-white/45"
-                }`}
-              />
-            ))}
-          </div>
         </div>
       </div>
     </div>

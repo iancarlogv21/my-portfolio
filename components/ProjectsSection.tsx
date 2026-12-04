@@ -7,6 +7,7 @@ import { ArrowRight, ArrowUpRight, Code2, Globe } from "lucide-react";
 import SectionLabel from "./SectionLabel";
 import { BrowserPreview, StackLogos, StatusBadge, useMediaQuery } from "./ProjectCards";
 import ProjectDrawer from "./ProjectDrawer";
+import AppTrio from "./AppTrio";
 import DeviceShowcase from "./DeviceShowcase";
 import { portfolioItems, type ProjectItem } from "@/data/projects";
 
@@ -17,7 +18,10 @@ interface ProjectsProps {
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const featured = portfolioItems.find((p) => p.featured) ?? portfolioItems[0];
-const showcases = portfolioItems.filter((p) => p.showcase && p !== featured);
+// Shipped apps shown as three phones: Pawi, Api (middle) and Tali
+const trio = ["pawi", "api", "tali"]
+  .map((id) => portfolioItems.find((p) => p.id === id))
+  .filter((p): p is ProjectItem => !!p);
 const designs = portfolioItems.filter((p) => p.category === "design");
 
 /**
@@ -36,12 +40,18 @@ export function FeaturedProject({ project, onOpen, compact = false }: { project:
       {/* The browser frame is the card: no extra border or padding around it */}
       <div
         onClick={onOpen}
-        className={`relative cursor-pointer rounded-xl shadow-sm ${compact ? "flex-1" : ""} transition-shadow duration-300 group-hover:shadow-lg group-hover:shadow-zinc-900/5 dark:group-hover:shadow-black/30`}
+        className={`relative cursor-pointer rounded-2xl ${compact ? "" : "shadow-sm"} transition-shadow duration-300 group-hover:shadow-lg group-hover:shadow-zinc-900/5 dark:group-hover:shadow-black/30`}
       >
         {project.showcase ? (
           <DeviceShowcase project={project} className={compact ? "lg:absolute lg:inset-0 lg:aspect-auto" : ""} />
         ) : (
-          <BrowserPreview project={project} autoPlay className="aspect-[16/10]" />
+          <BrowserPreview
+            project={project}
+            autoPlay
+            bare={compact}
+            // Same 16:10 shape as the screenshots, so every slide fits exactly
+            className="aspect-[16/10]"
+          />
         )}
       </div>
 
@@ -225,12 +235,11 @@ export default function ProjectsSection({ onOpenAllProjects }: ProjectsProps) {
         </button>
       </div>
 
-      {/* AutoService and Pawi side by side on wide screens, stacked on phones and tablets */}
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-5">
+      {/* AutoService beside the three shipped apps on wide screens, stacked on phones and tablets */}
+      {/* 6:5 split: the 16:10 project on the left ends up exactly as tall as a 4:3 stage for the phones */}
+      <div className="grid gap-8 lg:grid-cols-[6fr_5fr] lg:gap-5">
         <FeaturedProject project={featured} onOpen={() => open(featured)} compact />
-        {showcases.map((p) => (
-          <FeaturedProject key={p.id} project={p} onOpen={() => open(p)} compact />
-        ))}
+        <AppTrio apps={trio} onOpen={open} />
       </div>
 
 

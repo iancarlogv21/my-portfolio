@@ -22,11 +22,14 @@ export default function Spotlight() {
     let x = 0;
     let y = 0;
 
+    const parent = el.parentElement;
     const update = () => {
       frame = 0;
-      const rect = el.getBoundingClientRect();
-      el.style.setProperty("--spot-x", `${x - rect.left}px`);
-      el.style.setProperty("--spot-y", `${y - rect.top}px`);
+      const rect = parent ? parent.getBoundingClientRect() : { left: 0, top: 0 };
+      const px = Math.round(x - rect.left - 220);
+      const py = Math.round(y - rect.top - 220);
+      el.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+      el.style.backgroundPosition = `${-px}px ${-py}px, 0 0`;
     };
 
     const onMove = (e: PointerEvent) => {
@@ -50,5 +53,5 @@ export default function Spotlight() {
     };
   }, []);
 
-  return <div ref={ref} className="bg-spotlight absolute inset-0" />;
+  return <div ref={ref} className="bg-spotlight absolute left-0 top-0" />;
 }

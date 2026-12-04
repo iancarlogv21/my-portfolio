@@ -2,8 +2,9 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import { useInView } from "framer-motion";
-import type { ProjectItem, ScreenCapture } from "@/data/projects";
+import { useSoloPlay } from "@/utils/useSoloPlay";
+import { captureSrcSet, type ProjectItem, type ScreenCapture } from "@/data/projects";
+import DemoPlayer from "./DemoPlayer";
 
 // Desktop window screen shape and iPhone screen shape (CSS pixels)
 const DESKTOP_RATIO = 10 / 16;
@@ -77,6 +78,8 @@ function Screen({
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={capture.src}
+      srcSet={captureSrcSet(capture)}
+      sizes={ratio === PHONE_RATIO ? "(max-width: 639px) 62vw, 300px" : undefined}
       alt={alt}
       width={capture.width}
       height={capture.height}
@@ -95,7 +98,7 @@ function Screen({
  */
 export default function DeviceShowcase({ project, className = "" }: { project: ProjectItem; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 0.2 });
+  const inView = useSoloPlay(ref);
 
   // Pause recordings while off-screen
   useEffect(() => {
@@ -111,11 +114,6 @@ export default function DeviceShowcase({ project, className = "" }: { project: P
       data-paused={inView ? "false" : "true"}
       className={`relative flex justify-center overflow-hidden rounded-2xl border border-zinc-200 bg-gradient-to-br from-zinc-50 via-white to-zinc-100 py-10 sm:block sm:aspect-[16/9] sm:py-0 dark:border-zinc-800 dark:from-zinc-900 dark:via-zinc-950 dark:to-zinc-900 ${className}`}
     >
-      {/* Soft dot texture */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(#d4d4d8_1px,transparent_1px)] [background-size:18px_18px] dark:opacity-20"
-      />
 
       {/* Desktop window (tablets and up) */}
       {project.desktopScreen && (
@@ -125,10 +123,24 @@ export default function DeviceShowcase({ project, className = "" }: { project: P
             <span className="h-2 w-2 rounded-full bg-zinc-200" />
             <span className="h-2 w-2 rounded-full bg-zinc-200" />
           </div>
-          <div className="aspect-[16/10] overflow-hidden">
+          {/* Recordings are 16:9: match them so nothing gets cropped off the sides */}
+          <div className={`${project.desktopVideo ? "aspect-video" : "aspect-[16/10]"} overflow-hidden`}>
             <Screen capture={project.desktopScreen} video={project.desktopVideo} ratio={DESKTOP_RATIO} delay={-5} alt={`${project.title} on desktop`} />
           </div>
+          {project.demoVideo && (
+            <DemoPlayer src={project.demoVideo} poster={project.demoPoster} title={project.title} className="absolute bottom-3 left-3 z-10" />
+          )}
         </div>
+      )}
+
+      {/* Full product demo with sound: inside the desktop window, or bottom-left on phones */}
+      {project.demoVideo && (
+        <DemoPlayer
+          src={project.demoVideo}
+          poster={project.demoPoster}
+          title={project.title}
+          className={`absolute bottom-4 left-4 z-20 ${project.desktopScreen ? "sm:hidden" : ""}`}
+        />
       )}
 
       {/* Phone: large and portrait on its own on phones, beside the desktop window on wider screens */}
@@ -139,10 +151,22 @@ export default function DeviceShowcase({ project, className = "" }: { project: P
         <span aria-hidden="true" className="absolute left-1/2 top-[1.6%] h-[3.2%] w-[30%] -translate-x-1/2 rounded-full bg-zinc-900" />
 
         {/* Mascot badge, peeking over the phone's corner */}
-        {project.mascot === "pawi" && (
+        {project.mascot === "pawi" ? (
           <span className="absolute -left-[29%] top-[5%] flex aspect-square w-[25%] items-center justify-center rounded-full bg-white shadow-[0_10px_30px_-8px_rgba(15,118,110,0.45)] ring-1 ring-teal-100 sm:-left-[46%] sm:top-[4%] sm:w-[36%]">
             <PawiMascot className="h-[78%] w-[78%]" />
           </span>
+        ) : (
+          project.icon && (
+            // App icon in the same corner when there's no animated mascot
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={project.icon}
+              alt=""
+              width={64}
+              height={64}
+              className="absolute -left-[29%] top-[5%] w-[25%] rounded-[24%] shadow-[0_10px_30px_-10px_rgba(24,24,27,0.45)] ring-1 ring-black/5 sm:-left-[40%] sm:top-[4%] sm:w-[30%]"
+            />
+          )
         )}
       </div>
     </div>

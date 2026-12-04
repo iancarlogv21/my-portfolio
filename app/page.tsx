@@ -29,7 +29,7 @@ import MomentsSection from "@/components/MomentsSection";
 import SectionLabel from "@/components/SectionLabel";
 import { FeaturedCert } from "@/components/CertCards";
 import { totalCerts } from "@/data/certifications";
-import { BlogTile, DesignTile, ExperienceTile, QuoteTile, ServicesTile, StackTile, Tile, TileAction } from "@/components/Bento";
+import { BlogTile, ExperienceTile, QuoteTile, ServicesTile, StackTile, Tile, TileAction } from "@/components/Bento";
 import Spotlight from "@/components/Spotlight";
 
 /* Safe Component Casts to completely bypass external prop type restrictions */
@@ -313,7 +313,7 @@ export default function PortfolioPage() {
 
       {/* Main Content Area */}
       <div className="relative z-10 flex-1 flex justify-center overflow-x-hidden w-full">
-        <main className="w-full max-w-6xl space-y-10 px-4 py-8 md:space-y-12 md:px-8 md:py-12 xl:px-12">
+        <main className="w-full max-w-[1320px] space-y-10 px-4 py-8 md:space-y-12 md:px-8 md:py-12 xl:px-12">
           {/* Hero */}
           <div id="about" className="mx-auto max-w-5xl">
             <HeroAbout />
@@ -329,7 +329,6 @@ export default function PortfolioPage() {
 
           {/* Everything else as one compact bento grid */}
           <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-6 lg:grid-cols-12">
-            <DesignTile className="md:col-span-6 lg:col-span-7" />
             <ServicesTile
               className="md:col-span-6 lg:col-span-5"
               onOpenProjects={(category: string) => {
@@ -339,10 +338,6 @@ export default function PortfolioPage() {
               }}
             />
 
-            <ExperienceTile className="md:col-span-3 lg:col-span-4" onOpen={() => { handleCloseAllModals(); setIsExpModalOpen(true); }} />
-            <StackTile className="md:col-span-3 lg:col-span-4" onOpen={() => { handleCloseAllModals(); setIsTechModalOpen(true); }} />
-            <QuoteTile className="md:col-span-6 lg:col-span-4" onOpen={() => { handleCloseAllModals(); setIsRecModalOpen(true); }} />
-
             <section id="certifications" className="min-w-0 space-y-4 md:col-span-6 lg:col-span-7">
               <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800/70">
                 <SectionLabel>certifications</SectionLabel>
@@ -350,10 +345,16 @@ export default function PortfolioPage() {
               </div>
               <FeaturedCert />
             </section>
-            <BlogTile className="md:col-span-6 lg:col-span-5" onOpen={() => { handleCloseAllModals(); setIsBlogModalOpen(true); }} />
 
-            <div className="min-w-0 md:col-span-6 lg:col-span-8"><SafeGithubSection /></div>
-            <Tile id="gallery" label="moments" className="md:col-span-6 lg:col-span-4">
+            <ExperienceTile className="md:col-span-3 lg:col-span-4" onOpen={() => { handleCloseAllModals(); setIsExpModalOpen(true); }} />
+            <StackTile className="md:col-span-3 lg:col-span-4" onOpen={() => { handleCloseAllModals(); setIsTechModalOpen(true); }} />
+            <QuoteTile className="md:col-span-6 lg:col-span-4" onOpen={() => { handleCloseAllModals(); setIsRecModalOpen(true); }} />
+
+
+            <BlogTile className="md:col-span-6 lg:col-span-5" onOpen={() => { handleCloseAllModals(); setIsBlogModalOpen(true); }} />
+            <div className="min-w-0 md:col-span-6 lg:col-span-7"><SafeGithubSection /></div>
+
+            <Tile id="gallery" label="moments" className="md:col-span-6 lg:col-span-12">
               <MomentsSection compact />
             </Tile>
           </div>
