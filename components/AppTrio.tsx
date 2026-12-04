@@ -228,7 +228,7 @@ export default function AppTrio({
           <button
             type="button"
             onClick={() => onOpen(current)}
-            className="group/details inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200 bg-white px-3.5 py-2 font-mono text-[10px] uppercase tracking-wider text-zinc-900 transition hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-600"
+            className="group/details inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200 bg-white px-3.5 py-2 font-mono text-[10px] uppercase tracking-wider text-zinc-900 transition hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
           >
             View details
             <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover/details:translate-x-0.5" />
