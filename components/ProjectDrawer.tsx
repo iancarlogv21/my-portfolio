@@ -83,7 +83,7 @@ export default function ProjectDrawer({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={onClose}
-              className="absolute inset-0 bg-zinc-950/40 backdrop-blur-sm"
+              className="absolute inset-0 bg-zinc-950/55 md:bg-zinc-950/40 md:backdrop-blur-sm"
             />
 
             {/* Panel */}

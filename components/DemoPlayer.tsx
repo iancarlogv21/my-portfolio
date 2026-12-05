@@ -68,7 +68,7 @@ export default function DemoPlayer({
                 role="dialog"
                 aria-modal="true"
                 aria-label={`${title} demo video`}
-                className="fixed inset-0 z-[100010] flex items-center justify-center bg-zinc-950/80 p-4 backdrop-blur-sm sm:p-10"
+                className="fixed inset-0 z-[100010] flex items-center justify-center bg-zinc-950/90 p-4 sm:p-10 md:bg-zinc-950/80 md:backdrop-blur-sm"
               >
                 <motion.div
                   initial={{ scale: 0.96, y: 10 }}

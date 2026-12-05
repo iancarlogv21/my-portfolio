@@ -56,7 +56,7 @@ export function displayUrl(url: string) {
 
 export function StatusBadge({ status }: { status: ProjectStatus }) {
   return (
-    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200 bg-white/90 px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-zinc-600 backdrop-blur dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-300">
+    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200 bg-white/95 px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-zinc-600 md:bg-white/90 md:backdrop-blur dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-300">
       <span
         aria-hidden="true"
         className={`h-1.5 w-1.5 rounded-full ${

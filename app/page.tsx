@@ -280,7 +280,7 @@ export default function PortfolioPage() {
 
       {/* Mobile Menu Backdrop */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 bg-black/50 z-100000 md:hidden backdrop-blur-xs" onClick={() => setIsMobileMenuOpen(false)} />
+        <div className="fixed inset-0 bg-black/55 z-100000 md:hidden" onClick={() => setIsMobileMenuOpen(false)} />
       )}
 
       {/* Sticky Sidebar */}
@@ -303,12 +303,13 @@ export default function PortfolioPage() {
         />
       </aside>
 
-      {/* Monochrome background details (grid, dots, grain) */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 md:left-64">
+      {/* Monochrome background details (grid, dots, grain).
+          bg-layer: its own GPU layer, painted once, so scrolling never repaints it (app/globals.css). */}
+      <div aria-hidden="true" className="bg-layer pointer-events-none fixed inset-0 z-0 md:left-64">
         <div className="bg-detail absolute inset-0" />
         <Spotlight />
         <div className="bg-grain absolute inset-0" />
-        <div className="absolute -top-40 left-1/2 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-zinc-200/50 blur-3xl dark:bg-zinc-800/30" />
+        <div className="bg-glow absolute -top-56 left-1/2 h-[34rem] w-[64rem] -translate-x-1/2" />
       </div>
 
       {/* Main Content Area */}

@@ -61,7 +61,7 @@ function Lightbox({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease }}
             onClick={onClose}
-            className="fixed inset-0 z-[100002] flex flex-col bg-zinc-950/95 backdrop-blur-sm"
+            className="fixed inset-0 z-[100002] flex flex-col bg-zinc-950/95 md:backdrop-blur-sm"
           >
             {/* Top bar */}
             <div className="flex items-center justify-between px-5 py-4 font-mono text-[11px] uppercase tracking-widest text-zinc-400">

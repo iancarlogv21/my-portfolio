@@ -499,7 +499,8 @@ function ChatPanel({
       <AnimatePresence>
         {open && (
           <>
-            {/* Dim the page (not the sidebar on desktop) */}
+            {/* Dim the page (blur on desktop only: too heavy for phones while the sheet slides). Not the sidebar on desktop. z-[99999] = same as the section pages
+                (Projects, Experience, ...); this portal comes later in <body>, so it sits on top of them. */}
             <motion.div
               key="backdrop"
               initial={{ opacity: 0 }}
@@ -507,7 +508,7 @@ function ChatPanel({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
               onClick={onClose}
-              className="fixed inset-0 z-[100002] bg-zinc-950/30 backdrop-blur-[3px] md:left-64 md:z-[99998] md:bg-white/40 dark:md:bg-zinc-950/50"
+              className="fixed inset-0 z-[100002] bg-zinc-950/45 md:left-64 md:backdrop-blur-[3px] md:z-[99999] md:bg-white/40 dark:md:bg-zinc-950/50"
             />
 
             <motion.section

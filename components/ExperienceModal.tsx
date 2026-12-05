@@ -242,7 +242,7 @@ function ExperienceContent() {
         </div>
 
         {/* Filters + expand toggle (sticky while scrolling) */}
-        <div className="sticky -top-6 z-20 -mx-6 flex items-center justify-between gap-3 border-b border-zinc-200/70 bg-white/85 px-6 py-3 backdrop-blur-md md:-top-16 md:mx-0 md:rounded-2xl md:border md:px-3 dark:border-zinc-800/70 dark:bg-zinc-950/85">
+        <div className="sticky -top-6 z-20 -mx-6 flex items-center justify-between gap-3 border-b border-zinc-200/70 bg-white/95 px-6 py-3 md:bg-white/85 md:backdrop-blur-md md:-top-16 md:mx-0 md:rounded-2xl md:border md:px-3 dark:border-zinc-800/70 dark:bg-zinc-950/95 md:dark:bg-zinc-950/85">
           <div className="flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {chips.map((chip) => {
               const active = filter === chip.id;

@@ -14,7 +14,7 @@ export default function MobileHeader({
   onNavigate 
 }: MobileHeaderProps) {
   return (
-    <header className="md:hidden sticky top-0 z-50 w-full h-14 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 px-4 flex items-center justify-between select-none shrink-0">
+    <header className="md:hidden sticky top-0 z-50 w-full h-14 bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 px-4 flex items-center justify-between select-none shrink-0">
       {/* Brand / Name */}
       <button 
         onClick={() => {

@@ -185,7 +185,7 @@ export default function AskAI() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-x-3 bottom-3 z-99999 flex h-[min(600px,calc(100dvh-1.5rem))] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/75 shadow-2xl shadow-black/15 backdrop-blur-xl dark:border-zinc-800/80 dark:bg-zinc-950/75 sm:inset-x-auto sm:right-5 sm:w-[380px] md:bottom-8 md:right-8"
+            className="fixed inset-x-3 bottom-3 z-99999 flex h-[min(600px,calc(100dvh-1.5rem))] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-2xl shadow-black/15 md:bg-white/75 md:backdrop-blur-xl dark:border-zinc-800/80 dark:bg-zinc-950 md:dark:bg-zinc-950/75 sm:inset-x-auto sm:right-5 sm:w-[380px] md:bottom-8 md:right-8"
           >
             {/* Header */}
             <div className="flex items-center justify-between gap-3 border-b border-zinc-200/80 px-4 py-3 dark:border-zinc-800/80">

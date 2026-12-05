@@ -115,8 +115,24 @@ aside {
 }
 
 .dark .bg-grain {
+  /* Same noise in white (was filter: invert(1), a filter over the whole screen) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   opacity: 0.06;
-  filter: invert(1);
+}
+
+/* Fixed page background: own compositor layer, isolated from the rest of the page */
+.bg-layer {
+  transform: translateZ(0);
+  contain: strict;
+}
+
+/* Soft top glow (replaces a blur-3xl circle; a gradient costs nothing to scroll) */
+.bg-glow {
+  background: radial-gradient(closest-side, rgb(228 228 231 / 0.5), transparent);
+}
+
+.dark .bg-glow {
+  background: radial-gradient(closest-side, rgb(39 39 42 / 0.3), transparent);
 }
 
 /* ---------- Cursor spotlight on the dot grid ---------- */
