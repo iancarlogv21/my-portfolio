@@ -1,7 +1,9 @@
-// components/RecommendationsModal.tsx[cite: 7]
+// components/RecommendationsModal.tsx
 "use client";
 
 import React from "react";
+import { MotionConfig, motion } from "framer-motion";
+import { ArrowUpRight, Quote } from "lucide-react";
 import MobileHeader from "@/components/MobileHeader";
 
 interface RecommendationsModalProps {
@@ -11,87 +13,158 @@ interface RecommendationsModalProps {
   onNavigate?: (sectionId: string) => void;
 }
 
-export default function RecommendationsModal({ 
-  isOpen, 
-  onOpenMobileMenu, 
-  onNavigate 
-}: RecommendationsModalProps) {
-  if (!isOpen) return null;
+type Rec = { name: string; role: string; initials: string; text: string };
 
-  const recommendations = [
-    {
-      name: "Ver Garcia",
-      role: "Backend & Database Architect",
-      initials: "VG",
-      text: "Working alongside Ian on our 4-member capstone team has been seamless. His mastery of full-stack architecture and rapid problem-solving kept our workshop intelligence system on track."
-    },
-    {
-      name: "Ryan Tadeo",
-      role: "Frontend & UI Engineer",
-      initials: "RT",
-      text: "Ian brings incredible technical discipline and drive to our team. Whenever we ran into tough workflow automation bugs, he always stepped up to find clean, scalable solutions."
-    },
-    {
-      name: "Jean Claude",
-      role: "Systems Analyst & QA Lead",
-      initials: "JC",
-      text: "Ian's dedication to building high-quality web applications is unmatched. His focus on clean code and user-centric design made collaborating on our capstone project a great experience."
-    },
-    {
-      name: "Ruel Mercado",
-      role: "Systems Architect Partner",
-      initials: "RM",
-      text: "Collaborating with Ian on our digital library and system architectures showed me how detail-oriented and resourceful he is when tackling complex backend and database logic."
-    }
-  ];
+const recommendations: Rec[] = [
+  {
+    name: "Ver Garcia",
+    role: "Backend & Database Architect",
+    initials: "VG",
+    text: "Working alongside Ian on our 4-member capstone team has been seamless. His mastery of full-stack architecture and rapid problem-solving kept our workshop intelligence system on track.",
+  },
+  {
+    name: "Ryan Tadeo",
+    role: "Frontend & UI Engineer",
+    initials: "RT",
+    text: "Ian brings incredible technical discipline and drive to our team. Whenever we ran into tough workflow automation bugs, he always stepped up to find clean, scalable solutions.",
+  },
+  {
+    name: "Jean Claude",
+    role: "Systems Analyst & QA Lead",
+    initials: "JC",
+    text: "Ian's dedication to building high-quality web applications is unmatched. His focus on clean code and user-centric design made collaborating on our capstone project a great experience.",
+  },
+  {
+    name: "Ruel Mercado",
+    role: "Systems Architect Partner",
+    initials: "RM",
+    text: "Collaborating with Ian on our digital library and system architectures showed me how detail-oriented and resourceful he is when tackling complex backend and database logic.",
+  },
+];
+
+const ease = [0.22, 1, 0.36, 1] as const;
+
+/** One recommendation: masonry card with a cursor spotlight, lift on hover and a fade-up entrance. */
+function Card({ rec, index, featured = false }: { rec: Rec; index: number; featured?: boolean }) {
+  // Spotlight follows the pointer (CSS variables, no re-render).
+  const onMove = (e: React.PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
+  };
+
+  return (
+    <motion.figure
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.6, ease, delay: index * 0.08 }}
+      onPointerMove={onMove}
+      className={`group relative flex flex-col overflow-hidden rounded-2xl border border-zinc-200 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-zinc-300 hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] dark:border-zinc-800 dark:hover:border-zinc-700 ${
+        featured ? "bg-zinc-50/70 p-7 md:col-span-2 md:p-9 dark:bg-zinc-900/60" : "bg-white p-6 dark:bg-zinc-900/40"
+      }`}
+    >
+      {/* Spotlight */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 [background:radial-gradient(260px_circle_at_var(--x,50%)_var(--y,50%),rgba(0,0,0,0.05),transparent_70%)] dark:[background:radial-gradient(260px_circle_at_var(--x,50%)_var(--y,50%),rgba(255,255,255,0.07),transparent_70%)]"
+      />
+
+      <div className="relative flex flex-1 flex-col">
+        <Quote
+          aria-hidden="true"
+          className={`${featured ? "h-8 w-8" : "h-5 w-5"} rotate-180 text-zinc-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:text-zinc-900 dark:text-zinc-700 dark:group-hover:text-zinc-100`}
+          strokeWidth={1.5}
+        />
+        <blockquote
+          className={`mt-4 font-serif leading-relaxed text-zinc-700 dark:text-zinc-300 ${
+            featured ? "text-xl md:text-[26px] md:leading-[1.5] text-zinc-800 dark:text-zinc-200" : "text-[15px]"
+          }`}
+        >
+          {rec.text}
+        </blockquote>
+
+        <span aria-hidden="true" className="min-h-6 flex-1" />
+        <figcaption className="flex items-center gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-50 font-mono text-[11px] font-bold text-zinc-700 transition-colors duration-300 group-hover:border-zinc-900 group-hover:bg-zinc-900 group-hover:text-white dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:group-hover:border-zinc-100 dark:group-hover:bg-zinc-100 dark:group-hover:text-zinc-900">
+            {rec.initials}
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate text-sm font-bold text-zinc-900 dark:text-zinc-100">{rec.name}</span>
+            <span className="block text-[11px] leading-snug text-zinc-500">{rec.role}</span>
+          </span>
+        </figcaption>
+      </div>
+    </motion.figure>
+  );
+}
+
+export default function RecommendationsModal({ isOpen, onOpenMobileMenu, onNavigate }: RecommendationsModalProps) {
+  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-y-0 right-0 left-0 md:left-64 h-screen overflow-hidden z-[99999] bg-white dark:bg-zinc-950 flex flex-col animate-in fade-in duration-200">
-      
       {/* Persistent Global Mobile Header */}
       {onOpenMobileMenu && onNavigate && (
         <div className="md:hidden shrink-0">
-          <MobileHeader 
-            onOpenMobileMenu={onOpenMobileMenu} 
-            onNavigate={onNavigate} 
-          />
+          <MobileHeader onOpenMobileMenu={onOpenMobileMenu} onNavigate={onNavigate} />
         </div>
       )}
 
-      {/* Scrollable Content Body with Natural Scrolling Title */}
-      <div className="flex-1 overflow-y-auto p-6 md:p-16 pb-24">
-        <div className="max-w-4xl mx-auto space-y-8">
-          
-          <div className="space-y-1">
-            <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">Archive</span>
-            <h1 className="font-mono text-xl font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">06 — recommendations</h1>
-            <p className="text-xs text-zinc-500 font-mono mt-1">Endorsements from capstone teammates and collaborative partners.</p>
-          </div>
+      <MotionConfig reducedMotion="user">
+        <div className="flex-1 overflow-y-auto p-6 md:p-12 pb-24">
+          <div className="mx-auto max-w-6xl">
+            {/* Title */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease }}
+              className="mb-10 space-y-2"
+            >
+              <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                Archive · {String(recommendations.length).padStart(2, "0")} endorsements
+              </span>
+              <h2 className="font-mono text-xl font-bold text-zinc-900 dark:text-zinc-100">recommendations</h2>
+              <p className="max-w-md text-sm leading-relaxed text-zinc-500">
+                What teammates and project partners say about working with me.
+              </p>
+            </motion.div>
 
-          <div className="space-y-6">
-            {recommendations.map((rec, i) => (
-              <div key={i} className="p-8 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 space-y-4 shadow-sm">
-                <p 
-                  className="font-serif text-base md:text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed"
-                 
-                >
-                  &ldquo;{rec.text}&rdquo;
-                </p>
-                <div className="flex items-center gap-3 pt-4 border-t border-zinc-100 dark:border-zinc-800">
-                  <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
-                    {rec.initials}
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-100">{rec.name}</h3>
-                    <p className="text-xs font-mono text-zinc-400">{rec.role}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
+            {/* Bento: featured card spans two columns, the rest fill the grid, a closing card fills the last gap */}
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {recommendations.map((rec, i) => (
+                <Card key={rec.name} rec={rec} index={i} featured={i === 0} />
+              ))}
+              <motion.a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=iancarlogv21@gmail.com&su=Recommendation"
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.6, ease, delay: recommendations.length * 0.08 }}
+                className="group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-2xl border border-dashed border-zinc-300 p-6 transition-colors duration-300 hover:border-solid hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-700 dark:hover:border-zinc-500 dark:hover:bg-zinc-900/60"
+              >
+                <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                  {String(recommendations.length + 1).padStart(2, "0")} — your turn
+                </span>
+                <span className="space-y-2">
+                  <span className="block font-serif text-xl leading-snug text-zinc-800 dark:text-zinc-200">
+                    Worked with me?
+                  </span>
+                  <span className="block text-sm text-zinc-500">
+                    I&rsquo;d love to hear how it went. Leave a recommendation.
+                  </span>
+                </span>
+                <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                  write one
+                  <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
+              </motion.a>
+            </div>
           </div>
         </div>
-      </div>
-
+      </MotionConfig>
     </div>
   );
 }
