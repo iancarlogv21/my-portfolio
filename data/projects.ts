@@ -228,13 +228,13 @@ export const portfolioItems: ProjectItem[] = [
     category: "websites-apps",
     desc: "High-performance digital catalog and circulation platform utilizing NoSQL MongoDB aggregation pipelines.",
     src: "/felms/admin-dashboard.webp",
-    link: "https://felms.onrender.com",
-    displayUrl: "felms",
+    link: "https://felms.ianventura.com",
+    displayUrl: "felms.ianventura.com",
     gallery: [
       // Other students' names, IDs and photos are blurred in these screenshots
-      { src: "/felms/sign-in.webp", label: "Librarian portal · Sign in", path: "felms" },
-      { src: "/felms/admin-dashboard.webp", label: "Admin · Dashboard", path: "felms/dashboard", pan: true, seconds: 13 },
-      { src: "/felms/issue-book.webp", label: "Librarian · Issue a book", path: "felms/issue-book", pan: true, seconds: 13 },
+      { src: "/felms/sign-in.webp", label: "Librarian portal · Sign in", path: "library.ianventura.com" },
+      { src: "/felms/admin-dashboard.webp", label: "Admin · Dashboard", path: "library.ianventura.com/dashboard", pan: true, seconds: 13 },
+      { src: "/felms/issue-book.webp", label: "Librarian · Issue a book", path: "library.ianventura.com/issue-book", pan: true, seconds: 13 },
     ],
     linkType: "live",
     status: "live",

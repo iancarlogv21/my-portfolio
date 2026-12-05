@@ -62,7 +62,7 @@ PHP, Laravel, React, Next.js, Vue.js, Node.js, Python, MongoDB, MySQL, Tailwind 
 
 FEATURED PROJECTS
 - AutoService (4th-year capstone): workshop management and analytics for independent auto repair shops. A marketing landing page plus customer, admin, and service-advisor portals. Features include job orders, mechanic dispatching, parts forecasting, live bay scheduling, and customer approvals. Built with Next.js (App Router), TypeScript, Tailwind CSS, and Supabase Auth (email + password) with cookie sessions via @supabase/ssr. Live: https://auto-service-lemon.vercel.app/
-- FELMS (Library Management System): digital catalog and circulation platform using MongoDB aggregation pipelines. Live: https://felms.onrender.com
+- FELMS (Library Management System): digital catalog and circulation platform using MongoDB aggregation pipelines. Live: https://felms.ianventura.com
 - cs50p-review (Harvard CS50P final project): a Python command-line code reviewer published to PyPI. Install with "pip install cs50p-python-reviewer-ian", run with "cs50p-review". Repo: https://github.com/iancarlogv21/cs50p-python-reviewer
 
 CERTIFICATIONS
