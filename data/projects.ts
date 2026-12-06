@@ -199,6 +199,9 @@ export const portfolioItems: ProjectItem[] = [
     src: "/apps/terra-mobile.webp",
     phoneScreen: { src: "/apps/terra-mobile.webp", width: 590, height: 6917, responsive: true },
     desktopScreen: { src: "/apps/terra-desktop.webp", width: 1440, height: 3313 },
+    // Short cinematic Earth intro in the showcase (not a how-to demo)
+    desktopVideo: "/videos/terra-intro-desktop.mp4",
+    phoneVideo: "/videos/terra-intro-mobile.mp4",
     icon: "/apps/terra.png",
     showcase: true,
     link: "https://terra.ianventura.com",
