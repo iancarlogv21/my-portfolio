@@ -7,7 +7,7 @@ import { portfolioItems, projectCategories } from "@/data/projects";
 import MobileHeader from "@/components/MobileHeader";
 import { ProjectCard } from "@/components/ProjectCards";
 import ProjectDrawer from "@/components/ProjectDrawer";
-import { FeaturedProject } from "@/components/ProjectsSection";
+import ProjectStage from "@/components/ProjectStage";
 
 interface AllProjectsModalProps {
   isOpen?: boolean;
@@ -110,17 +110,10 @@ export default function AllProjectsModal({
             </div>
           ) : (
             <div className="space-y-8">
-            {/* Highlighted projects (AutoService, Pawi): large showcases, same design as the homepage */}
-            {showcaseItems.map((item) => (
-              // Off-screen showcases are skipped by the browser (no paint, no layers) until you scroll near them.
-              // The padding leaves room for the hover shadow, which content-visibility would otherwise clip.
-              <div key={item.id} className="-m-4 p-4 [contain-intrinsic-size:auto_760px] [content-visibility:auto]">
-                <FeaturedProject
-                  project={item}
-                  onOpen={() => setOpenIndex(filteredItems.indexOf(item))}
-                />
-              </div>
-            ))}
+            {/* Big showcases share one stage: pick a project from the tabs, only that one is on the page */}
+            {showcaseItems.length > 0 && (
+              <ProjectStage projects={showcaseItems} onOpen={(item) => setOpenIndex(filteredItems.indexOf(item))} />
+            )}
 
             <motion.div layout className="grid grid-flow-dense gap-5 sm:grid-cols-2 lg:grid-cols-3">
               <AnimatePresence mode="popLayout" initial={false}>

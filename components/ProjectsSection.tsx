@@ -28,11 +28,22 @@ const designs = portfolioItems.filter((p) => p.category === "design");
  * Large project showcase: the preview (browser frame or device showcase) above one slim info row.
  * `compact` is for two side by side: the info row stacks and the device showcase fills the preview height.
  */
-export function FeaturedProject({ project, onOpen, compact = false }: { project: ProjectItem; onOpen: () => void; compact?: boolean }) {
+export function FeaturedProject({
+  project,
+  onOpen,
+  compact = false,
+  reveal = true,
+}: {
+  project: ProjectItem;
+  onOpen: () => void;
+  compact?: boolean;
+  /** Rise in on scroll. Off inside the project stage, which animates its own switches. */
+  reveal?: boolean;
+}) {
   return (
     <motion.article
       // Rises in as it scrolls into view, which also gives its media a moment to load
-      initial={{ opacity: 0, y: 40 }}
+      initial={reveal ? { opacity: 0, y: 40 } : false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.8, ease }}

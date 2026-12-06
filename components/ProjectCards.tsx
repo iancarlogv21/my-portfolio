@@ -510,6 +510,8 @@ export function ProjectCard({
       <div className={`relative ${featured ? "flex flex-1 flex-col" : ""}`}>
         <BrowserPreview
           project={project}
+          // Holds still until hovered (phones still glide through it)
+          autoPlay={false}
           className="aspect-[16/10]"
         />
         <span className="absolute left-3 top-12">
