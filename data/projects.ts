@@ -51,6 +51,11 @@ export interface ProjectItem {
   desktopScreen?: ScreenCapture;
   /** Optional screen recording for the desktop window (short, silent, loops). */
   desktopVideo?: string;
+  /**
+   * Short silent intro that fills the whole device showcase instead of a desktop window.
+   * Wide screens show `desktop` behind the phone (which keeps scrolling `phoneScreen`); phones show `mobile` on its own.
+   */
+  intro?: { desktop: string; mobile: string; desktopPoster?: string; mobilePoster?: string };
   /** Optional full product demo (with sound), opened from a "Watch demo" button. */
   demoVideo?: string;
   /** Still frame shown before the demo video plays. */
@@ -199,9 +204,13 @@ export const portfolioItems: ProjectItem[] = [
     src: "/apps/terra-mobile.webp",
     phoneScreen: { src: "/apps/terra-mobile.webp", width: 590, height: 6917, responsive: true },
     desktopScreen: { src: "/apps/terra-desktop.webp", width: 1440, height: 3313 },
-    // Short cinematic Earth intro in the showcase (not a how-to demo)
-    desktopVideo: "/videos/terra-intro-desktop.mp4",
-    phoneVideo: "/videos/terra-intro-mobile.mp4",
+    // Short cinematic Earth intro (not a how-to demo); on wide screens the phone scrolls the landing page over it
+    intro: {
+      desktop: "/videos/terra-intro-desktop.mp4",
+      mobile: "/videos/terra-intro-mobile.mp4",
+      desktopPoster: "/videos/terra-intro-poster.webp",
+      mobilePoster: "/videos/terra-intro-mobile-poster.webp",
+    },
     icon: "/apps/terra.png",
     showcase: true,
     link: "https://terra.ianventura.com",
