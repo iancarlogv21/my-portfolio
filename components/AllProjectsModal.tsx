@@ -112,11 +112,14 @@ export default function AllProjectsModal({
             <div className="space-y-8">
             {/* Highlighted projects (AutoService, Pawi): large showcases, same design as the homepage */}
             {showcaseItems.map((item) => (
-              <FeaturedProject
-                key={item.id}
-                project={item}
-                onOpen={() => setOpenIndex(filteredItems.indexOf(item))}
-              />
+              // Off-screen showcases are skipped by the browser (no paint, no layers) until you scroll near them.
+              // The padding leaves room for the hover shadow, which content-visibility would otherwise clip.
+              <div key={item.id} className="-m-4 p-4 [contain-intrinsic-size:auto_760px] [content-visibility:auto]">
+                <FeaturedProject
+                  project={item}
+                  onOpen={() => setOpenIndex(filteredItems.indexOf(item))}
+                />
+              </div>
             ))}
 
             <motion.div layout className="grid grid-flow-dense gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -126,8 +129,10 @@ export default function AllProjectsModal({
                     <motion.div
                       key={item.id}
                       layout
-                      initial={{ opacity: 0, scale: 0.96 }}
-                      animate={{ opacity: 1, scale: 1, transition: { delay: i * 0.03 } }}
+                      // Rise in as each row scrolls into view, a beat apart per column
+                      initial={{ opacity: 0, y: 28 }}
+                      whileInView={{ opacity: 1, y: 0, transition: { duration: 0.7, delay: (i % 3) * 0.08, ease: [0.16, 1, 0.3, 1] } }}
+                      viewport={{ once: true, amount: 0.15 }}
                       exit={{ opacity: 0, scale: 0.96 }}
                       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     >

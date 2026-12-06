@@ -386,7 +386,9 @@ aside {
   will-change: transform;
 }
 
-[data-paused="true"] .phone-scroll {
+[data-paused="true"] .phone-scroll,
+[data-paused="true"] .pawi-swim,
+[data-paused="true"] .pawi-swim * {
   animation-play-state: paused;
 }
 

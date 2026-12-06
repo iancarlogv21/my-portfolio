@@ -30,6 +30,8 @@ export type ScreenCapture = {
   height: number;
   /** Smaller copies (same name + "-300" / "-450"), so the phone screens stay crisp at 100% zoom. */
   responsive?: boolean;
+  /** A 720px-wide copy (same name + "-720") for desktop windows on regular (non-retina) screens. */
+  wide?: boolean;
 };
 
 export interface ProjectItem {
@@ -109,7 +111,7 @@ export const portfolioItems: ProjectItem[] = [
     desc: "A real-time quiz bee for classrooms, friends and family. Questions show on the big screen and everyone answers on their phones, with no app to install.",
     src: "/apps/api-mobile.webp",
     phoneScreen: { src: "/apps/api-mobile.webp", width: 590, height: 7155, responsive: true },
-    desktopScreen: { src: "/apps/api-desktop.webp", width: 1440, height: 2576 },
+    desktopScreen: { src: "/apps/api-desktop.webp", width: 1440, height: 2576, wide: true },
     demoVideo: "/videos/api-demo.mp4",
     demoPoster: "/videos/api-poster.webp",
     icon: "/apps/api.svg",
@@ -135,7 +137,7 @@ export const portfolioItems: ProjectItem[] = [
     desc: "An AI study planner and Pomodoro timer with focus analytics, guided by Tali the beagle. Syncs across devices and installs on the home screen.",
     src: "/apps/tali-mobile.webp",
     phoneScreen: { src: "/apps/tali-mobile.webp", width: 590, height: 16185, responsive: true },
-    desktopScreen: { src: "/apps/tali-desktop.webp", width: 1440, height: 6541 },
+    desktopScreen: { src: "/apps/tali-desktop.webp", width: 1440, height: 6541, wide: true },
     demoVideo: "/videos/tali-demo.mp4",
     demoPoster: "/videos/tali-poster.webp",
     icon: "/apps/tali.svg",
@@ -163,7 +165,7 @@ export const portfolioItems: ProjectItem[] = [
     src: "/pawi/landing-full.webp",
     // Full-page capture of the mobile site, scrolled inside a phone frame
     phoneScreen: { src: "/pawi/mobile-full.webp", width: 786, height: 12626, responsive: true },
-    desktopScreen: { src: "/pawi/desktop-full.webp", width: 1440, height: 2589 },
+    desktopScreen: { src: "/pawi/desktop-full.webp", width: 1440, height: 2589, wide: true },
     mascot: "pawi",
     icon: "/apps/pawi.svg",
     showcase: true,
@@ -203,7 +205,7 @@ export const portfolioItems: ProjectItem[] = [
     desc: "I made Terra for someone studying tourism. It's a 3D world reviewer: spin a realistic Earth, tap any country to learn its capital, currency, flag, landmarks, food and best time to visit, then quiz yourself until it sticks.",
     src: "/apps/terra-mobile.webp",
     phoneScreen: { src: "/apps/terra-mobile.webp", width: 590, height: 6917, responsive: true },
-    desktopScreen: { src: "/apps/terra-desktop.webp", width: 1440, height: 3313 },
+    desktopScreen: { src: "/apps/terra-desktop.webp", width: 1440, height: 3313, wide: true },
     // Short cinematic Earth intro (not a how-to demo); on wide screens the phone scrolls the landing page over it
     intro: {
       desktop: "/videos/terra-intro-desktop.mp4",
@@ -401,7 +403,8 @@ export const portfolioItems: ProjectItem[] = [
 
 /** srcSet for a capture with smaller copies, or undefined. */
 export function captureSrcSet(c: ScreenCapture) {
-  if (!c.responsive) return undefined;
   const base = c.src.replace(/\.webp$/, "");
+  if (c.wide) return `${base}-720.webp 720w, ${c.src} ${c.width}w`;
+  if (!c.responsive) return undefined;
   return `${base}-300.webp 300w, ${base}-450.webp 450w, ${c.src} ${c.width}w`;
 }

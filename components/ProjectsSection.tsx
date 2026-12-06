@@ -31,10 +31,11 @@ const designs = portfolioItems.filter((p) => p.category === "design");
 export function FeaturedProject({ project, onOpen, compact = false }: { project: ProjectItem; onOpen: () => void; compact?: boolean }) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 16 }}
+      // Rises in as it scrolls into view, which also gives its media a moment to load
+      initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, ease }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.8, ease }}
       className={`group ${compact ? "flex flex-col gap-3" : "space-y-3"}`}
     >
       {/* The browser frame is the card: no extra border or padding around it */}

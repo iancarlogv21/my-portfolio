@@ -305,7 +305,9 @@ export default function PortfolioPage() {
 
       {/* Monochrome background details (grid, dots, grain).
           bg-layer: its own GPU layer, painted once, so scrolling never repaints it (app/globals.css). */}
-      <div aria-hidden="true" className="bg-layer pointer-events-none fixed inset-0 z-0 md:left-64">
+      {/* While the Projects page covers everything, the home page behind it isn't rendered at all
+          (content-visibility: hidden keeps its scroll spot but skips its paint and animations) */}
+      <div aria-hidden="true" className={`bg-layer pointer-events-none fixed inset-0 z-0 md:left-64 ${isAllProjectsOpen ? "[content-visibility:hidden]" : ""}`}>
         <div className="bg-detail absolute inset-0" />
         <Spotlight />
         <div className="bg-grain absolute inset-0" />
@@ -313,7 +315,7 @@ export default function PortfolioPage() {
       </div>
 
       {/* Main Content Area */}
-      <div className="relative z-10 flex-1 flex justify-center overflow-x-hidden w-full">
+      <div className={`relative z-10 flex-1 flex justify-center overflow-x-hidden w-full ${isAllProjectsOpen ? "[content-visibility:hidden]" : ""}`}>
         <main className="w-full max-w-[1320px] space-y-10 px-4 py-8 md:space-y-12 md:px-8 md:py-12 xl:px-12">
           {/* Hero */}
           <div id="about" className="mx-auto max-w-5xl">

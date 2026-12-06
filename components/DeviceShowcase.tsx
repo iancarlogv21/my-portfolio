@@ -1,7 +1,7 @@
 // components/DeviceShowcase.tsx
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useSoloPlay } from "@/utils/useSoloPlay";
 import { captureSrcSet, type ProjectItem, type ScreenCapture } from "@/data/projects";
 import DemoPlayer from "./DemoPlayer";
@@ -80,7 +80,7 @@ function Screen({
     <img
       src={capture.src}
       srcSet={captureSrcSet(capture)}
-      sizes={ratio === PHONE_RATIO ? "(max-width: 639px) 34vw, 300px" : undefined}
+      sizes={ratio === PHONE_RATIO ? "(max-width: 639px) 34vw, 300px" : "(max-width: 1023px) 66vw, 720px"}
       alt={alt}
       width={capture.width}
       height={capture.height}
@@ -103,13 +103,32 @@ export default function DeviceShowcase({ project, className = "" }: { project: P
   const isPhone = useMediaQuery("(max-width: 639px)");
   const intro = project.intro;
 
+  // Start downloading the intro clip only once the showcase is within a screen or so of the viewport
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "800px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+  const introSrc = (src: string) => (near ? src : undefined);
+
   // Pause recordings while off-screen
   useEffect(() => {
     ref.current?.querySelectorAll("video").forEach((v) => {
-      if (inView) v.play().catch(() => {});
+      if (inView && v.src) v.play().catch(() => {});
       else v.pause();
     });
-  }, [inView, isPhone]);
+  }, [inView, isPhone, near]);
 
   return (
     <div
@@ -126,7 +145,7 @@ export default function DeviceShowcase({ project, className = "" }: { project: P
       {/* Intro clip filling the whole showcase behind the phone (phones play it inside the phone instead) */}
       {intro && !isPhone && (
         <video
-          src={intro.desktop}
+          src={introSrc(intro.desktop)}
           muted
           loop
           playsInline
@@ -171,7 +190,7 @@ export default function DeviceShowcase({ project, className = "" }: { project: P
           {intro && isPhone ? (
             // No poster: the clip starts from black, so nothing flashes before it plays
             <video
-              src={intro.mobile}
+              src={introSrc(intro.mobile)}
               muted
               loop
               playsInline
