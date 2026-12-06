@@ -115,7 +115,12 @@ export default function DeviceShowcase({ project, className = "" }: { project: P
     <div
       ref={ref}
       data-paused={inView ? "false" : "true"}
-      className={`relative flex justify-center overflow-hidden rounded-2xl border border-zinc-200 bg-gradient-to-br from-zinc-50 via-white to-zinc-100 py-10 sm:block sm:aspect-[16/9] sm:py-0 ${intro ? "aspect-[4/5]" : ""} dark:border-zinc-800 dark:from-zinc-900 dark:via-zinc-950 dark:to-zinc-900 ${className}`}
+      className={`relative flex justify-center overflow-hidden rounded-2xl border py-10 sm:block sm:aspect-[16/9] sm:py-0 ${
+        intro
+          ? // Black like the clip's first frame, so it fades in with no flash
+            "aspect-[4/5] border-zinc-900 bg-black"
+          : "border-zinc-200 bg-gradient-to-br from-zinc-50 via-white to-zinc-100 dark:border-zinc-800 dark:from-zinc-900 dark:via-zinc-950 dark:to-zinc-900"
+      } ${className}`}
     >
 
       {/* Intro clip filling the whole showcase: portrait on phones, wide behind the phone elsewhere */}
@@ -123,7 +128,6 @@ export default function DeviceShowcase({ project, className = "" }: { project: P
         <video
           key={isPhone ? "mobile" : "desktop"}
           src={isPhone ? intro.mobile : intro.desktop}
-          poster={isPhone ? intro.mobilePoster : intro.desktopPoster}
           muted
           loop
           playsInline
@@ -163,31 +167,33 @@ export default function DeviceShowcase({ project, className = "" }: { project: P
       )}
 
       {/* Phone: large and portrait on its own on phones, beside the desktop window on wider screens */}
-      <div className={`${intro ? "hidden sm:block" : ""} relative aspect-[393/852] w-[62%] max-w-[300px] rounded-[14%/6.5%] bg-white shadow-[0_0_0_6px_#18181b,0_0_0_7px_#52525b,0_30px_50px_-18px_rgba(24,24,27,0.45)] transition-transform duration-500 ease-out sm:absolute sm:right-[6%] sm:top-1/2 sm:h-[88%] sm:w-auto sm:max-w-none sm:-translate-y-1/2 sm:group-hover:-translate-y-[calc(50%+6px)]`}>
-        <div className="h-full w-full overflow-hidden rounded-[inherit]">
-          <Screen capture={project.phoneScreen} video={project.phoneVideo} ratio={PHONE_RATIO} alt={`${project.title} on a phone`} />
+      {!(intro && isPhone) && (
+        <div className={`${intro ? "hidden sm:block" : ""} relative aspect-[393/852] w-[62%] max-w-[300px] rounded-[14%/6.5%] bg-white shadow-[0_0_0_6px_#18181b,0_0_0_7px_#52525b,0_30px_50px_-18px_rgba(24,24,27,0.45)] transition-transform duration-500 ease-out sm:absolute sm:right-[6%] sm:top-1/2 sm:h-[88%] sm:w-auto sm:max-w-none sm:-translate-y-1/2 sm:group-hover:-translate-y-[calc(50%+6px)]`}>
+          <div className="h-full w-full overflow-hidden rounded-[inherit]">
+            <Screen capture={project.phoneScreen} video={project.phoneVideo} ratio={PHONE_RATIO} alt={`${project.title} on a phone`} />
+          </div>
+          <span aria-hidden="true" className="absolute left-1/2 top-[1.6%] h-[3.2%] w-[30%] -translate-x-1/2 rounded-full bg-zinc-900" />
+  
+          {/* Mascot badge, peeking over the phone's corner */}
+          {project.mascot === "pawi" ? (
+            <span className="absolute -left-[29%] top-[5%] flex aspect-square w-[25%] items-center justify-center rounded-full bg-white shadow-[0_10px_30px_-8px_rgba(15,118,110,0.45)] ring-1 ring-teal-100 sm:-left-[46%] sm:top-[4%] sm:w-[36%]">
+              <PawiMascot className="h-[78%] w-[78%]" />
+            </span>
+          ) : (
+            project.icon && (
+              // App icon in the same corner when there's no animated mascot
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={project.icon}
+                alt=""
+                width={64}
+                height={64}
+                className="absolute -left-[29%] top-[5%] w-[25%] rounded-[24%] shadow-[0_10px_30px_-10px_rgba(24,24,27,0.45)] ring-1 ring-black/5 sm:-left-[40%] sm:top-[4%] sm:w-[30%]"
+              />
+            )
+          )}
         </div>
-        <span aria-hidden="true" className="absolute left-1/2 top-[1.6%] h-[3.2%] w-[30%] -translate-x-1/2 rounded-full bg-zinc-900" />
-
-        {/* Mascot badge, peeking over the phone's corner */}
-        {project.mascot === "pawi" ? (
-          <span className="absolute -left-[29%] top-[5%] flex aspect-square w-[25%] items-center justify-center rounded-full bg-white shadow-[0_10px_30px_-8px_rgba(15,118,110,0.45)] ring-1 ring-teal-100 sm:-left-[46%] sm:top-[4%] sm:w-[36%]">
-            <PawiMascot className="h-[78%] w-[78%]" />
-          </span>
-        ) : (
-          project.icon && (
-            // App icon in the same corner when there's no animated mascot
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={project.icon}
-              alt=""
-              width={64}
-              height={64}
-              className="absolute -left-[29%] top-[5%] w-[25%] rounded-[24%] shadow-[0_10px_30px_-10px_rgba(24,24,27,0.45)] ring-1 ring-black/5 sm:-left-[40%] sm:top-[4%] sm:w-[30%]"
-            />
-          )
-        )}
-      </div>
+      )}
     </div>
   );
 }

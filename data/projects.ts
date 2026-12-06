@@ -55,7 +55,7 @@ export interface ProjectItem {
    * Short silent intro that fills the whole device showcase instead of a desktop window.
    * Wide screens show `desktop` behind the phone (which keeps scrolling `phoneScreen`); phones show `mobile` on its own.
    */
-  intro?: { desktop: string; mobile: string; desktopPoster?: string; mobilePoster?: string };
+  intro?: { desktop: string; mobile: string };
   /** Optional full product demo (with sound), opened from a "Watch demo" button. */
   demoVideo?: string;
   /** Still frame shown before the demo video plays. */
@@ -208,8 +208,6 @@ export const portfolioItems: ProjectItem[] = [
     intro: {
       desktop: "/videos/terra-intro-desktop.mp4",
       mobile: "/videos/terra-intro-mobile.mp4",
-      desktopPoster: "/videos/terra-intro-poster.webp",
-      mobilePoster: "/videos/terra-intro-mobile-poster.webp",
     },
     icon: "/apps/terra.png",
     showcase: true,
