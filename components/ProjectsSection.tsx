@@ -1,7 +1,7 @@
 // components/ProjectsSection.tsx
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Code2, Globe } from "lucide-react";
 import SectionLabel from "./SectionLabel";
@@ -9,6 +9,7 @@ import { BrowserPreview, StackLogos, StatusBadge, useMediaQuery } from "./Projec
 import ProjectDrawer from "./ProjectDrawer";
 import AppTrio from "./AppTrio";
 import DeviceShowcase from "./DeviceShowcase";
+import GuideCursor from "./GuideCursor";
 import { portfolioItems, type ProjectItem } from "@/data/projects";
 
 interface ProjectsProps {
@@ -223,9 +224,13 @@ export function DesignCoverflow({ onOpen, compact = false }: { onOpen: (p: Proje
 export default function ProjectsSection({ onOpenAllProjects }: ProjectsProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const open = (p: ProjectItem) => setOpenIndex(portfolioItems.indexOf(p));
+  const sectionRef = useRef<HTMLElement>(null);
 
   return (
-    <section id="projects" className="space-y-6">
+    <section ref={sectionRef} id="projects" className="relative space-y-6">
+      {/* Desktop only, once per visit: a cursor glides in and shows that previews play on hover */}
+      <GuideCursor areaRef={sectionRef} target={(area) => area.querySelector<HTMLElement>("article > div")} />
+
       <div className="flex items-center justify-between">
         <SectionLabel index="01">projects</SectionLabel>
         <button
