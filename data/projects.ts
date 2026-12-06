@@ -247,6 +247,36 @@ export const portfolioItems: ProjectItem[] = [
       "Reports built on MongoDB aggregation pipelines",
     ],
   },
+  {
+    id: "brewio",
+    title: "Brewio — Café Ordering & POS",
+    tag: "Order-Ahead + POS",
+    category: "websites-apps",
+    desc: "A café order-ahead site and point-of-sale system. Customers scan a QR code, customize their drink and place a pickup order. Baristas see online and walk-in orders in one live queue.",
+    src: "/brewio/landing-full.webp",
+    link: "https://brewio.ianventura.com",
+    displayUrl: "brewio.ianventura.com",
+    gallery: [
+      // Sample orders only, no real customers
+      { src: "/brewio/landing-full.webp", label: "Landing page", path: "brewio.ianventura.com", pan: true, seconds: 13 },
+      { src: "/brewio/menu.webp", label: "Customer · Menu", path: "brewio.ianventura.com/menu" },
+      { src: "/brewio/order-tracker.webp", label: "Customer · Live order tracker", path: "brewio.ianventura.com/order" },
+      { src: "/brewio/pos-queue.webp", label: "Barista · Order queue", path: "brewio.ianventura.com/pos" },
+      { src: "/brewio/pos-register.webp", label: "Cashier · Walk-in register", path: "brewio.ianventura.com/pos" },
+      { src: "/brewio/pos-sales.webp", label: "Owner · Today's sales", path: "brewio.ianventura.com/pos" },
+    ],
+    linkType: "live",
+    status: "live",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+    highlights: [
+      "Order from a QR code or link: pick a size, sweetness and add-ons, then pay at pickup",
+      "Live order tracker with a chime when the order is ready",
+      "One queue for online and walk-in orders: New → Preparing → Ready → Claimed",
+      "Walk-in register with cash, GCash and card, plus change computation",
+      "Beans loyalty rewards, stock tracking and a daily sales dashboard",
+      "Turso (SQLite) database, PIN-protected staff POS and a public demo mode",
+    ],
+  },
   // Console Applications
   {
     id: "cs50p-review",
