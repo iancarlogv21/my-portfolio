@@ -85,6 +85,7 @@ function Screen({
       width={capture.width}
       height={capture.height}
       loading="lazy"
+      decoding="async"
       draggable={false}
       style={{ "--end": scrollEnd(capture, ratio), animationDelay: `${delay}s` } as CSSProperties}
       className="phone-scroll block h-auto w-full"

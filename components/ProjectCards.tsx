@@ -17,7 +17,7 @@ import { ArrowUpRight, Lock } from "lucide-react";
 import TechIcon from "./TechIcon";
 import { PawiMascot } from "./DeviceShowcase";
 import { getTech } from "@/data/tech-stack";
-import { projectStatusLabel, type ProjectItem, type ProjectStatus } from "@/data/projects";
+import { captureSrcSet, projectStatusLabel, smallSrcSet, type ProjectItem, type ProjectStatus } from "@/data/projects";
 
 /* ---------- helpers ---------- */
 
@@ -99,6 +99,7 @@ export function StackLogos({ stack, max = 5 }: { stack: string[]; max?: number }
  */
 function SinglePreview({
   project,
+  sizes = CARD_SIZES,
   className = "aspect-[16/10]",
   autoOnTouch = true,
   autoPlay = true,
@@ -114,6 +115,7 @@ function SinglePreview({
   grow?: boolean;
   /** No browser bar on top. */
   bare?: boolean;
+  sizes?: string;
 }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -197,8 +199,12 @@ function SinglePreview({
         <img
           ref={imgRef}
           src={project.src}
+          srcSet={smallSrcSet(project.src)}
+          // The browser picks the copy that matches the card's real width
+          sizes={sizes}
           alt={`${project.title} screenshot`}
           loading="lazy"
+          decoding="async"
           onLoad={measure}
           // Each loop ends back at the top: a preview that lost its turn stops there
           onAnimationIteration={() => {
@@ -229,7 +235,12 @@ type PreviewProps = {
   portrait?: boolean;
   /** No browser bar on top; phones are shown whole, centered in the frame. */
   bare?: boolean;
+  /** How wide the preview shows (img sizes), so the browser picks the 600px copy for small cards. */
+  sizes?: string;
 };
+
+/** Grid cards: three across on desktop, two on tablets, one on phones. */
+const CARD_SIZES = "(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw";
 
 /**
  * Preview frame: a phone with a scrolling mobile screenshot when the project has one,
@@ -287,10 +298,13 @@ function PhonePreview({ project, className = "aspect-[16/10]", grow = false, por
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={screen.src}
+              srcSet={captureSrcSet(screen)}
+              sizes="300px"
               alt={`${project.title} on a phone`}
               width={screen.width}
               height={screen.height}
               loading="lazy"
+              decoding="async"
               draggable={false}
               style={style}
               className="phone-scroll block h-auto w-full"
@@ -337,7 +351,7 @@ function BrowserChrome({ address }: { address: string }) {
  * Advances when the active progress segment finishes, so pausing (hover, off-screen)
  * pauses everything together.
  */
-function GalleryPreview({ project, className = "aspect-[16/10]", grow = false, bare = false }: PreviewProps) {
+function GalleryPreview({ project, className = "aspect-[16/10]", grow = false, bare = false, sizes = CARD_SIZES }: PreviewProps) {
   const slides = project.gallery ?? [];
   const frameRef = useRef<HTMLDivElement>(null);
   const inView = useSoloPlay(frameRef);
@@ -379,6 +393,10 @@ function GalleryPreview({ project, className = "aspect-[16/10]", grow = false, b
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={slide.src}
+              srcSet={smallSrcSet(slide.src)}
+              sizes={sizes}
+              loading="lazy"
+              decoding="async"
               alt={`${project.title}: ${slide.label}`}
               draggable={false}
               className={

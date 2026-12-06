@@ -401,6 +401,14 @@ export const portfolioItems: ProjectItem[] = [
   },
 ];
 
+/**
+ * srcSet pairing a card/slide image with its 600px copy (same name, "-600.webp"),
+ * so small cards decode a quarter of the pixels. Use with sizes="auto" on lazy images.
+ */
+export function smallSrcSet(src: string) {
+  return `${src.replace(/\.(webp|png|jpe?g)$/, "-600.webp")} 600w, ${src} 1400w`;
+}
+
 /** srcSet for a capture with smaller copies, or undefined. */
 export function captureSrcSet(c: ScreenCapture) {
   const base = c.src.replace(/\.webp$/, "");

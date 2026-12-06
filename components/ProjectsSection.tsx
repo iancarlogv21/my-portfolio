@@ -1,7 +1,7 @@
 // components/ProjectsSection.tsx
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Code2, Globe } from "lucide-react";
 import SectionLabel from "./SectionLabel";
@@ -9,7 +9,6 @@ import { BrowserPreview, StackLogos, StatusBadge, useMediaQuery } from "./Projec
 import ProjectDrawer from "./ProjectDrawer";
 import AppTrio from "./AppTrio";
 import DeviceShowcase from "./DeviceShowcase";
-import GuideCursor from "./GuideCursor";
 import { portfolioItems, type ProjectItem } from "@/data/projects";
 
 interface ProjectsProps {
@@ -49,6 +48,7 @@ export function FeaturedProject({ project, onOpen, compact = false }: { project:
         ) : (
           <BrowserPreview
             project={project}
+            sizes="(min-width: 1024px) 1000px, 100vw"
             autoPlay
             bare={compact}
             // Same 16:10 shape as the screenshots, so every slide fits exactly
@@ -162,7 +162,7 @@ export function DesignCoverflow({ onOpen, compact = false }: { onOpen: (p: Proje
                 tabIndex={visible ? 0 : -1}
                 className={`block w-full cursor-pointer text-left transition-[filter] duration-300 ${d === 0 ? "" : "brightness-[0.92] hover:brightness-100"}`}
               >
-                <BrowserPreview project={p} autoPlay={d === 0} autoOnTouch={false} className="aspect-[16/11]" />
+                <BrowserPreview project={p} autoPlay={d === 0} autoOnTouch={false} sizes="(min-width: 640px) 580px, 80vw" className="aspect-[16/11]" />
               </button>
             </motion.div>
           );
@@ -224,12 +224,9 @@ export function DesignCoverflow({ onOpen, compact = false }: { onOpen: (p: Proje
 export default function ProjectsSection({ onOpenAllProjects }: ProjectsProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const open = (p: ProjectItem) => setOpenIndex(portfolioItems.indexOf(p));
-  const sectionRef = useRef<HTMLElement>(null);
 
   return (
-    <section ref={sectionRef} id="projects" className="relative space-y-6">
-      {/* Desktop only, once per visit: a cursor glides in and shows that previews play on hover */}
-      <GuideCursor areaRef={sectionRef} target={(area) => area.querySelector<HTMLElement>("article > div")} />
+    <section id="projects" className="space-y-6">
 
       <div className="flex items-center justify-between">
         <SectionLabel index="01">projects</SectionLabel>
