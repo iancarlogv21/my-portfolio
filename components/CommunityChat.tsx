@@ -17,6 +17,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ArrowDown, ArrowUp, Check, Laptop, MessagesSquare, Pencil, Smartphone, X } from "lucide-react";
 import { useMediaQuery } from "./ProjectCards";
+import { PresenceChips, PresenceMap } from "./PresenceMap";
 import {
   BODY_MAX,
   NICK_MAX,
@@ -35,8 +36,10 @@ import {
   type Profile,
 } from "@/lib/community";
 
+// City-level place from the visitor's IP (never an exact position)
+export type Place = { city: string | null; country: string | null; lat: number | null; lng: number | null };
 // `look` is the avatar picked for this viewer, unique among everyone online
-type Viewer = { key: string; nickname: string; seed: string; look: number };
+type Viewer = { key: string; nickname: string; seed: string; look: number; place: Place | null };
 type Typist = { nickname: string; seed: string; until: number };
 
 const HISTORY = 60;
@@ -71,10 +74,11 @@ function dayLabel(iso: string) {
 
 /* ---------- live presence ("N viewing now") ---------- */
 
-function usePresence(profile: Profile | null) {
+function usePresence(profile: Profile | null, place: Place | null) {
   const [viewers, setViewers] = useState<Viewer[]>([]);
   const channelRef = useRef<ReturnType<NonNullable<ReturnType<typeof getSupabase>>["channel"]> | null>(null);
   const keyRef = useRef<string>("");
+  const placeRef = useRef(place);
   const ready = profile !== null;
 
   useEffect(() => {
@@ -89,20 +93,20 @@ function usePresence(profile: Profile | null) {
 
     channel
       .on("presence", { event: "sync" }, () => {
-        const state = channel.presenceState<{ nickname: string; seed: string }>();
+        const state = channel.presenceState<{ nickname: string; seed: string; place?: Place | null }>();
         // One entry per person (the same visitor in several tabs counts once),
         // sorted so every visitor's screen hands out the same avatars
-        const people = new Map<string, { key: string; nickname: string; seed: string }>();
+        const people = new Map<string, { key: string; nickname: string; seed: string; place: Place | null }>();
         for (const [key, metas] of Object.entries(state)) {
           const seed = metas[0]?.seed ?? key;
-          if (!people.has(seed)) people.set(seed, { key, nickname: metas[0]?.nickname ?? "Visitor", seed });
+          if (!people.has(seed)) people.set(seed, { key, nickname: metas[0]?.nickname ?? "Visitor", seed, place: metas[0]?.place ?? null });
         }
         const list = [...people.values()].sort((a, b) => a.seed.localeCompare(b.seed));
         const looks = uniqueAvatarIndexes(list.map((p) => p.seed));
         setViewers(list.map((p) => ({ ...p, look: looks.get(p.seed) ?? avatarIndex(p.seed) })));
       })
       .subscribe(async (status) => {
-        if (status === "SUBSCRIBED") await channel.track(loadProfile());
+        if (status === "SUBSCRIBED") await channel.track({ ...loadProfile(), place: placeRef.current });
       });
 
     return () => {
@@ -111,10 +115,11 @@ function usePresence(profile: Profile | null) {
     };
   }, [ready]);
 
-  // Update our presence when nickname/avatar changes
+  // Update our presence when nickname/avatar or place changes
   useEffect(() => {
-    if (profile && channelRef.current) channelRef.current.track(profile).catch(() => {});
-  }, [profile]);
+    placeRef.current = place;
+    if (profile && channelRef.current) channelRef.current.track({ ...profile, place }).catch(() => {});
+  }, [profile, place]);
 
   return viewers;
 }
@@ -153,7 +158,21 @@ export function CommunityProvider({ children }: { children: ReactNode }) {
     return () => cancelAnimationFrame(id);
   }, [enabled]);
 
-  const viewers = usePresence(enabled ? profile : null);
+  // Our own city-level place, shared with the others for the map
+  const [place, setPlace] = useState<Place | null>(null);
+  useEffect(() => {
+    if (!enabled) return;
+    let alive = true;
+    fetch("/api/community/where")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((p: Place | null) => alive && p && setPlace(p))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [enabled]);
+
+  const viewers = usePresence(enabled ? profile : null, place);
 
   const updateProfile = useCallback((next: Profile) => {
     setProfile(next);
@@ -173,7 +192,7 @@ export function CommunityProvider({ children }: { children: ReactNode }) {
     <CommunityContext.Provider value={value}>
       {children}
       {enabled && profile && (
-        <ChatPanel open={open} onClose={close} profile={profile} onProfileChange={updateProfile} viewers={viewers} />
+        <ChatPanel open={open} onClose={close} profile={profile} onProfileChange={updateProfile} viewers={viewers} me={place} />
       )}
     </CommunityContext.Provider>
   );
@@ -278,16 +297,19 @@ function ChatPanel({
   profile,
   onProfileChange,
   viewers,
+  me,
 }: {
   open: boolean;
   onClose: () => void;
   profile: Profile;
   onProfileChange: (p: Profile) => void;
   viewers: Viewer[];
+  me: Place | null;
 }) {
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const isDesktop = useMediaQuery("(min-width: 768px)");
-  // Mobile: keep the sheet above the on-screen keyboard and stop the page behind from scrolling
+  const isWide = useMediaQuery("(min-width: 1024px)"); // room for the map beside the chat
+  // Phones: the chat fills the screen; keep it above the on-screen keyboard and stop the page behind from scrolling
   const [sheet, setSheet] = useState<{ height: number; bottom: number } | null>(null);
   useEffect(() => {
     if (!open || isDesktop) return;
@@ -295,7 +317,7 @@ function ChatPanel({
     const fit = () => {
       const viewH = vv?.height ?? window.innerHeight;
       const keyboard = Math.max(0, window.innerHeight - viewH - (vv?.offsetTop ?? 0));
-      setSheet({ height: Math.min(window.innerHeight * 0.88, viewH - 8), bottom: keyboard });
+      setSheet({ height: viewH, bottom: keyboard });
     };
     fit();
     vv?.addEventListener("resize", fit);
@@ -348,6 +370,37 @@ function ChatPanel({
     });
   }, []);
 
+  // The browser's back button (or the iPhone back swipe) closes the chat instead of leaving the page.
+  // Capture phase + stopImmediatePropagation: the page's own back handler (closes section pages) skips it.
+  useEffect(() => {
+    if (!open) return;
+    window.history.pushState({ ...(window.history.state ?? {}), communityChat: true }, "");
+    let closedByBack = false;
+    const onPop = (e: PopStateEvent) => {
+      e.stopImmediatePropagation();
+      closedByBack = true;
+      onClose();
+    };
+    window.addEventListener("popstate", onPop, { capture: true });
+    return () => {
+      window.removeEventListener("popstate", onPop, { capture: true });
+      // Closed with X / Esc: drop the extra history entry we added, without the page reacting to it
+      if (!closedByBack && window.history.state?.communityChat) {
+        const swallow = (e: PopStateEvent) => e.stopImmediatePropagation();
+        window.addEventListener("popstate", swallow, { capture: true, once: true });
+        window.history.back();
+      }
+    };
+  }, [open, onClose]);
+
+  // Desktop: the sidebar fades away while the chat is open (globals.css: html.community-open)
+  useEffect(() => {
+    if (!open || !isDesktop) return;
+    const root = document.documentElement;
+    root.classList.add("community-open");
+    return () => root.classList.remove("community-open");
+  }, [open, isDesktop]);
+
   // Load history, then stream new messages + typing while open
   useEffect(() => {
     if (!open) return;
@@ -395,7 +448,10 @@ function ChatPanel({
 
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
-    const focus = setTimeout(() => inputRef.current?.focus(), 350);
+    // Focus the box on desktop only: on phones it pops the keyboard mid-animation and the layout jumps
+    const focus = setTimeout(() => {
+      if (window.matchMedia("(min-width: 768px)").matches) inputRef.current?.focus();
+    }, 350);
 
     return () => {
       cancelled = true;
@@ -488,28 +544,44 @@ function ChatPanel({
 
   const panelMotion = isDesktop
     ? {
-        initial: { opacity: 0, x: -28, clipPath: "inset(0 100% 0 0)" },
-        animate: { opacity: 1, x: 0, clipPath: "inset(0 0% 0 0)" },
-        exit: { opacity: 0, x: -28, clipPath: "inset(0 100% 0 0)" },
+        initial: { opacity: 0, y: 16 },
+        animate: { opacity: 1, y: 0 },
+        exit: { opacity: 0, y: 16 },
       }
-    : { initial: { y: "100%" }, animate: { y: 0 }, exit: { y: "100%" } };
+    : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: 12 } };
 
   return createPortal(
     <MotionConfig reducedMotion="user">
       <AnimatePresence>
         {open && (
           <>
-            {/* Dim the page (blur on desktop only: too heavy for phones while the sheet slides). Not the sidebar on desktop. z-[99999] = same as the section pages
-                (Projects, Experience, ...); this portal comes later in <body>, so it sits on top of them. */}
+            {/* The whole screen (sidebar too) turns into one blurred page with the chat on top; on wide
+                screens the map sits on the right. z above the sidebar (z-100001) and section pages (z-99999). */}
             <motion.div
               key="backdrop"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
               onClick={onClose}
-              className="fixed inset-0 z-[100002] bg-zinc-950/45 md:left-64 md:backdrop-blur-[3px] md:z-[99999] md:bg-white/40 dark:md:bg-zinc-950/50"
+              className="fixed inset-0 z-[100002] transform-gpu bg-white/85 backdrop-blur-md will-change-[opacity] md:z-[100004] md:backdrop-blur-xl dark:bg-zinc-950/90"
             />
+
+            {/* Live map of where everyone is, in the space beside the chat (wide screens only) */}
+            {isWide && (
+            <motion.div
+              key="map"
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 24 }}
+              transition={{ duration: 0.5, ease, delay: 0.1 }}
+              className="pointer-events-none fixed inset-y-0 left-[calc(max(2rem,50%-600px)+460px)] right-0 z-[100004] hidden items-center justify-center p-8 lg:flex"
+            >
+              <div className="pointer-events-auto">
+                <PresenceMap people={viewers} messages={messages} me={me} mySeed={profile.seed} />
+              </div>
+            </motion.div>
+            )}
 
             <motion.section
               key="panel"
@@ -517,16 +589,11 @@ function ChatPanel({
               aria-label="Community chat"
               {...panelMotion}
               style={!isDesktop && sheet ? { height: sheet.height, bottom: sheet.bottom } : undefined}
-              transition={{ duration: 0.45, ease }}
-              className="fixed inset-x-0 bottom-0 z-[100003] flex h-[88dvh] touch-manipulation flex-col overflow-hidden overscroll-contain rounded-t-3xl border-t border-zinc-200 bg-white shadow-2xl md:inset-y-0 md:left-64 md:right-auto md:z-[100000] md:h-full md:w-[400px] md:rounded-none md:border-r md:border-t-0 md:shadow-[24px_0_48px_-24px_rgba(0,0,0,0.15)] dark:border-zinc-800 dark:bg-zinc-950"
+              transition={{ duration: 0.35, ease }}
+              className="fixed inset-x-0 bottom-0 z-[100003] transform-gpu flex h-[100dvh] touch-manipulation flex-col overflow-hidden overscroll-contain md:inset-y-0 md:left-[max(2rem,calc(50%-600px))] md:right-auto md:z-[100005] md:h-full md:w-[420px]"
             >
-              {/* Mobile handle */}
-              <div className="flex justify-center pt-3 md:hidden">
-                <span className="h-1.5 w-10 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-              </div>
-
               {/* Header */}
-              <header className="flex items-center justify-between gap-3 px-5 pb-4 pt-4 md:pt-6">
+              <header className="flex items-center justify-between gap-3 px-5 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))] md:pt-10">
                 <div className="min-w-0">
                   <h2 className="font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100">community chat</h2>
                   <p className="mt-0.5 font-mono text-[10px] text-zinc-400">
@@ -546,16 +613,33 @@ function ChatPanel({
                       </span>
                     )}
                   </div>
+                  {/* Phones: X (the browser's back button closes it too) */}
                   <button
                     type="button"
                     onClick={onClose}
                     aria-label="Close chat"
-                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition hover:border-zinc-400 hover:text-zinc-900 dark:border-zinc-800 dark:hover:border-zinc-600 dark:hover:text-zinc-100"
+                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition active:scale-90 active:bg-zinc-900/5 md:hidden dark:active:bg-white/10"
                   >
-                    <X className="h-3.5 w-3.5" />
+                    <X className="h-4 w-4" />
+                  </button>
+                  {/* Desktop: no close button, just the way back */}
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="hidden cursor-pointer items-center gap-1.5 font-mono text-[10px] text-zinc-400 transition-colors hover:text-zinc-900 md:flex dark:hover:text-zinc-100"
+                  >
+                    <kbd className="rounded-md border border-zinc-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 shadow-[0_1px_0_rgba(0,0,0,0.06)] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                      esc
+                    </kbd>
+                    to go back
                   </button>
                 </div>
               </header>
+
+              {/* Where people are, compact (the big map shows beside the chat on wide screens) */}
+              <div className="lg:hidden">
+                <PresenceChips people={viewers} messages={messages} me={me} mySeed={profile.seed} />
+              </div>
 
               {/* Messages */}
               <div className="relative min-h-0 flex-1">
@@ -680,7 +764,7 @@ function ChatPanel({
               </div>
 
               {/* Composer */}
-              <footer className="border-t border-zinc-200 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 dark:border-zinc-800">
+              <footer className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 md:pb-8">
                 <form
                   onSubmit={send}
                   className="flex items-center gap-2 rounded-2xl border border-zinc-200 bg-zinc-50 p-1.5 pl-2 transition-colors focus-within:border-zinc-400 focus-within:bg-white dark:border-zinc-800 dark:bg-zinc-900 dark:focus-within:border-zinc-600 dark:focus-within:bg-zinc-900"

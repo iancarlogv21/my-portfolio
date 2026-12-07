@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { 
   Sun, 
   Moon, 
@@ -58,10 +59,10 @@ export default function Sidebar({
     }
 
     const doc = document as Document & {
-      startViewTransition?: (callback: () => void) => { ready: Promise<void> };
+      startViewTransition?: (callback: () => void) => { ready: Promise<void>; finished: Promise<void> };
     };
 
-    if (!doc.startViewTransition) {
+    if (!doc.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setThemeMode(mode);
       return;
     }
@@ -77,33 +78,43 @@ export default function Sidebar({
       Math.max(y, window.innerHeight - y)
     );
 
+    const root = document.documentElement;
+    // No per-element color transitions while the circle sweeps (hundreds of them made it stutter)
+    root.classList.add("theme-switching");
+    const finish = () => {
+      root.classList.remove("theme-switching");
+      setIsTransitioning(false);
+    };
+
     try {
       const transition = doc.startViewTransition?.(() => {
-        setThemeMode(mode);
-      });
+        // Flip the colors right now, inside the callback, so the "after" snapshot is already
+        // the new theme (React state alone updates a moment later and caused a flash/jump).
+        root.classList.toggle("dark", newDark);
+        flushSync(() => setThemeMode(mode));
+      }) as { ready: Promise<void>; finished?: Promise<void> } | undefined;
 
-      transition?.ready?.then(() => {
-        document.documentElement.animate(
-          {
-            clipPath: [
-              `circle(0px at ${x}px ${y}px)`,
-              `circle(${endRadius}px at ${x}px ${y}px)`,
-            ],
-          },
-          {
-            duration: 450,
-            easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-            pseudoElement: "::view-transition-new(root)",
-          }
-        );
-      })?.catch(() => {});
+      transition?.ready
+        ?.then(() => {
+          root.animate(
+            {
+              clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`],
+            },
+            {
+              duration: 650,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            }
+          );
+        })
+        .catch(() => {});
 
-      setTimeout(() => {
-        setIsTransitioning(false);
-      }, 500);
+      if (transition?.finished) transition.finished.then(finish, finish);
+      else setTimeout(finish, 700);
     } catch {
+      root.classList.toggle("dark", newDark);
       setThemeMode(mode);
-      setIsTransitioning(false);
+      finish();
     }
   };
 

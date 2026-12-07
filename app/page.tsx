@@ -278,10 +278,14 @@ export default function PortfolioPage() {
         onNavigate={handleNavigate} 
       />
 
-      {/* Mobile Menu Backdrop */}
-      {isMobileMenuOpen && (
-        <div className="fixed inset-0 bg-black/55 z-100000 md:hidden" onClick={() => setIsMobileMenuOpen(false)} />
-      )}
+      {/* Mobile Menu Backdrop: the page to the right of the menu blurs and fades in with it */}
+      <div
+        aria-hidden="true"
+        onClick={() => setIsMobileMenuOpen(false)}
+        className={`fixed inset-0 z-100000 bg-white/40 backdrop-blur-md transition-[opacity,visibility] duration-300 ease-out md:hidden dark:bg-zinc-950/50 ${
+          isMobileMenuOpen ? "visible opacity-100" : "invisible opacity-0"
+        }`}
+      />
 
       {/* Sticky Sidebar */}
       <aside className={`fixed md:sticky top-0 inset-y-0 left-0 z-100001 w-64 h-screen bg-white dark:bg-zinc-950 transition-transform duration-300 ease-in-out border-r border-zinc-200 dark:border-zinc-800 ${isMobileMenuOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full md:translate-x-0"}`}>
