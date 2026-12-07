@@ -483,3 +483,12 @@ html.community-open aside {
     }
   }
 }
+
+/* Photos are view-only: no iOS/Android long-press menu, no dragging, no selecting */
+img,
+video,
+.protected-media {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}

@@ -4,6 +4,7 @@ import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
+import ImageGuard from "@/components/ImageGuard";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -73,6 +74,8 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         {children}
+        {/* Photos are view-only: no right-click / long-press save or open, no dragging out */}
+        <ImageGuard />
         {/* Real-visitor performance metrics (Vercel Speed Insights) */}
         <SpeedInsights />
         {/* Visitor analytics (Vercel Web Analytics): visits, countries, referrers */}
