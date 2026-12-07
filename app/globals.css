@@ -470,3 +470,16 @@ html.community-open aside {
   opacity: 0;
   pointer-events: none;
 }
+
+/* Phone menu text follows the device's own text size setting:
+   iOS Dynamic Type via -apple-system-body (17px by default), Android via the browser's font scale on rem */
+@media (max-width: 767px) {
+  .menu-type {
+    font-size: 1rem;
+  }
+  @supports (font: -apple-system-body) {
+    .menu-type {
+      font: -apple-system-body;
+    }
+  }
+}

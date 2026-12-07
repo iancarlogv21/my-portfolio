@@ -14,7 +14,7 @@ export default function MobileHeader({
   onNavigate 
 }: MobileHeaderProps) {
   return (
-    <header className="md:hidden sticky top-0 z-50 w-full h-14 bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 px-4 flex items-center justify-between select-none shrink-0">
+    <header className="md:hidden sticky top-0 z-50 w-full h-16 bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 px-4 flex items-center justify-between select-none shrink-0">
       {/* Brand / Name */}
       <button 
         onClick={() => {
@@ -23,10 +23,10 @@ export default function MobileHeader({
         }}
         className="text-left cursor-pointer"
       >
-        <h1 className="font-mono font-bold text-xs text-zinc-900 dark:text-zinc-100 truncate max-w-[200px]">
+        <h1 className="font-mono font-bold text-base leading-tight text-zinc-900 dark:text-zinc-100 truncate max-w-[240px]">
           Ian Carlo G. Ventura
         </h1>
-        <p className="text-[10px] font-mono text-zinc-400">Full-Stack Developer</p>
+        <p className="text-[11px] font-mono text-zinc-400">Full-Stack Developer</p>
       </button>
 
       {/* Menu Trigger */}

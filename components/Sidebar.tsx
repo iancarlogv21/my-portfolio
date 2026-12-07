@@ -24,6 +24,8 @@ interface SidebarProps {
   setThemeMode: (mode: ThemeMode) => void;
   onNavigate: (sectionId: string) => void;
   activeSection?: string;
+  /** Phones: the full-screen menu is showing (its items fade in one after another) */
+  menuOpen?: boolean;
 }
 
 export default function Sidebar({
@@ -31,7 +33,8 @@ export default function Sidebar({
   themeMode,
   setThemeMode,
   onNavigate,
-  activeSection
+  activeSection,
+  menuOpen = false,
 }: SidebarProps) {
   const mounted = useSyncExternalStore(
     () => () => {},
@@ -137,8 +140,15 @@ export default function Sidebar({
     { label: "Blogs", id: "blogs" },
   ];
 
+  const reveal = (i: number, extra = "") => ({
+    className: `${extra} transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:transition-none ${
+      menuOpen ? "" : "max-md:translate-y-2 max-md:opacity-0"
+    }`,
+    style: { transitionDelay: menuOpen ? `${80 + i * 40}ms` : "0ms" },
+  });
+
   return (
-    <aside className="w-full md:w-64 md:border-r border-zinc-200 dark:border-zinc-800 p-5 flex flex-col justify-between h-full md:h-screen md:sticky top-0 bg-white dark:bg-zinc-950 select-none z-50 overflow-y-auto">
+    <aside className="menu-type w-full md:w-64 md:border-r border-zinc-200 dark:border-zinc-800 px-6 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:p-5 flex flex-col justify-between h-full md:h-screen md:sticky top-0 bg-white dark:bg-zinc-950 select-none z-50 overflow-y-auto">
       <div className="space-y-8">
 
         {/* Name: the home link */}
@@ -157,17 +167,17 @@ export default function Sidebar({
         </button>
 
         {/* Navigation: the open page gets a sliding highlight and an arrow */}
-        <nav className="font-mono text-xs">
+        <nav className="font-mono text-[0.94em] md:text-xs">
           {/* Section heading, not a button: lines up with the name and trails off in a hairline */}
-          <p aria-hidden="true" className="mb-2 flex items-center gap-3 text-[9px] uppercase tracking-[0.2em] text-zinc-400 dark:text-zinc-600">
+          <p aria-hidden="true" className="mb-3 flex items-center gap-3 px-3 text-[0.65em] uppercase tracking-[0.2em] text-zinc-400 md:mb-2 md:px-0 md:text-[9px] dark:text-zinc-600">
             Explore
-            <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800/70" />
+            <span className="hidden h-px flex-1 bg-zinc-200 md:block dark:bg-zinc-800/70" />
           </p>
-          <ul className="space-y-0.5">
-            {navItems.map((item) => {
+          <ul className="space-y-1 md:space-y-0.5">
+            {navItems.map((item, i) => {
               const isActive = activeSection === item.id;
               return (
-                <li key={item.id}>
+                <li key={item.id} {...reveal(i)}>
                   <button
                     type="button"
                     onClick={() => {
@@ -175,7 +185,7 @@ export default function Sidebar({
                       onNavigate(item.id);
                     }}
                     aria-current={isActive ? "page" : undefined}
-                    className={`group relative flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 transition-colors duration-200 ${
+                    className={`group relative flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-3 transition-colors duration-200 active:bg-zinc-100 md:rounded-lg md:px-2.5 md:py-2 md:active:bg-transparent dark:active:bg-zinc-900 ${
                       isActive
                         ? "text-zinc-900 dark:text-zinc-100"
                         : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
@@ -193,7 +203,7 @@ export default function Sidebar({
                     </span>
                     <ArrowRight
                       aria-hidden="true"
-                      className={`relative h-3 w-3 transition-all duration-200 ${
+                      className={`relative h-[0.9em] w-[0.9em] transition-all duration-200 md:h-3 md:w-3 ${
                         isActive ? "opacity-100" : "-translate-x-1 opacity-0"
                       }`}
                     />
@@ -206,57 +216,60 @@ export default function Sidebar({
       </div>
 
       {/* Live viewers + community chat (hidden until Supabase is configured) */}
-      <div className="mt-auto pb-4 pt-6">
-        <CommunityChat />
+      <div {...reveal(navItems.length, "mt-auto")}>
+        <div className="pb-4 pt-6 max-md:px-2 max-md:pb-6">
+          <CommunityChat />
+        </div>
       </div>
 
       {/* Footer Controls */}
-      <div className="space-y-4 pt-4 border-t border-zinc-200 dark:border-zinc-800">
-        <div className="flex items-center justify-between">
+      <div {...reveal(navItems.length + 1)}>
+      <div className="space-y-4 md:pt-4 md:border-t border-zinc-200 dark:border-zinc-800">
+        <div className="flex items-center justify-between max-md:justify-start max-md:gap-2">
           {/* Theme Pill Toggle */}
           <div className="flex items-center p-1 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 gap-0.5">
             <button
               onClick={(e) => transitionTheme("system", e)}
               aria-pressed={mounted && themeMode === "system"}
-              className={`p-1.5 rounded-full transition-all duration-200 ease-out cursor-pointer ${
+              className={`p-2 md:p-1.5 rounded-full transition-all duration-200 ease-out cursor-pointer ${
                 mounted && themeMode === "system"
                   ? "bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs" 
                   : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
               }`}
               title="System Theme (follows your device)"
             >
-              <Monitor className="h-3.5 w-3.5" />
+              <Monitor className="h-[0.95em] w-[0.95em] md:h-3.5 md:w-3.5" />
             </button>
             <button
               onClick={(e) => transitionTheme("light", e)}
               aria-pressed={mounted && themeMode === "light"}
-              className={`p-1.5 rounded-full transition-all duration-200 ease-out cursor-pointer ${
+              className={`p-2 md:p-1.5 rounded-full transition-all duration-200 ease-out cursor-pointer ${
                 mounted && themeMode === "light" 
                   ? "bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs" 
                   : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
               }`}
               title="Light Mode"
             >
-              <Sun className="h-3.5 w-3.5" />
+              <Sun className="h-[0.95em] w-[0.95em] md:h-3.5 md:w-3.5" />
             </button>
             <button
               onClick={(e) => transitionTheme("dark", e)}
               aria-pressed={mounted && themeMode === "dark"}
-              className={`p-1.5 rounded-full transition-all duration-200 ease-out cursor-pointer ${
+              className={`p-2 md:p-1.5 rounded-full transition-all duration-200 ease-out cursor-pointer ${
                 mounted && themeMode === "dark" 
                   ? "bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs" 
                   : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
               }`}
               title="Dark Mode"
             >
-              <Moon className="h-3.5 w-3.5" />
+              <Moon className="h-[0.95em] w-[0.95em] md:h-3.5 md:w-3.5" />
             </button>
           </div>
 
           {/* Circular Mute/Unmute Button */}
           <button
             onClick={handleToggleMute}
-            className="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 active:scale-95 transition-all duration-200 ease-out cursor-pointer"
+            className="w-10 h-10 md:w-9 md:h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 active:scale-95 transition-all duration-200 ease-out cursor-pointer"
             title={mounted && isMuted ? "Unmute Sounds" : "Mute Sounds"}
           >
             {/* Saved mute state is only known in the browser: wait for mount to avoid a hydration mismatch */}
@@ -265,18 +278,19 @@ export default function Sidebar({
         </div>
 
         {/* Contact Info */}
-        <div className="space-y-1.5 text-[10px] font-mono text-zinc-500 leading-relaxed">
-          <p>For work, collabs & everything else, reach me at</p>
+        <div className="space-y-1.5 text-[0.78em] md:text-[10px] font-mono text-zinc-500 leading-relaxed">
+          <p className="text-balance">For work, collabs & everything else, reach me at</p>
           <a
             href="https://mail.google.com/mail/?view=cm&fs=1&to=iancarlogv21@gmail.com"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-zinc-900 dark:text-zinc-100 font-semibold hover:font-bold hover:text-black dark:hover:text-white transition-all duration-200 cursor-pointer"
           >
-            <Mail className="h-3.5 w-3.5" />
+            <Mail className="h-[1.1em] w-[1.1em] md:h-3.5 md:w-3.5" />
             <span className="break-all">iancarlogv21@gmail.com</span>
           </a>
         </div>
+      </div>
       </div>
     </aside>
   );

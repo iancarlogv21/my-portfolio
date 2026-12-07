@@ -287,13 +287,13 @@ export default function PortfolioPage() {
         }`}
       >
         <div
-          className={`flex h-14 shrink-0 select-none items-center justify-between border-b border-zinc-200 bg-white px-4 md:hidden dark:border-zinc-800 dark:bg-zinc-950 ${
+          className={`flex h-16 shrink-0 select-none items-center justify-between border-b border-zinc-200 bg-white px-4 md:hidden dark:border-zinc-800 dark:bg-zinc-950 ${
             isMobileMenuOpen ? "visible" : "invisible transition-[visibility] delay-300"
           }`}
         >
           <button type="button" onClick={() => handleNavigate("about")} className="cursor-pointer text-left">
-            <span className="block max-w-[200px] truncate font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">Ian Carlo G. Ventura</span>
-            <span className="block font-mono text-[10px] text-zinc-400">Full-Stack Developer</span>
+            <span className="block max-w-[240px] truncate font-mono text-base font-bold leading-tight text-zinc-900 dark:text-zinc-100">Ian Carlo G. Ventura</span>
+            <span className="block font-mono text-[11px] text-zinc-400">Full-Stack Developer</span>
           </button>
           <button
             type="button"
@@ -314,6 +314,7 @@ export default function PortfolioPage() {
           themeMode={themeMode}
           setThemeMode={setThemeMode}
           onNavigate={handleNavigate}
+          menuOpen={isMobileMenuOpen}
           activeSection={
             isBlogModalOpen ? "blogs" :
             isAllProjectsOpen ? "projects" :

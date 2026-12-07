@@ -282,7 +282,7 @@ export default function CommunitySidebarWidget() {
           </div>
         </div>
 
-        <p className="flex items-center gap-1.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+        <p className="flex items-center gap-1.5 font-mono text-[0.82em] text-zinc-500 md:text-[11px] dark:text-zinc-400">
           <RollingCount value={count} />
           {count === 1 ? "person" : "people"} viewing now
         </p>
@@ -291,13 +291,13 @@ export default function CommunitySidebarWidget() {
           type="button"
           onClick={toggle}
           aria-expanded={open}
-          className={`group -mx-2.5 flex w-[calc(100%+1.25rem)] cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 font-mono text-xs transition-colors ${
+          className={`group -mx-2.5 flex w-[calc(100%+1.25rem)] cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 font-mono text-[0.95em] transition-colors md:text-xs ${
             open
               ? "bg-zinc-100/80 font-semibold text-zinc-900 dark:bg-zinc-900/80 dark:text-zinc-100"
               : "text-zinc-600 hover:bg-zinc-100/80 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900/80 dark:hover:text-zinc-100"
           }`}
         >
-          <MessagesSquare aria-hidden="true" className="h-3.5 w-3.5 text-zinc-400 transition-transform duration-300 group-hover:-rotate-12" />
+          <MessagesSquare aria-hidden="true" className="h-[1.1em] w-[1.1em] text-zinc-400 md:h-3.5 md:w-3.5 transition-transform duration-300 group-hover:-rotate-12" />
           community chat
         </button>
       </div>
