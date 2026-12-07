@@ -3,7 +3,7 @@
 // with the Supabase secret key (visitors can't write to the table directly).
 
 import { createClient } from "@supabase/supabase-js";
-import { lookupGeo, placeLabel, type Geo } from "@/lib/ph-geo";
+import { lookupGeo, placeLabel, vercelGeo, type Geo } from "@/lib/ph-geo";
 
 export const runtime = "nodejs";
 
@@ -55,15 +55,6 @@ function cleanNickname(text: string) {
     .slice(0, NICK_MAX);
 }
 
-function decodeHeader(value: string | null) {
-  if (!value) return null;
-  try {
-    return decodeURIComponent(value).slice(0, 60);
-  } catch {
-    return value.slice(0, 60);
-  }
-}
-
 export async function POST(request: Request) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const secret = process.env.SUPABASE_SECRET_KEY;
@@ -94,18 +85,9 @@ export async function POST(request: Request) {
     return Response.json({ error: "Message can't be empty." }, { status: 400 });
   }
 
-  // Location: Vercel's edge headers in production, an IP lookup as fallback (local dev).
+  // Location: ipwho.is first (more accurate for PH home internet), Vercel's geo headers as fallback.
   // Shown as "City, CC" (e.g. "San Fernando, PH").
-  const countryRaw = request.headers.get("x-vercel-ip-country");
-  let geo: Geo | null =
-    countryRaw && /^[A-Z]{2}$/.test(countryRaw)
-      ? {
-          country: countryRaw,
-          regionCode: request.headers.get("x-vercel-ip-country-region") ?? "",
-          city: decodeHeader(request.headers.get("x-vercel-ip-city")),
-        }
-      : null;
-  if (!geo) geo = await lookupGeo(ip);
+  const geo: Geo | null = (await lookupGeo(ip)) ?? vercelGeo(request);
   const country = geo?.country && /^[A-Z]{2}$/.test(geo.country) ? geo.country : null;
   const city = geo ? placeLabel(geo)?.slice(0, 60) ?? null : null;
   const ua = request.headers.get("user-agent") ?? "";

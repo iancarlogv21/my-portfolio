@@ -575,7 +575,7 @@ function ChatPanel({
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 24 }}
               transition={{ duration: 0.5, ease, delay: 0.1 }}
-              className="pointer-events-none fixed inset-y-0 left-[calc(max(2rem,50%-600px)+460px)] right-0 z-[100004] hidden items-center justify-center p-8 lg:flex"
+              className="pointer-events-none fixed inset-y-0 left-[calc(max(2rem,8vw)+460px)] right-0 z-[100004] hidden items-center justify-center p-8 lg:flex"
             >
               <div className="pointer-events-auto">
                 <PresenceMap people={viewers} messages={messages} me={me} mySeed={profile.seed} />
@@ -590,10 +590,10 @@ function ChatPanel({
               {...panelMotion}
               style={!isDesktop && sheet ? { height: sheet.height, bottom: sheet.bottom } : undefined}
               transition={{ duration: 0.35, ease }}
-              className="fixed inset-x-0 bottom-0 z-[100003] transform-gpu flex h-[100dvh] touch-manipulation flex-col overflow-hidden overscroll-contain md:inset-y-0 md:left-[max(2rem,calc(50%-600px))] md:right-auto md:z-[100005] md:h-full md:w-[420px]"
+              className="fixed inset-x-0 bottom-0 z-[100003] transform-gpu flex h-[100dvh] touch-manipulation flex-col overflow-hidden overscroll-contain md:top-[max(2rem,calc(50%-300px))] md:bottom-[max(2rem,calc(50%-300px))] md:left-[max(2rem,8vw)] md:right-auto md:z-[100005] md:h-auto md:w-[420px]"
             >
               {/* Header */}
-              <header className="flex items-center justify-between gap-3 px-5 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))] md:pt-10">
+              <header className="flex items-center justify-between gap-3 px-5 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))] md:pt-2">
                 <div className="min-w-0">
                   <h2 className="font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100">community chat</h2>
                   <p className="mt-0.5 font-mono text-[10px] text-zinc-400">
@@ -764,7 +764,7 @@ function ChatPanel({
               </div>
 
               {/* Composer */}
-              <footer className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 md:pb-8">
+              <footer className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 md:pb-2">
                 <form
                   onSubmit={send}
                   className="flex items-center gap-2 rounded-2xl border border-zinc-200 bg-zinc-50 p-1.5 pl-2 transition-colors focus-within:border-zinc-400 focus-within:bg-white dark:border-zinc-800 dark:bg-zinc-900 dark:focus-within:border-zinc-600 dark:focus-within:bg-zinc-900"

@@ -4,7 +4,7 @@
 //   GET ?q=San Fernando → map coordinates for a Philippine city name (for recent messages)
 
 import { PH_SUBDIVISIONS } from "@/data/ph-provinces";
-import { placeLabel } from "@/lib/ph-geo";
+import { clientIp, lookupGeo, placeLabel, vercelGeo } from "@/lib/ph-geo";
 
 export const runtime = "nodejs";
 
@@ -15,49 +15,17 @@ const num = (v: string | null | undefined) => {
   return v != null && v !== "" && Number.isFinite(n) ? Math.round(n * 100) / 100 : null;
 };
 
-function decode(value: string | null) {
-  if (!value) return null;
-  try {
-    return decodeURIComponent(value).slice(0, 60);
-  } catch {
-    return value.slice(0, 60);
-  }
-}
-
-const isPublicIp = (ip: string) =>
-  !!ip && ip !== "unknown" && !/^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::1$|fc|fd|fe80)/i.test(ip);
-
 async function myPlace(request: Request): Promise<Place> {
-  const country = request.headers.get("x-vercel-ip-country");
-  if (country && /^[A-Z]{2}$/.test(country)) {
-    const city = placeLabel({
-      country,
-      regionCode: request.headers.get("x-vercel-ip-country-region") ?? "",
-      city: decode(request.headers.get("x-vercel-ip-city")),
-    });
-    return {
-      city: city?.slice(0, 60) ?? null,
-      country,
-      lat: num(request.headers.get("x-vercel-ip-latitude")),
-      lng: num(request.headers.get("x-vercel-ip-longitude")),
-    };
-  }
-  // Local development: no Vercel headers, so ask a free IP lookup
-  try {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "";
-    const target = isPublicIp(ip) ? encodeURIComponent(ip) : "";
-    const res = await fetch(`https://ipwho.is/${target}?fields=success,country_code,region_code,city,latitude,longitude`, {
-      signal: AbortSignal.timeout(1500),
-    });
-    const j = (await res.json()) as {
-      success?: boolean; country_code?: string; region_code?: string; city?: string; latitude?: number; longitude?: number;
-    };
-    if (!j.success) throw new Error();
-    const city = placeLabel({ country: j.country_code ?? null, regionCode: j.region_code ?? "", city: j.city ?? null });
-    return { city: city ?? null, country: j.country_code ?? null, lat: num(String(j.latitude)), lng: num(String(j.longitude)) };
-  } catch {
-    return { city: null, country: null, lat: null, lng: null };
-  }
+  // Same source as chat messages, so the map and the message labels agree
+  const geo = (await lookupGeo(clientIp(request))) ?? vercelGeo(request);
+  if (!geo) return { city: null, country: null, lat: null, lng: null };
+  const country = geo.country && /^[A-Z]{2}$/.test(geo.country) ? geo.country : null;
+  return {
+    city: placeLabel(geo)?.slice(0, 60) ?? null,
+    country,
+    lat: num(geo.lat == null ? null : String(geo.lat)),
+    lng: num(geo.lng == null ? null : String(geo.lng)),
+  };
 }
 
 // City name → coordinates, cached per server instance (OpenStreetMap asks callers to cache)
