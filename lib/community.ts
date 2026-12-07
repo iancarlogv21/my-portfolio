@@ -16,6 +16,20 @@ export type ChatMessage = {
 
 export type Profile = { nickname: string; seed: string };
 
+// The site owner chats as "Ian" with his own photo. The server only accepts this identity from
+// the owner's browser (see lib/chat-owner.ts); the hint cookie just switches the page's UI.
+export const OWNER_SEED = "owner";
+export const OWNER_NAME = "Ian";
+export const OWNER_PHOTO = "/profile-icon.png";
+export const isOwnerSeed = (seed: string) => seed === OWNER_SEED;
+export function isOwnerBrowser() {
+  try {
+    return document.cookie.split(";").some((c) => c.trim() === "chat_owner_hint=1");
+  } catch {
+    return false;
+  }
+}
+
 export const NICK_MIN = 2;
 export const NICK_MAX = 20;
 export const BODY_MAX = 280;
@@ -210,6 +224,7 @@ export function randomNickname() {
 const PROFILE_KEY = "community_profile";
 
 export function loadProfile(): Profile {
+  if (isOwnerBrowser()) return { nickname: OWNER_NAME, seed: OWNER_SEED };
   try {
     const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) ?? "null");
     if (saved?.nickname && saved?.seed) {
@@ -228,6 +243,7 @@ export function loadProfile(): Profile {
 }
 
 export function saveProfile(profile: Profile) {
+  if (isOwnerSeed(profile.seed)) return; // the owner's identity comes from the cookie, not storage
   try {
     localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
   } catch {}

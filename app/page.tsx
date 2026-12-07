@@ -5,6 +5,7 @@
 import React, { useState, useEffect, useSyncExternalStore } from "react";
 import type { ThemeMode } from "@/components/Sidebar";
 import Sidebar from "@/components/Sidebar";
+import MenuToggleIcon from "@/components/MenuToggleIcon";
 import MobileHeader from "@/components/MobileHeader";
 import HeroAbout from "@/components/HeroAbout";
 import { CommunityProvider } from "@/components/CommunityChat";
@@ -278,17 +279,36 @@ export default function PortfolioPage() {
         onNavigate={handleNavigate} 
       />
 
-      {/* Mobile Menu Backdrop: the page to the right of the menu blurs and fades in with it */}
-      <div
-        aria-hidden="true"
-        onClick={() => setIsMobileMenuOpen(false)}
-        className={`fixed inset-0 z-100000 bg-white/40 backdrop-blur-md transition-[opacity,visibility] duration-300 ease-out md:hidden dark:bg-zinc-950/50 ${
-          isMobileMenuOpen ? "visible opacity-100" : "invisible opacity-0"
+      {/* Sidebar: sticky column on desktop; on phones a full-screen menu that fades down,
+          with a top bar matching the mobile header whose menu icon turns into an X */}
+      <aside
+        className={`fixed inset-0 z-100001 flex h-[100dvh] w-full flex-col md:sticky md:inset-auto md:top-0 md:h-screen md:w-64 md:border-r md:border-zinc-200 md:pointer-events-auto md:dark:border-zinc-800 ${
+          isMobileMenuOpen ? "" : "pointer-events-none"
         }`}
-      />
-
-      {/* Sticky Sidebar */}
-      <aside className={`fixed md:sticky top-0 inset-y-0 left-0 z-100001 w-64 h-screen bg-white dark:bg-zinc-950 transition-transform duration-300 ease-in-out border-r border-zinc-200 dark:border-zinc-800 ${isMobileMenuOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full md:translate-x-0"}`}>
+      >
+        <div
+          className={`flex h-14 shrink-0 select-none items-center justify-between border-b border-zinc-200 bg-white px-4 md:hidden dark:border-zinc-800 dark:bg-zinc-950 ${
+            isMobileMenuOpen ? "visible" : "invisible transition-[visibility] delay-300"
+          }`}
+        >
+          <button type="button" onClick={() => handleNavigate("about")} className="cursor-pointer text-left">
+            <span className="block max-w-[200px] truncate font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">Ian Carlo G. Ventura</span>
+            <span className="block font-mono text-[10px] text-zinc-400">Full-Stack Developer</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen(false)}
+            aria-label="Close Navigation Menu"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 active:scale-95 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+          >
+            <MenuToggleIcon open={isMobileMenuOpen} />
+          </button>
+        </div>
+        <div
+          className={`min-h-0 flex-1 bg-white transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:visible md:translate-y-0 md:opacity-100 md:transition-none dark:bg-zinc-950 ${
+            isMobileMenuOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-3 opacity-0"
+          }`}
+        >
         <Sidebar 
           isDarkMode={isDarkMode}
           themeMode={themeMode}
@@ -305,6 +325,7 @@ export default function PortfolioPage() {
             "about"
           }
         />
+        </div>
       </aside>
 
       {/* Monochrome background details (grid, dots, grain).

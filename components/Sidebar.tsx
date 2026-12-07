@@ -101,8 +101,8 @@ export default function Sidebar({
               clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`],
             },
             {
-              duration: 650,
-              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              duration: 850,
+              easing: "cubic-bezier(0.33, 1, 0.68, 1)",
               pseudoElement: "::view-transition-new(root)",
             }
           );
@@ -138,7 +138,7 @@ export default function Sidebar({
   ];
 
   return (
-    <aside className="w-64 border-r border-zinc-200 dark:border-zinc-800 p-5 flex flex-col justify-between h-screen sticky top-0 bg-white dark:bg-zinc-950 select-none z-50 overflow-y-auto">
+    <aside className="w-full md:w-64 md:border-r border-zinc-200 dark:border-zinc-800 p-5 flex flex-col justify-between h-full md:h-screen md:sticky top-0 bg-white dark:bg-zinc-950 select-none z-50 overflow-y-auto">
       <div className="space-y-8">
 
         {/* Name: the home link */}
@@ -146,7 +146,7 @@ export default function Sidebar({
           type="button"
           onClick={() => onNavigate("about")}
           aria-label="Home"
-          className="group -mx-2.5 -mt-1.5 flex w-[calc(100%+1.25rem)] cursor-pointer items-center rounded-xl px-2.5 py-1.5 text-left transition-colors hover:bg-zinc-100/70 dark:hover:bg-zinc-900/70"
+          className="group -mx-2.5 -mt-1.5 hidden w-[calc(100%+1.25rem)] md:flex cursor-pointer items-center rounded-xl px-2.5 py-1.5 text-left transition-colors hover:bg-zinc-100/70 dark:hover:bg-zinc-900/70"
         >
           <span className="min-w-0">
             <span className="block truncate font-mono text-[13px] font-semibold text-zinc-900 dark:text-zinc-100">

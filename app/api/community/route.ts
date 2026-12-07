@@ -4,6 +4,8 @@
 
 import { createClient } from "@supabase/supabase-js";
 import { lookupGeo, placeLabel, vercelGeo, type Geo } from "@/lib/ph-geo";
+import { isOwnerRequest, isReservedIdentity } from "@/lib/chat-owner";
+import { OWNER_NAME, OWNER_SEED } from "@/lib/community";
 
 export const runtime = "nodejs";
 
@@ -74,8 +76,15 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid request." }, { status: 400 });
   }
 
-  const nickname = typeof payload.nickname === "string" ? cleanNickname(payload.nickname) : "";
-  const seed = typeof payload.seed === "string" ? payload.seed.replace(/[^a-z0-9]/gi, "").slice(0, 40) : "";
+  const owner = isOwnerRequest(request);
+  let nickname = typeof payload.nickname === "string" ? cleanNickname(payload.nickname) : "";
+  let seed = typeof payload.seed === "string" ? payload.seed.replace(/[^a-z0-9]/gi, "").slice(0, 40) : "";
+  if (owner) {
+    nickname = OWNER_NAME;
+    seed = OWNER_SEED;
+  } else if (isReservedIdentity(nickname, seed)) {
+    return Response.json({ error: "That name is taken. Pick another nickname." }, { status: 400 });
+  }
   const body = typeof payload.body === "string" ? cleanBody(payload.body) : "";
 
   if (nickname.length < NICK_MIN) {

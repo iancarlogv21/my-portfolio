@@ -26,7 +26,9 @@ import {
   avatarUri,
   cleanNickname,
   getSupabase,
+  isOwnerSeed,
   loadProfile,
+  OWNER_PHOTO,
   randomNickname,
   randomSeed,
   saveProfile,
@@ -48,6 +50,20 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 // Black-and-white person avatar; `look` overrides the seed's default (used for viewers)
 function Avatar({ seed, look, size = 28, className = "" }: { seed: string; look?: number; size?: number; className?: string }) {
+  if (isOwnerSeed(seed)) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={OWNER_PHOTO}
+        alt="Ian"
+        width={size}
+        height={size}
+        draggable={false}
+        className={`shrink-0 rounded-full object-cover ring-1 ring-zinc-200 dark:ring-zinc-800 ${className}`}
+        style={{ width: size, height: size }}
+      />
+    );
+  }
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -688,7 +704,11 @@ function ChatPanel({
                               <div className={`flex min-w-0 max-w-[80%] flex-col ${mine ? "items-end" : "items-start"}`}>
                                 {startsGroup && (
                                   <p className={`mb-1 flex flex-wrap items-center gap-x-1.5 font-mono text-[10px] text-zinc-400 ${mine ? "justify-end" : ""}`}>
-                                    <span className="font-semibold text-zinc-700 dark:text-zinc-300">{mine ? "you" : m.nickname}</span>
+                                    {isOwnerSeed(m.avatar_seed) ? (
+                                      <span className="font-bold text-zinc-900 dark:text-zinc-100">{m.nickname}</span>
+                                    ) : (
+                                      <span className="font-semibold text-zinc-700 dark:text-zinc-300">{mine ? "you" : m.nickname}</span>
+                                    )}
                                     {place && <span>· {place}</span>}
                                     {m.device && <DeviceIcon aria-label={m.device} className="h-2.5 w-2.5" />}
                                     <span>· {timeAgo(m.created_at)}</span>
@@ -771,10 +791,10 @@ function ChatPanel({
                 >
                   <button
                     type="button"
-                    onClick={() => onProfileChange({ ...profile, seed: randomSeed() })}
-                    title="Tap for a new avatar"
-                    aria-label="Generate a new avatar"
-                    className="cursor-pointer"
+                    onClick={() => !isOwnerSeed(profile.seed) && onProfileChange({ ...profile, seed: randomSeed() })}
+                    title={isOwnerSeed(profile.seed) ? "Ian" : "Tap for a new avatar"}
+                    aria-label={isOwnerSeed(profile.seed) ? "Your photo" : "Generate a new avatar"}
+                    className={isOwnerSeed(profile.seed) ? "cursor-default" : "cursor-pointer"}
                   >
                     <AnimatePresence mode="popLayout" initial={false}>
                       <motion.span
@@ -812,7 +832,11 @@ function ChatPanel({
                 </form>
 
                 <div className="mt-2 flex items-center justify-between gap-2 px-1 font-mono text-[10px] text-zinc-400">
-                  {editing ? (
+                  {isOwnerSeed(profile.seed) ? (
+                    <span className="inline-flex items-center gap-1">
+                      as <span className="font-bold text-zinc-900 dark:text-zinc-100">{profile.nickname}</span>
+                    </span>
+                  ) : editing ? (
                     <form
                       onSubmit={(e) => {
                         e.preventDefault();

@@ -2,7 +2,7 @@
 "use client";
 
 import React from "react";
-import { Menu } from "lucide-react";
+import MenuToggleIcon from "./MenuToggleIcon";
 import { playSound } from "@/utils/sound";
 interface MobileHeaderProps {
   onOpenMobileMenu: () => void;
@@ -38,7 +38,7 @@ export default function MobileHeader({
         className="w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 active:scale-95 cursor-pointer"
         aria-label="Open Navigation Menu"
       >
-        <Menu className="h-4 w-4" />
+        <MenuToggleIcon open={false} />
       </button>
     </header>
   );
