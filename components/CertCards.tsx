@@ -64,7 +64,7 @@ export function FeaturedCert({ home = false }: { home?: boolean }) {
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       style={tilt ? { rotateX: tiltX, rotateY: tiltY, transformPerspective: 1000 } : undefined}
-      className={`group relative block overflow-hidden rounded-2xl border border-zinc-200 bg-white text-zinc-900 shadow-sm transition-[border-color,box-shadow] duration-300 ease-out hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:shadow-black/30 ${home ? "px-6 py-6 sm:px-8 sm:py-7" : "p-6 sm:p-8"}`}
+      className={`group relative block overflow-hidden rounded-2xl border border-zinc-200 bg-white text-zinc-900 shadow-sm transition-[border-color,box-shadow] duration-300 ease-out hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:shadow-black/30 ${home ? "px-6 pb-8 pt-6 sm:px-8 sm:py-7" : "p-6 sm:p-8"}`}
     >
       {/* Certificate frame: double inner border */}
       <span aria-hidden="true" className="pointer-events-none absolute inset-2 rounded-xl border border-zinc-200 dark:border-zinc-700/70" />
@@ -105,15 +105,21 @@ export function FeaturedCert({ home = false }: { home?: boolean }) {
         ))}
       </svg>
 
-      {/* Microprint along the bottom of the frame, like the fine print on a real certificate */}
+      {/* Microprint along the bottom of the frame, like the fine print on a real certificate (hidden on phones, where it would crowd the button) */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-12 bottom-[19px] overflow-hidden whitespace-nowrap text-center font-mono text-[6px] leading-none uppercase tracking-[0.3em] text-zinc-300 dark:text-zinc-700"
+        className="pointer-events-none absolute inset-x-12 bottom-[19px] hidden overflow-hidden whitespace-nowrap text-center font-mono text-[6px] leading-none uppercase tracking-[0.3em] text-zinc-300 sm:block dark:text-zinc-700"
       >
         CS50 · Harvard University · CS50 · Harvard University · CS50 · Harvard University · CS50 · Harvard University
       </span>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-12 bottom-[17px] text-center font-mono text-[6px] leading-none uppercase tracking-[0.3em] text-zinc-300 sm:hidden dark:text-zinc-700"
+      >
+        CS50 · Harvard University
+      </span>
 
-      <div className="relative flex flex-col-reverse gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
         <div className={`sm:max-w-[65%] ${home ? "space-y-3" : "space-y-4"}`}>
           <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500 dark:text-zinc-400">
             Featured credential · {c.course}
@@ -167,6 +173,7 @@ export function FeaturedCert({ home = false }: { home?: boolean }) {
           </div>
         </motion.div>
       </div>
+
     </motion.a>
   );
 }
