@@ -37,6 +37,10 @@ export type ScreenCapture = {
 export interface ProjectItem {
   id: string;
   title: string;
+  /** Year it was built (or is being built), shown beside the tag. */
+  year?: string;
+  /** Who built it, e.g. "Solo" or "Team of 4". */
+  role?: string;
   /** Short name for the Projects list when the title is long (the full title shows in details). */
   name?: string;
   tag: string;
@@ -109,6 +113,8 @@ export const portfolioItems: ProjectItem[] = [
   // Shipped apps first: the Projects page highlights them (Api first)
   {
     id: "api",
+    year: "2026",
+    role: "Solo",
     title: "Api",
     tag: "Quiz Bee Game",
     category: "websites-apps",
@@ -136,6 +142,8 @@ export const portfolioItems: ProjectItem[] = [
   },
   {
     id: "tali",
+    year: "2026",
+    role: "Solo",
     title: "Tali",
     tag: "Study App",
     category: "websites-apps",
@@ -163,6 +171,8 @@ export const portfolioItems: ProjectItem[] = [
   },
   {
     id: "pawi",
+    year: "2026",
+    role: "Solo",
     title: "Pawi",
     tag: "AI Chatbot SaaS",
     category: "websites-apps",
@@ -206,6 +216,8 @@ export const portfolioItems: ProjectItem[] = [
   },
   {
     id: "terra",
+    year: "2026",
+    role: "Solo",
     title: "Terra",
     tag: "3D Geography Reviewer",
     category: "websites-apps",
@@ -236,6 +248,8 @@ export const portfolioItems: ProjectItem[] = [
   },
   {
     id: "afterglow",
+    year: "2026",
+    role: "Solo",
     title: "Afterglow",
     tag: "Photobooth App",
     category: "websites-apps",
@@ -264,6 +278,8 @@ export const portfolioItems: ProjectItem[] = [
   },
   {
     id: "autoservice",
+    year: "2026",
+    role: "Team of 4",
     title: "AutoService",
     tag: "Capstone",
     category: "websites-apps",
@@ -297,6 +313,7 @@ export const portfolioItems: ProjectItem[] = [
   },
   {
     id: "felms",
+    year: "2025",
     title: "FELMS — Library Management System",
     tag: "Academic System",
     category: "websites-apps",
@@ -325,6 +342,7 @@ export const portfolioItems: ProjectItem[] = [
   },
   {
     id: "brewio",
+    year: "2026",
     title: "Brewio — Café Ordering & POS",
     tag: "Order-Ahead + POS",
     category: "websites-apps",
@@ -381,6 +399,7 @@ export const portfolioItems: ProjectItem[] = [
   // Design (UI/UX). Almost Heaven is shown first.
   {
     id: "hotel",
+    year: "2024",
     title: "Almost Heaven Hotel & Resort",
     name: "Almost Heaven",
     tag: "UI / UX Design",
@@ -397,6 +416,7 @@ export const portfolioItems: ProjectItem[] = [
   },
   {
     id: "zol",
+    year: "2024",
     title: "ZOL Esports Landing Page",
     name: "ZOL Esports",
     tag: "UI / UX Design",
@@ -413,6 +433,7 @@ export const portfolioItems: ProjectItem[] = [
   },
   {
     id: "taylor",
+    year: "2024",
     title: "Taylor Swift TTPD Store & Tour Portal",
     name: "TTPD",
     tag: "UI / UX Design",

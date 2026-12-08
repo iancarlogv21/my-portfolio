@@ -44,7 +44,11 @@ export default function Sidebar({
 
   const [isMuted, setIsMuted] = useState(() => {
     if (typeof window === 'undefined') return false;
-    return localStorage.getItem('portfolio_muted') === 'true';
+    try {
+      return localStorage.getItem('portfolio_muted') === 'true';
+    } catch {
+      return false; // storage blocked: sound stays on, nothing is remembered
+    }
   });
 
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -124,7 +128,9 @@ export default function Sidebar({
   const handleToggleMute = () => {
     const nextMuted = !isMuted;
     setIsMuted(nextMuted);
-    localStorage.setItem('portfolio_muted', String(nextMuted));
+    try {
+      localStorage.setItem('portfolio_muted', String(nextMuted));
+    } catch {}
     if (!nextMuted) {
       playSound('switch');
     }

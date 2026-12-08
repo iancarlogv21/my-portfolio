@@ -573,3 +573,12 @@ video,
   .bee-hover, .bee-wings, .tali-bob, .tali-ear-l, .tali-ear-r, .tali-blink, .tali-tongue, .tali-ring,
   .flake-turn, .glow-breathe, .earth-turn { animation: none; }
 }
+
+/* Reveal on scroll (lib/reveal.ts): shown straight away when the device asks for less motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

@@ -4,6 +4,8 @@
 
 import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { SYSTEM_PROMPT } from "@/data/assistant-context";
+import { aiModerationMessage, moderate } from "@/lib/moderation";
+import { MAX_HISTORY_CHARS, MAX_QUESTIONS, MAX_QUESTION_CHARS } from "@/lib/ai-limits";
 
 export const runtime = "nodejs";
 
@@ -15,7 +17,6 @@ const MODELS = [
   "gemini-3.8-flash",
 ];
 const MAX_MESSAGES = 8; // recent messages kept as context (older ones are dropped to save tokens)
-const MAX_CHARS = 600; // per visitor message
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
@@ -80,14 +81,36 @@ export async function POST(request: Request) {
   if (last.role !== "user" || !last.content.trim()) {
     return Response.json({ error: "Invalid request." }, { status: 400 });
   }
-  if (last.content.length > MAX_CHARS) {
+  if (last.content.length > MAX_QUESTION_CHARS) {
     return Response.json(
-      { error: `Please keep questions under ${MAX_CHARS} characters.` },
+      { error: `Please keep questions under ${MAX_QUESTION_CHARS} characters.` },
+      { status: 400 }
+    );
+  }
+  // One chat holds a limited number of questions, and the history sent along stays small,
+  // so a single visitor can't run up the bill with endless or padded conversations
+  if (messages.filter((m) => m.role === "user").length > MAX_QUESTIONS) {
+    return Response.json(
+      { error: "This chat is full. Start a new chat to keep asking." },
+      { status: 400 }
+    );
+  }
+  const recent = messages.slice(-MAX_MESSAGES);
+  if (recent.reduce((n, m) => n + m.content.length, 0) > MAX_HISTORY_CHARS) {
+    return Response.json(
+      { error: "This chat is too long. Start a new chat to keep asking." },
       { status: 400 }
     );
   }
 
-  const contents = messages.slice(-MAX_MESSAGES).map((m) => ({
+  // Swearing, slurs, sexual words and contact details are refused (the page checks first; this is the real check)
+  for (const m of messages) {
+    if (m.role !== "user") continue;
+    const verdict = moderate(m.content);
+    if (!verdict.ok) return Response.json({ error: aiModerationMessage[verdict.reason] }, { status: 400 });
+  }
+
+  const contents = recent.map((m) => ({
     role: m.role === "assistant" ? "model" : "user",
     parts: [{ text: m.content.slice(0, 2000) }],
   }));

@@ -70,6 +70,12 @@ export function moderate(text: string): ModerationResult {
   return { ok: true };
 }
 
+/** Same filter for Ask Ian's AI, worded for a one-on-one chat. */
+export const aiModerationMessage: Record<"language" | "contact", string> = {
+  language: "Let's keep it friendly. That question has words that aren't allowed here.",
+  contact: "For your safety, please don't share phone numbers or emails here.",
+};
+
 export const moderationMessage: Record<"language" | "contact", string> = {
   language: "Let's keep it friendly. That message has words that aren't allowed here.",
   contact: "For everyone's safety, phone numbers and emails can't be shared in the chat.",

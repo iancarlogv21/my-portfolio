@@ -2,8 +2,10 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { ArrowUp, RotateCcw, Sparkles, Square, X } from "lucide-react";
+import { AnimatePresence, MotionConfig, motion, useAnimationControls } from "framer-motion";
+import { ArrowUp, MessageSquarePlus, RotateCcw, ShieldAlert, Sparkles, Square, X } from "lucide-react";
+import { MAX_QUESTIONS, MAX_QUESTION_CHARS } from "@/lib/ai-limits";
+import { aiModerationMessage, moderate } from "@/lib/moderation";
 type Message = { role: "user" | "assistant"; content: string };
 
 const SUGGESTIONS = [
@@ -64,6 +66,9 @@ export default function AskAI() {
   const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Why a question wasn't sent (bad words or contact details), shown above the box
+  const [notice, setNotice] = useState<string | null>(null);
+  const composer = useAnimationControls();
 
   // Keep the newest message in view
   useEffect(() => {
@@ -81,7 +86,15 @@ export default function AskAI() {
 
   async function send(text: string) {
     const question = text.trim();
-    if (!question || isLoading) return;
+    if (!question || isLoading || chatFull) return;
+    // Same filter as the community chat (and the server), so the note shows right away
+    const verdict = moderate(question);
+    if (!verdict.ok) {
+      setNotice(aiModerationMessage[verdict.reason]);
+      composer.start({ x: [0, -7, 7, -5, 5, -2, 0], transition: { duration: 0.42 } }); // a small "no" shake
+      return;
+    }
+    setNotice(null);
 
     const history: Message[] = [...messages, { role: "user", content: question }];
     setMessages([...history, { role: "assistant", content: "" }]);
@@ -147,9 +160,14 @@ export default function AskAI() {
     abortRef.current?.abort();
     setMessages([GREETING]);
     setInput("");
+    setNotice(null);
   }
 
   const showSuggestions = messages.length === 1 && !isLoading;
+  // Each chat holds a set number of questions; then it offers a fresh one
+  const asked = messages.filter((m) => m.role === "user").length;
+  const left = MAX_QUESTIONS - asked;
+  const chatFull = left <= 0;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -261,6 +279,34 @@ export default function AskAI() {
                 </div>
               ))}
 
+              <AnimatePresence>
+                {chatFull && !isLoading && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6 }}
+                    transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+                    className="mx-auto mt-2 max-w-[17rem] rounded-2xl border border-zinc-200/80 bg-white/90 px-4 py-4 text-center shadow-sm dark:border-zinc-800/80 dark:bg-zinc-900/90"
+                  >
+                    <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
+                      <MessageSquarePlus aria-hidden="true" className="h-4 w-4" />
+                    </span>
+                    <p className="mt-2.5 text-[13px] font-semibold text-zinc-900 dark:text-zinc-100">This chat is full</p>
+                    <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                      Start a fresh one to keep asking. Short chats keep the answers quick and accurate.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={reset}
+                      className="mt-3.5 inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-zinc-900 px-4 text-xs font-medium text-white transition hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
+                    >
+                      <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
+                      Start new chat
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
               {showSuggestions && (
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {SUGGESTIONS.map((s) => (
@@ -282,13 +328,44 @@ export default function AskAI() {
               onSubmit={onSubmit}
               className="border-t border-zinc-200/80 p-3 dark:border-zinc-800/80"
             >
-              <div className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-white/80 py-1 pl-3 pr-1 transition-colors focus-within:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/80 dark:focus-within:border-zinc-600">
+              <AnimatePresence>
+                {notice && (
+                  <motion.div
+                    role="alert"
+                    initial={{ opacity: 0, y: 6, height: 0 }}
+                    animate={{ opacity: 1, y: 0, height: "auto" }}
+                    exit={{ opacity: 0, y: 6, height: 0 }}
+                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mb-2 flex items-start gap-2.5 rounded-xl border border-zinc-200 bg-white px-3 py-2.5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+                      <ShieldAlert aria-hidden="true" className="mt-px h-4 w-4 shrink-0 text-zinc-900 dark:text-zinc-100" />
+                      <p className="text-[13px] leading-snug text-zinc-700 dark:text-zinc-300">{notice}</p>
+                      <button
+                        type="button"
+                        onClick={() => setNotice(null)}
+                        aria-label="Dismiss"
+                        className="-mr-1 ml-auto shrink-0 cursor-pointer rounded-md p-0.5 text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              <motion.div
+                animate={composer}
+                className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-white/80 py-1 pl-3 pr-1 transition-colors focus-within:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/80 dark:focus-within:border-zinc-600">
                 <input
                   ref={inputRef}
                   value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about Ian's work..."
-                  maxLength={600}
+                  onChange={(e) => {
+                    setInput(e.target.value);
+                    if (notice) setNotice(null); // the note goes away once they edit the question
+                  }}
+                  placeholder={chatFull ? "Start a new chat to ask more" : "Ask about Ian's work..."}
+                  disabled={chatFull && !isLoading}
+                  maxLength={MAX_QUESTION_CHARS}
                   aria-label="Your question"
                   className="min-w-0 flex-1 bg-transparent py-1.5 text-base text-zinc-900 outline-none placeholder:text-zinc-400 dark:text-zinc-100 sm:text-sm"
                 />
@@ -304,17 +381,30 @@ export default function AskAI() {
                 ) : (
                   <button
                     type="submit"
-                    disabled={!input.trim()}
+                    disabled={!input.trim() || chatFull}
                     aria-label="Send"
                     className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-zinc-900 text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-30 dark:bg-zinc-100 dark:text-zinc-900"
                   >
                     <ArrowUp aria-hidden="true" className="h-4 w-4" />
                   </button>
                 )}
-              </div>
-              <p className="mt-2 text-center font-mono text-[9px] uppercase tracking-wider text-zinc-400">
-                AI can make mistakes
-              </p>
+              </motion.div>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.p
+                  key={left > 0 && left <= 3 ? `left-${left}` : chatFull ? "full" : "note"}
+                  initial={{ opacity: 0, y: 3 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -3 }}
+                  transition={{ duration: 0.2 }}
+                  className="mt-2 text-center font-mono text-[9px] uppercase tracking-wider text-zinc-400"
+                >
+                  {left > 0 && left <= 3
+                    ? `${left} ${left === 1 ? "question" : "questions"} left in this chat`
+                    : chatFull
+                      ? "Chat full · start a new one above"
+                      : "AI can make mistakes"}
+                </motion.p>
+              </AnimatePresence>
             </form>
           </motion.div>
         )}

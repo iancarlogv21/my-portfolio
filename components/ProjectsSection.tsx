@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { reveal } from "@/lib/reveal";
 import { ArrowRight, ArrowUpRight, Code2, Globe } from "lucide-react";
 import SectionLabel from "./SectionLabel";
 import { BrowserPreview, StackLogos, StatusBadge, useMediaQuery } from "./ProjectCards";
@@ -43,10 +44,11 @@ export function FeaturedProject({
   return (
     <motion.article
       // Rises in as it scrolls into view, which also gives its media a moment to load
-      initial={reveal ? { opacity: 0, y: 40 } : false}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reveal ? { opacity: 0, y: 40, filter: "blur(6px)" } : false}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.8, ease }}
+      transition={{ duration: 0.9, ease }}
+      data-reveal=""
       className={`group ${compact ? "flex flex-col gap-3" : "space-y-3"}`}
     >
       {/* The browser frame is the card: no extra border or padding around it */}
@@ -239,7 +241,7 @@ export default function ProjectsSection({ onOpenAllProjects }: ProjectsProps) {
   return (
     <section id="projects" className="space-y-6">
 
-      <div className="flex items-center justify-between">
+      <motion.div {...reveal()} className="flex items-center justify-between">
         <SectionLabel index="01">projects</SectionLabel>
         <button
           onClick={onOpenAllProjects}
@@ -247,13 +249,15 @@ export default function ProjectsSection({ onOpenAllProjects }: ProjectsProps) {
         >
           all {portfolioItems.length} →
         </button>
-      </div>
+      </motion.div>
 
       {/* AutoService beside the three shipped apps on wide screens, stacked on phones and tablets */}
       {/* 6:5 split: the 16:10 project on the left ends up exactly as tall as a 4:3 stage for the phones */}
       <div className="grid gap-8 lg:grid-cols-[6fr_5fr] lg:gap-5">
         <FeaturedProject project={featured} onOpen={() => open(featured)} compact />
-        <AppTrio apps={trio} onOpen={open} />
+        <motion.div {...reveal(0.12)} className="min-w-0">
+          <AppTrio apps={trio} onOpen={open} />
+        </motion.div>
       </div>
 
 

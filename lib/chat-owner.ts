@@ -1,7 +1,7 @@
 // lib/chat-owner.ts
 // Server-only: lets the site owner chat as "Ian" with his own photo.
-// The owner opens /api/community/owner?key=<CHAT_OWNER_KEY> once; that sets an httpOnly
-// cookie holding a hash of the key. Only requests carrying that cookie may post as the owner.
+// The owner signs in once at /owner (the key is sent in the request body, never in the address);
+// that sets an httpOnly cookie holding a hash of the key. Only requests carrying that cookie may post as the owner.
 
 import { createHash, timingSafeEqual } from "node:crypto";
 import { OWNER_NAME, OWNER_SEED } from "./community";
@@ -23,6 +23,12 @@ function same(a: string, b: string) {
 export function keyMatches(key: string | null) {
   const expected = process.env.CHAT_OWNER_KEY;
   return !!key && !!expected && expected.length >= 16 && same(key, expected);
+}
+
+/** True when a chat_owner cookie value is the owner's (for pages that read cookies directly). */
+export function isOwnerToken(value: string | undefined) {
+  const token = ownerToken();
+  return !!token && !!value && same(value, token);
 }
 
 export function isOwnerRequest(request: Request) {

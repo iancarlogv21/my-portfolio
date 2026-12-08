@@ -25,12 +25,39 @@ const sourceSerif = Source_Serif_4({
 });
 
 const SITE_DESCRIPTION =
-  "Full-stack development and software engineering portfolio highlighting real-world applications and technical implementations.";
+  "Ian Carlo G. Ventura is a full-stack web developer from the Philippines who builds complete web apps end to end with Next.js, TypeScript and Supabase.";
+
+// Structured data: tells Google (and AI search) who this site is about, for a richer search result
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ianventura.com/#ian",
+      name: "Ian Carlo G. Ventura",
+      alternateName: "Ian Carlo Ventura",
+      url: "https://ianventura.com",
+      image: "https://ianventura.com/profile-icon.png",
+      jobTitle: "Full-Stack Web Developer",
+      address: { "@type": "PostalAddress", addressRegion: "Pampanga", addressCountry: "PH" },
+      knowsAbout: ["Next.js", "React", "TypeScript", "Supabase", "Laravel", "Python", "Tailwind CSS", "Full-stack web development"],
+      sameAs: ["https://github.com/iancarlogv21", "https://www.linkedin.com/in/ian-carlo-ventura-18b8a6296/"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ianventura.com/#site",
+      url: "https://ianventura.com",
+      name: "Ian Carlo G. Ventura",
+      author: { "@id": "https://ianventura.com/#ian" },
+      inLanguage: "en",
+    },
+  ],
+};
 
 export const metadata: Metadata = {
   // Official address: lets link previews and the canonical URL use ianventura.com
   metadataBase: new URL("https://ianventura.com"),
-  title: "Ian Carlo - Web Developer",
+  title: "Ian Carlo G. Ventura — Full-Stack Web Developer",
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
@@ -74,6 +101,11 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          // Escaping "<" keeps the JSON from ever closing the script tag early
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
+        />
         {children}
         {/* Photos are view-only: no right-click / long-press save or open, no dragging out */}
         <ImageGuard />

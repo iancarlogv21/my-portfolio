@@ -180,6 +180,9 @@ export default function AllProjectsModal({
                               <span className="rounded-full border border-zinc-200 bg-white/70 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900/70 dark:text-zinc-400">
                                 {p.tag}
                               </span>
+                              {meta(p) && (
+                                <span className="font-mono text-[10px] text-zinc-400">{meta(p)}</span>
+                              )}
                             </div>
                             <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">
                               {p.summary ?? shortDesc(p.desc)}
@@ -226,6 +229,7 @@ export default function AllProjectsModal({
                           <span className="col-start-1 min-w-0 pl-12 md:col-start-auto md:pl-0">
                             <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
                               {p.tag}
+                              {meta(p) && <span className="normal-case tracking-normal"> · {meta(p)}</span>}
                             </span>
                             <span className="mt-1 line-clamp-2 block text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">
                               {p.summary ?? shortDesc(p.desc)}
@@ -247,6 +251,11 @@ export default function AllProjectsModal({
       </div>
     </MotionConfig>
   );
+}
+
+/** "2026 · Solo": when it was built and by whom (either part may be missing). */
+function meta(p: ProjectItem) {
+  return [p.year, p.role].filter(Boolean).join(" · ");
 }
 
 /** Fallback when a project has no `summary`: its first sentence. */
@@ -329,7 +338,10 @@ function ProjectDetail({
             <h1 className="text-2xl font-bold tracking-tight text-zinc-900 md:text-3xl dark:text-zinc-100">
               {project.title}
             </h1>
-            <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">{project.tag}</p>
+            <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+              {project.tag}
+              {meta(project) && <span className="normal-case tracking-normal"> · {meta(project)}</span>}
+            </p>
           </div>
         </div>
         <p className="max-w-2xl text-sm leading-relaxed text-zinc-600 md:text-[15px] dark:text-zinc-400">{project.desc}</p>

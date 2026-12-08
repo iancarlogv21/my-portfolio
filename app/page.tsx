@@ -33,6 +33,8 @@ import { totalCerts } from "@/data/certifications";
 import { BlogTile, ExperienceTile, QuoteTile, ServicesTile, StackTile, Tile, TileAction } from "@/components/Bento";
 import Spotlight from "@/components/Spotlight";
 import { smoothScrollTo } from "@/components/SmoothScroll";
+import { motion } from "framer-motion";
+import { reveal } from "@/lib/reveal";
 
 /* Safe Component Casts to completely bypass external prop type restrictions */
 const SafeProjectsSection = ProjectsSection as any;
@@ -53,7 +55,11 @@ export default function PortfolioPage() {
   // "light" / "dark" are explicit choices from the sidebar and are remembered.
   const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
     if (typeof window === "undefined") return "system";
-    const saved = localStorage.getItem("theme_mode");
+    // Storage can be blocked (strict privacy settings, embedded views); fall back to the device setting
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem("theme_mode");
+    } catch {}
     return saved === "light" || saved === "dark" ? saved : "system";
   });
 
@@ -368,13 +374,13 @@ export default function PortfolioPage() {
               }}
             />
 
-            <section id="certifications" className="min-w-0 space-y-4 md:col-span-6 lg:col-span-7">
+            <motion.section id="certifications" {...reveal(0.08)} className="min-w-0 space-y-4 md:col-span-6 lg:col-span-7">
               <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800/70">
                 <SectionLabel>certifications</SectionLabel>
                 <TileAction onClick={() => { handleCloseAllModals(); setIsCertModalOpen(true); }}>all {totalCerts} →</TileAction>
               </div>
               <FeaturedCert />
-            </section>
+            </motion.section>
 
             <ExperienceTile className="md:col-span-3 lg:col-span-4" onOpen={() => { handleCloseAllModals(); setIsExpModalOpen(true); }} />
             <StackTile className="md:col-span-3 lg:col-span-4" onOpen={() => { handleCloseAllModals(); setIsTechModalOpen(true); }} />
@@ -382,7 +388,7 @@ export default function PortfolioPage() {
 
 
             <BlogTile className="md:col-span-6 lg:col-span-5" onOpen={() => { handleCloseAllModals(); setIsBlogModalOpen(true); }} />
-            <div className="min-w-0 md:col-span-6 lg:col-span-7"><SafeGithubSection /></div>
+            <motion.div {...reveal(0.08)} className="min-w-0 md:col-span-6 lg:col-span-7"><SafeGithubSection /></motion.div>
 
             <Tile id="gallery" label="moments" className="md:col-span-6 lg:col-span-12">
               <MomentsSection compact />

@@ -18,6 +18,7 @@ import { getTech } from "@/data/tech-stack";
 import { timeline } from "@/data/experience";
 import { blogs } from "@/data/blogs";
 import { portfolioItems } from "@/data/projects";
+import { reveal, revealEase } from "@/lib/reveal";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -51,19 +52,29 @@ export function Tile({
   children: ReactNode;
 }) {
   return (
-    <motion.section
-      id={id}
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, ease }}
-      className={`flex min-w-0 flex-col ${className}`}
-    >
-      <div className="mb-4 flex items-center justify-between gap-3 border-b border-zinc-100 pb-3 dark:border-zinc-800/70">
+    <motion.section id={id} {...reveal()} className={`flex min-w-0 flex-col ${className}`}>
+      {/* Label first, then its rule draws across, then the content settles in */}
+      <div className="relative mb-4 flex items-center justify-between gap-3 pb-3">
         <SectionLabel>{label}</SectionLabel>
         {action}
+        <motion.span
+          aria-hidden="true"
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.1, ease: revealEase, delay: 0.15 }}
+          className="absolute inset-x-0 bottom-0 h-px origin-left bg-zinc-100 dark:bg-zinc-800/70"
+        />
       </div>
-      <div className={`min-h-0 flex-1 ${bodyClassName}`}>{children}</div>
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.8, ease: revealEase, delay: 0.2 }}
+        className={`min-h-0 flex-1 ${bodyClassName}`}
+      >
+        {children}
+      </motion.div>
     </motion.section>
   );
 }
