@@ -40,6 +40,8 @@ export interface ProjectItem {
   tag: string;
   category: ProjectCategory;
   desc: string;
+  /** One short line for the Projects list (the full `desc` is on the details page). */
+  summary?: string;
   /** Screenshot. Tall full-page captures get a scroll preview. */
   src: string;
   link: string;
@@ -109,6 +111,7 @@ export const portfolioItems: ProjectItem[] = [
     tag: "Live Quiz App",
     category: "websites-apps",
     desc: "A real-time quiz bee for classrooms, friends and family. Questions show on the big screen and everyone answers on their phones, with no app to install.",
+    summary: "A live quiz bee everyone answers from their phones.",
     src: "/apps/api-mobile.webp",
     phoneScreen: { src: "/apps/api-mobile.webp", width: 590, height: 7155, responsive: true },
     desktopScreen: { src: "/apps/api-desktop.webp", width: 1440, height: 2576, wide: true },
@@ -135,6 +138,7 @@ export const portfolioItems: ProjectItem[] = [
     tag: "Study App",
     category: "websites-apps",
     desc: "An AI study planner and Pomodoro timer with focus analytics, guided by Tali the beagle. Syncs across devices and installs on the home screen.",
+    summary: "An AI study planner and focus timer, guided by a beagle.",
     src: "/apps/tali-mobile.webp",
     phoneScreen: { src: "/apps/tali-mobile.webp", width: 590, height: 16185, responsive: true },
     desktopScreen: { src: "/apps/tali-desktop.webp", width: 1440, height: 6541, wide: true },
@@ -161,6 +165,7 @@ export const portfolioItems: ProjectItem[] = [
     tag: "AI Chatbot SaaS",
     category: "websites-apps",
     desc: "A multi-tenant AI chatbot SaaS for Philippine small businesses. It answers customers 24/7 in English, Tagalog and Taglish from the owner's own info and FAQs, captures leads and takes booking requests.",
+    summary: "An AI chatbot that answers customers for small businesses.",
     // Full-page capture of the live landing page, so the preview can scroll
     src: "/pawi/landing-full.webp",
     // Full-page capture of the mobile site, scrolled inside a phone frame
@@ -203,6 +208,7 @@ export const portfolioItems: ProjectItem[] = [
     tag: "3D Geography Reviewer",
     category: "websites-apps",
     desc: "I made Terra for someone studying tourism. It's a 3D world reviewer: spin a realistic Earth, tap any country to learn its capital, currency, flag, landmarks, food and best time to visit, then quiz yourself until it sticks.",
+    summary: "Spin a 3D Earth and learn every country by heart.",
     src: "/apps/terra-mobile.webp",
     phoneScreen: { src: "/apps/terra-mobile.webp", width: 590, height: 6917, responsive: true },
     desktopScreen: { src: "/apps/terra-desktop.webp", width: 1440, height: 3313, wide: true },
@@ -232,6 +238,7 @@ export const portfolioItems: ProjectItem[] = [
     tag: "Photobooth App",
     category: "websites-apps",
     desc: "A photobooth for two that runs in the browser. Strike a few poses, pick a seasonal frame, add your names, and download a strip, Story, Feed or Profile picture in seconds. Photos never leave your device.",
+    summary: "A photobooth for two that runs right in the browser.",
     src: "/apps/afterglow-mobile.webp",
     phoneScreen: { src: "/apps/afterglow-mobile.webp", width: 590, height: 8312, responsive: true },
     desktopScreen: { src: "/apps/afterglow-desktop.webp", width: 1440, height: 4488, wide: true },
@@ -259,6 +266,7 @@ export const portfolioItems: ProjectItem[] = [
     tag: "Capstone",
     category: "websites-apps",
     desc: "Workshop management and analytics for independent auto repair shops: a marketing landing page plus customer, admin, and service-advisor portals. Built with Next.js, TypeScript, Tailwind CSS, and Supabase Auth.",
+    summary: "Workshop management and analytics for auto repair shops.",
     // Full-page capture of the live site, so the preview can scroll
     src: "/autoservice-full.webp",
     link: "https://auto-service-lemon.vercel.app/",
@@ -291,6 +299,7 @@ export const portfolioItems: ProjectItem[] = [
     tag: "Academic System",
     category: "websites-apps",
     desc: "High-performance digital catalog and circulation platform utilizing NoSQL MongoDB aggregation pipelines.",
+    summary: "A library catalog and borrowing system built on MongoDB.",
     src: "/felms/admin-dashboard.webp",
     link: "https://felms.onrender.com",
     icon: "/apps/felms.svg",
@@ -318,6 +327,7 @@ export const portfolioItems: ProjectItem[] = [
     tag: "Order-Ahead + POS",
     category: "websites-apps",
     desc: "A café order-ahead site and point-of-sale system. Customers scan a QR code, customize their drink and place a pickup order. Baristas see online and walk-in orders in one live queue.",
+    summary: "Order-ahead and point-of-sale for a small café.",
     src: "/brewio/landing-full.webp",
     link: "https://brewio.ianventura.com",
     icon: "/apps/brewio.svg",
@@ -350,6 +360,7 @@ export const portfolioItems: ProjectItem[] = [
     tag: "Python Package",
     category: "console-application",
     desc: "A custom command-line tool and code reviewer for Python. Install via terminal with `pip install cs50p-python-reviewer-ian`, then simply type `cs50p-review` to run it.",
+    summary: "A command-line code reviewer for Python, installed with pip.",
     src: "/cs50project.png",
     link: "https://github.com/iancarlogv21/cs50p-python-reviewer",
     icon: "/apps/cs50p.svg",
@@ -371,6 +382,7 @@ export const portfolioItems: ProjectItem[] = [
     tag: "UI / UX Design",
     category: "design",
     desc: "Luxury hospitality booking interface highlighting room tiers, reservation selectors, resort amenities, and photo galleries.",
+    summary: "A resort booking site with rooms, amenities and galleries.",
     src: "/Hotel.webp",
     link: "https://iancarlo.my.canva.site/almost-heaven-hotel",
     icon: "/apps/hotel.svg",
@@ -385,6 +397,7 @@ export const portfolioItems: ProjectItem[] = [
     tag: "UI / UX Design",
     category: "design",
     desc: "Comprehensive esports organization layout featuring team rosters, tournament schedules, news blocks, and immersive yellow-gold branding.",
+    summary: "An esports team site with rosters, schedules and news.",
     src: "/zol.webp",
     link: "https://iancarlo.my.canva.site/zol-esports",
     icon: "/apps/zol.svg",
@@ -399,6 +412,7 @@ export const portfolioItems: ProjectItem[] = [
     tag: "UI / UX Design",
     category: "design",
     desc: "The Tortured Poets Department album store and Eras Tour interactive concept page featuring music players and merch grids.",
+    summary: "A TTPD album store and Eras Tour concept page.",
     src: "/PrelimProj_Taylor.webp",
     link: "https://iancarlo.my.canva.site/taylor-swift",
     icon: "/apps/taylor.svg",
@@ -413,6 +427,7 @@ export const portfolioItems: ProjectItem[] = [
     tag: "UI / UX Design",
     category: "design",
     desc: "Dynamic athletic tribute site featuring match countdowns, fixture schedules, career bios, and photo grids.",
+    summary: "A Ronaldo tribute site with match countdowns and fixtures.",
     src: "/ronaldo-portal.webp",
     link: "https://iancarlo.my.canva.site/ronaldo-portal",
     icon: "/apps/ronaldo.svg",
@@ -427,6 +442,7 @@ export const portfolioItems: ProjectItem[] = [
     tag: "Visual Arts",
     category: "design",
     desc: "A curated collection of professional photography compositions, lighting studies, and visual storytelling works.",
+    summary: "A photo portfolio of compositions and visual stories.",
     src: "/icgv-photography.webp",
     link: "https://iancarlo.my.canva.site/icgv-photography",
     icon: "/apps/photography.svg",

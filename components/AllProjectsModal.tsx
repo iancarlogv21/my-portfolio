@@ -90,7 +90,7 @@ export default function AllProjectsModal({
         )}
 
         {/* A fresh scroller per view, so the smooth scroller doesn't carry the old position over */}
-        <div key={openId ?? "list"} ref={scrollRef} className="flex-1 overflow-y-auto p-6 md:p-12 pb-24">
+        <div key={openId ?? "list"} ref={scrollRef} className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain p-6 md:p-12 pb-24">
           {project ? (
             <ProjectDetail
               key={project.id}
@@ -182,16 +182,16 @@ export default function AllProjectsModal({
                               </span>
                             </div>
                             <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-                              {p.desc}
+                              {p.summary ?? shortDesc(p.desc)}
                             </p>
                             <div className="mt-3.5 flex items-center justify-between gap-3">
                               {/* Logos give way first, so the arrow always stays inside the card */}
                               <div className="min-w-0 overflow-hidden p-px">
                                 <StackLogos stack={p.stack} max={4} />
                               </div>
-                              <span className="inline-flex shrink-0 items-center gap-1 pr-0.5 font-mono text-[11px] text-zinc-400 transition-colors group-hover:text-zinc-900 dark:group-hover:text-zinc-100">
+                              <span className="inline-flex shrink-0 items-center gap-1 pr-0.5 font-mono text-[11px] text-zinc-500 transition-colors group-hover:text-zinc-900 dark:group-hover:text-zinc-100">
                                 <span className="hidden lg:inline">View details</span>
-                                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                               </span>
                             </div>
                           </div>
@@ -228,12 +228,12 @@ export default function AllProjectsModal({
                               {p.tag}
                             </span>
                             <span className="mt-1 line-clamp-2 block text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-                              {shortDesc(p.desc)}
+                              {p.summary ?? shortDesc(p.desc)}
                             </span>
                           </span>
                           <ArrowRight
                             aria-hidden="true"
-                            className="col-start-2 row-span-2 row-start-1 h-3.5 w-3.5 text-zinc-300 transition-[transform,color] duration-300 group-hover:translate-x-0.5 group-hover:text-zinc-600 md:col-start-3 md:row-span-1 dark:text-zinc-600 dark:group-hover:text-zinc-300"
+                            className="col-start-2 row-span-2 row-start-1 h-4 w-4 text-zinc-400 transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:text-zinc-900 md:col-start-3 md:row-span-1 dark:text-zinc-500 dark:group-hover:text-zinc-100"
                           />
                         </button>
                       </li>
@@ -249,7 +249,7 @@ export default function AllProjectsModal({
   );
 }
 
-/** First sentence only, so the text list stays one line on wide screens. */
+/** Fallback when a project has no `summary`: its first sentence. */
 function shortDesc(desc: string) {
   const m = desc.match(/^.*?[.!?](\s|$)/);
   return (m ? m[0] : desc).trim();
@@ -402,7 +402,7 @@ function ProjectDetail({
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="orbit relative mx-auto h-[300px] w-full max-w-md [--r:112px] sm:h-[380px] sm:[--r:150px]"
+          className="orbit relative mx-auto h-[300px] w-full max-w-md overflow-x-clip [--r:112px] sm:h-[380px] sm:[--r:150px]"
         >
           {/* Rings */}
           <span
