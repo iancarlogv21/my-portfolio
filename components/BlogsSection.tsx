@@ -17,7 +17,7 @@ export default function BlogSection({ onOpenModal }: BlogSectionProps) {
     <section className="space-y-4">
       {/* Header with bottom border */}
       <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-zinc-800">
-        <SectionLabel index="05">blog</SectionLabel>
+        <SectionLabel>blog</SectionLabel>
         <button
           onClick={() => {
             playSound('click');

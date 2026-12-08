@@ -6,7 +6,7 @@ import SectionLabel from "./SectionLabel";
 
 const moments = [
   { src: "/carlo.jpg", title: "Portrait", position: "50% 32%" },
-  { src: "/personal-2.webp", title: "Workspace" },
+  { src: "/personal-2.webp", title: "Workspace", position: "50% 12%" },
   { src: "/personal-3.webp", title: "Out & About" },
   { src: "/personal-4.webp", title: "Memories" },
 ];
@@ -19,7 +19,7 @@ export default function MomentsSection({ compact = false }: { compact?: boolean 
     <MotionConfig reducedMotion="user">
       <div className={compact ? "" : "space-y-6"}>
         <div className={`flex items-center justify-between ${compact ? "hidden" : ""}`}>
-          <SectionLabel index="08">personal &amp; moments</SectionLabel>
+          <SectionLabel>personal &amp; moments</SectionLabel>
           <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
             {String(moments.length).padStart(2, "0")} photos
           </span>

@@ -242,7 +242,7 @@ export default function ProjectsSection({ onOpenAllProjects }: ProjectsProps) {
     <section id="projects" className="space-y-6">
 
       <motion.div {...reveal()} className="flex items-center justify-between">
-        <SectionLabel index="01">projects</SectionLabel>
+        <SectionLabel>projects</SectionLabel>
         <button
           onClick={onOpenAllProjects}
           className="cursor-pointer font-mono text-xs uppercase tracking-wider text-zinc-500 transition hover:text-zinc-900 dark:hover:text-zinc-100"

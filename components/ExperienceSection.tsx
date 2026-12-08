@@ -24,7 +24,7 @@ export default function ExperienceSection({ onOpenModal }: ExperienceSectionProp
   return (
     <section className="space-y-6">
       <div className="flex items-center justify-between">
-        <SectionLabel index="02">experience</SectionLabel>
+        <SectionLabel>experience</SectionLabel>
         <button
           onClick={open}
           className="text-xs font-mono text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 active:text-zinc-900 dark:active:text-zinc-100 transition uppercase tracking-wider cursor-pointer"

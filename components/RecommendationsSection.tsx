@@ -36,7 +36,7 @@ export default function RecommendationsSection({ onOpenModal }: RecommendationsS
   return (
     <section id="recommendations" className="space-y-6">
       <div className="flex items-center justify-between gap-2">
-        <SectionLabel index="06">recommendations</SectionLabel>
+        <SectionLabel>recommendations</SectionLabel>
         <button
           onClick={() => {
             playSound('click');

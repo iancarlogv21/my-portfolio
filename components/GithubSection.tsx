@@ -326,11 +326,13 @@ export default function GithubSection() {
                     <Icon aria-hidden="true" className="h-3 w-3" />
                     <span className="truncate">{t.label}</span>
                   </dt>
-                  <dd className="mt-1 truncate font-mono text-[13px] text-zinc-500 dark:text-zinc-400">
-                    <span className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                  {/* Phones: the unit sits on its own line so "on Sep 4" is never cut; wider screens keep one line */}
+                  <dd className="mt-1 font-mono text-[11px] leading-tight text-zinc-500 sm:truncate sm:text-[13px] sm:leading-normal dark:text-zinc-400">
+                    <span className="block text-lg font-bold leading-tight text-zinc-900 sm:inline sm:leading-normal dark:text-zinc-100">
                       <CountUp value={t.value} />
-                    </span>{" "}
-                    {t.unit}
+                    </span>
+                    <span className="hidden sm:inline"> </span>
+                    <span className="whitespace-nowrap">{t.unit}</span>
                   </dd>
                 </motion.div>
               );
