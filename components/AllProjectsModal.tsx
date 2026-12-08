@@ -220,7 +220,7 @@ export default function AllProjectsModal({
                               className="h-9 w-9 rounded-[10px] transition-transform duration-500 ease-out group-hover:-rotate-6 group-hover:scale-105"
                             />
                             <span className="text-sm font-medium text-zinc-900 decoration-zinc-300 underline-offset-4 group-hover:underline dark:text-zinc-100 dark:decoration-zinc-600">
-                              {shortTitle(p.title)}
+                              {p.name ?? shortTitle(p.title)}
                             </span>
                           </span>
                           <span className="col-start-1 min-w-0 pl-12 md:col-start-auto md:pl-0">
@@ -513,7 +513,7 @@ function ProjectDetail({
             >
               <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">{label}</span>
               <span className="block truncate text-sm font-medium text-zinc-700 transition group-hover:text-zinc-900 dark:text-zinc-300 dark:group-hover:text-zinc-100">
-                {p.title}
+                {p.name ?? shortTitle(p.title)}
               </span>
             </button>
           ))}

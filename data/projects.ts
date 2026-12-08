@@ -37,6 +37,8 @@ export type ScreenCapture = {
 export interface ProjectItem {
   id: string;
   title: string;
+  /** Short name for the Projects list when the title is long (the full title shows in details). */
+  name?: string;
   tag: string;
   category: ProjectCategory;
   desc: string;
@@ -357,6 +359,7 @@ export const portfolioItems: ProjectItem[] = [
   {
     id: "cs50p-review",
     title: "cs50p-review (CS50P Final Project)",
+    name: "CS50",
     tag: "Python Package",
     category: "console-application",
     desc: "A custom command-line tool and code reviewer for Python. Install via terminal with `pip install cs50p-python-reviewer-ian`, then simply type `cs50p-review` to run it.",
@@ -379,6 +382,7 @@ export const portfolioItems: ProjectItem[] = [
   {
     id: "hotel",
     title: "Almost Heaven Hotel & Resort",
+    name: "Almost Heaven",
     tag: "UI / UX Design",
     category: "design",
     desc: "Luxury hospitality booking interface highlighting room tiers, reservation selectors, resort amenities, and photo galleries.",
@@ -394,6 +398,7 @@ export const portfolioItems: ProjectItem[] = [
   {
     id: "zol",
     title: "ZOL Esports Landing Page",
+    name: "ZOL Esports",
     tag: "UI / UX Design",
     category: "design",
     desc: "Comprehensive esports organization layout featuring team rosters, tournament schedules, news blocks, and immersive yellow-gold branding.",
@@ -409,6 +414,7 @@ export const portfolioItems: ProjectItem[] = [
   {
     id: "taylor",
     title: "Taylor Swift TTPD Store & Tour Portal",
+    name: "TTPD",
     tag: "UI / UX Design",
     category: "design",
     desc: "The Tortured Poets Department album store and Eras Tour interactive concept page featuring music players and merch grids.",
@@ -424,6 +430,7 @@ export const portfolioItems: ProjectItem[] = [
   {
     id: "ronaldo",
     title: "Cristiano Ronaldo Web Portal",
+    name: "CR7",
     tag: "UI / UX Design",
     category: "design",
     desc: "Dynamic athletic tribute site featuring match countdowns, fixture schedules, career bios, and photo grids.",
@@ -439,6 +446,7 @@ export const portfolioItems: ProjectItem[] = [
   {
     id: "photography",
     title: "Photography Portfolio & Visual Arts",
+    name: "Photography",
     tag: "Visual Arts",
     category: "design",
     desc: "A curated collection of professional photography compositions, lighting studies, and visual storytelling works.",
