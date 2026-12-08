@@ -302,13 +302,14 @@ export function QuoteTile({ className = "", onOpen }: { className?: string; onOp
 export function BlogTile({ className = "", onOpen }: { className?: string; onOpen: () => void }) {
   return (
     <Tile id="blogs" label="blog" className={className} action={<TileAction onClick={onOpen}>all posts →</TileAction>}>
-      <ul className="-mx-2 divide-y divide-zinc-100 dark:divide-zinc-800/70">
-        {blogs.slice(0, 3).map((post) => (
-          <li key={post.slug}>
+      {/* On wide screens the posts spread out to match the GitHub tile beside it (no empty space below) */}
+      <ul className="-mx-2 divide-y divide-zinc-100 lg:flex lg:h-full lg:flex-col dark:divide-zinc-800/70">
+        {blogs.slice(0, 4).map((post) => (
+          <li key={post.slug} className="lg:flex lg:flex-1">
             <button
               type="button"
               onClick={onOpen}
-              className="group flex w-full cursor-pointer items-start justify-between gap-3 rounded-lg px-2 py-3 text-left transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/30"
+              className="group flex w-full cursor-pointer items-start justify-between gap-3 rounded-lg px-2 py-3 text-left lg:items-center transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/30"
             >
               <span className="min-w-0 space-y-0.5">
                 <span className="block truncate text-[13px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">{post.title}</span>

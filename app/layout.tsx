@@ -5,7 +5,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import ImageGuard from "@/components/ImageGuard";
-import SmoothScroll from "@/components/SmoothScroll";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -109,7 +108,6 @@ export default function RootLayout({
         {children}
         {/* Photos are view-only: no right-click / long-press save or open, no dragging out */}
         <ImageGuard />
-        <SmoothScroll />
         {/* Real-visitor performance metrics (Vercel Speed Insights) */}
         <SpeedInsights />
         {/* Visitor analytics (Vercel Web Analytics): visits, countries, referrers */}

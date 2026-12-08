@@ -674,7 +674,6 @@ function ChatPanel({
                 <div
                   ref={listRef}
                   onScroll={onScroll}
-                  data-lenis-prevent
                   className="h-full overflow-y-auto px-5 pb-4 [mask-image:linear-gradient(to_bottom,transparent,black_24px)]"
                 >
                   {loading ? (

@@ -246,7 +246,6 @@ export default function AskAI() {
             <div
               ref={scrollRef}
               aria-live="polite"
-              data-lenis-prevent
               className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4"
             >
               {messages.map((m, i) => (

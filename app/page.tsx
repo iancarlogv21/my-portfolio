@@ -32,7 +32,6 @@ import { FeaturedCert } from "@/components/CertCards";
 import { totalCerts } from "@/data/certifications";
 import { BlogTile, ExperienceTile, QuoteTile, ServicesTile, StackTile, Tile, TileAction } from "@/components/Bento";
 import Spotlight from "@/components/Spotlight";
-import { smoothScrollTo } from "@/components/SmoothScroll";
 import { motion } from "framer-motion";
 import { reveal } from "@/lib/reveal";
 
@@ -239,7 +238,7 @@ export default function PortfolioPage() {
     setActiveSection(sectionId);
 
     if (sectionId === "about") {
-      smoothScrollTo(0);
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     if (sectionId === "blogs") {
@@ -270,7 +269,7 @@ export default function PortfolioPage() {
     if (sectionId === "github" || sectionId === "gallery") {
       const element = document.getElementById(sectionId);
       if (element) {
-        smoothScrollTo(element);
+        element.scrollIntoView({ behavior: "smooth" });
       }
       return;
     }
@@ -348,7 +347,7 @@ export default function PortfolioPage() {
       </div>
 
       {/* Main Content Area */}
-      <div className={`relative z-10 flex-1 flex justify-center overflow-x-hidden w-full ${isAllProjectsOpen ? "[content-visibility:hidden]" : ""}`}>
+      <div className={`relative z-10 flex-1 flex justify-center overflow-x-clip w-full ${isAllProjectsOpen ? "[content-visibility:hidden]" : ""}`}>
         <main className="w-full max-w-[1320px] space-y-10 px-4 py-8 md:space-y-12 md:px-8 md:py-12 xl:px-12">
           {/* Hero */}
           <div id="about" className="mx-auto max-w-5xl">
