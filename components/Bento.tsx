@@ -300,22 +300,57 @@ export function QuoteTile({ className = "", onOpen }: { className?: string; onOp
 /* ---------- Blog ---------- */
 
 export function BlogTile({ className = "", onOpen }: { className?: string; onOpen: () => void }) {
+  const [hovered, setHovered] = useState<string | null>(null);
   return (
     <Tile id="blogs" label="blog" className={className} action={<TileAction onClick={onOpen}>all posts →</TileAction>}>
-      {/* On wide screens the posts spread out to match the GitHub tile beside it (no empty space below) */}
-      <ul className="-mx-2 divide-y divide-zinc-100 lg:flex lg:h-full lg:flex-col dark:divide-zinc-800/70">
-        {blogs.slice(0, 4).map((post) => (
-          <li key={post.slug} className="lg:flex lg:flex-1">
+      {/* No panel, so the dotted backdrop shows through; posts share the GitHub tile's height */}
+      <ul onMouseLeave={() => setHovered(null)} className="-mx-3 flex h-full flex-col">
+        {blogs.slice(0, 3).map((post, i) => (
+          <li
+            key={post.slug}
+            className="relative flex flex-1 before:absolute before:inset-x-3 before:top-0 before:border-t before:border-dashed before:border-zinc-200 first:before:hidden dark:before:border-zinc-800"
+          >
+            {/* Highlight that glides from post to post as you hover */}
+            {hovered === post.slug && (
+              <motion.span
+                layoutId="blog-hover"
+                transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                className="absolute inset-0 z-[1] rounded-xl bg-white/80 dark:bg-white/[0.05]"
+              />
+            )}
             <button
               type="button"
               onClick={onOpen}
-              className="group flex w-full cursor-pointer items-start justify-between gap-3 rounded-lg px-2 py-3 text-left lg:items-center transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/30"
+              onMouseEnter={() => setHovered(post.slug)}
+              onFocus={() => setHovered(post.slug)}
+              className="group relative z-[2] flex w-full min-w-0 cursor-pointer items-center gap-4 rounded-xl px-3 py-3 text-left outline-none"
             >
-              <span className="min-w-0 space-y-0.5">
-                <span className="block truncate text-[13px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">{post.title}</span>
-                <span className="line-clamp-1 block text-xs text-zinc-500 dark:text-zinc-400">{post.snippet}</span>
+              <span className="w-6 shrink-0 self-start pt-0.5 font-mono text-[11px] text-zinc-300 transition-colors group-hover:text-zinc-900 dark:text-zinc-600 dark:group-hover:text-zinc-100">
+                {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="shrink-0 pt-0.5 font-mono text-[10px] text-zinc-400">{post.date}</span>
+              <span className="min-w-0 flex-1 space-y-1">
+                <span className="block truncate text-sm font-medium text-zinc-900 dark:text-zinc-100">{post.title}</span>
+                <span className="line-clamp-2 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">{post.snippet}</span>
+                <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                  {post.date}
+                  <span aria-hidden="true">·</span>
+                  {post.readTime} read
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="ml-0.5 h-3 w-3 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                  />
+                </span>
+              </span>
+              <span className="relative hidden h-16 w-16 shrink-0 overflow-hidden rounded-lg ring-1 ring-zinc-200/80 sm:block dark:ring-zinc-800">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={post.image}
+                  alt=""
+                  loading="lazy"
+                  draggable={false}
+                  className="h-full w-full object-cover grayscale brightness-110 contrast-110"
+                />
+              </span>
             </button>
           </li>
         ))}

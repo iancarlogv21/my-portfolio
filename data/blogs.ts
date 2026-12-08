@@ -15,7 +15,7 @@ export const blogs: BlogPost[] = [
     title: "What I Learned From Building Real Projects as an IT Student",
     date: "Aug 2026",
     readTime: "5 min",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=600&auto=format&fit=crop",
     snippet: "As an IT student, I have learned many concepts through lectures and practice. However, building real projects is one of the best ways to truly understand what I am learning.",
     content: `As an IT student, I have learned many concepts through lectures, online courses, and practice. However, I realized that building real projects is one of the best ways to truly understand what I am learning.
 
@@ -66,7 +66,7 @@ I am still learning about this area, but I think AI harnesses will become an imp
     title: "Will AI Replace Programmers?",
     date: "May 2026",
     readTime: "4 min",
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?q=80&w=600&auto=format&fit=crop",
     snippet: "AI has become a big part of technology, but as a BSIT student, I view AI as a powerful tool where I remain the brain and director.",
     content: `AI has become a big part of technology, and one question I often hear is: Will AI replace programmers?
 

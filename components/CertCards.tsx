@@ -5,6 +5,7 @@ import { useId } from "react";
 import { ArrowUpRight, BadgeCheck } from "lucide-react";
 import type { CertLogo, Certification } from "@/data/certifications";
 import { featuredCert } from "@/data/certifications";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 
 /** Issuer logo in its original colors (sits on a white tile in both themes). */
 function Logo({ type }: { type: CertLogo }) {
@@ -34,17 +35,36 @@ function Logo({ type }: { type: CertLogo }) {
   );
 }
 
-/** Light "diploma" card for the headline certificate. */
-export function FeaturedCert() {
+/** Light "diploma" card for the headline certificate: guilloche rings, a rotating seal, a double frame.
+ *  `home`: a slightly shorter card for the home page, with a gentle tilt and a seal that stamps in. */
+export function FeaturedCert({ home = false }: { home?: boolean }) {
   const c = featuredCert;
   const pathId = useId();
+  // A gentle 3D tilt that follows the pointer (home page only, and never with reduced motion)
+  const reduce = useReducedMotion();
+  const tiltX = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
+  const tiltY = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
+  const tilt = home && !reduce;
+  const onMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!tilt) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    tiltY.set(((e.clientX - r.left) / r.width - 0.5) * 5);
+    tiltX.set(-((e.clientY - r.top) / r.height - 0.5) * 5);
+  };
+  const onLeave = () => {
+    tiltX.set(0);
+    tiltY.set(0);
+  };
 
   return (
-    <a
+    <motion.a
       href={c.link}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative block overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md sm:p-8 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:shadow-black/30"
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+      style={tilt ? { rotateX: tiltX, rotateY: tiltY, transformPerspective: 1000 } : undefined}
+      className={`group relative block overflow-hidden rounded-2xl border border-zinc-200 bg-white text-zinc-900 shadow-sm transition-[border-color,box-shadow] duration-300 ease-out hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:shadow-black/30 ${home ? "px-6 py-6 sm:px-8 sm:py-7" : "p-6 sm:p-8"}`}
     >
       {/* Certificate frame: double inner border */}
       <span aria-hidden="true" className="pointer-events-none absolute inset-2 rounded-xl border border-zinc-200 dark:border-zinc-700/70" />
@@ -64,11 +84,11 @@ export function FeaturedCert() {
         />
       ))}
 
-      {/* Guilloche-style rings */}
+      {/* Guilloche-style rings: on hover they turn and swell a little, very slowly */}
       <svg
         aria-hidden="true"
         viewBox="0 0 200 200"
-        className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 text-zinc-300 transition-transform duration-[2s] ease-out group-hover:rotate-45 dark:text-zinc-700"
+        className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 text-zinc-300 transition-[rotate,scale] duration-[2800ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:rotate-[38deg] group-hover:scale-[1.04] dark:text-zinc-700"
       >
         {Array.from({ length: 14 }).map((_, i) => (
           <ellipse
@@ -85,28 +105,48 @@ export function FeaturedCert() {
         ))}
       </svg>
 
-      <div className="relative flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-4 sm:max-w-[65%]">
+      {/* Microprint along the bottom of the frame, like the fine print on a real certificate */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-12 bottom-[19px] overflow-hidden whitespace-nowrap text-center font-mono text-[6px] leading-none uppercase tracking-[0.3em] text-zinc-300 dark:text-zinc-700"
+      >
+        CS50 · Harvard University · CS50 · Harvard University · CS50 · Harvard University · CS50 · Harvard University
+      </span>
+
+      <div className="relative flex flex-col-reverse gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className={`sm:max-w-[65%] ${home ? "space-y-3" : "space-y-4"}`}>
           <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500 dark:text-zinc-400">
             Featured credential · {c.course}
           </p>
-          <h3 className="font-serif text-2xl italic leading-tight sm:text-[28px]">
+          <h3 className={`font-serif italic leading-tight ${home ? "text-2xl sm:text-[26px]" : "text-2xl sm:text-[28px]"}`}>
             {c.title}
           </h3>
           <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-            {c.issuer} <span aria-hidden="true">·</span> No. {c.serial}
+            {c.issuer} <span aria-hidden="true">·</span> No. {c.serial} <span aria-hidden="true">·</span> 2026
           </p>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-zinc-50 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-zinc-900 transition-colors group-hover:border-zinc-400 group-hover:bg-white dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:group-hover:border-zinc-500 dark:group-hover:bg-zinc-700">
-            Verify certificate
-            <ArrowUpRight
-              aria-hidden="true"
-              className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
-          </span>
+          <p className="-mt-1.5 font-serif text-[13px] italic text-zinc-500 dark:text-zinc-400">
+            Awarded from Cambridge, Massachusetts
+          </p>
+          <div className="pt-1">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-zinc-50 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-zinc-900 transition-colors group-hover:border-zinc-400 group-hover:bg-white dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:group-hover:border-zinc-500 dark:group-hover:bg-zinc-700">
+              Verify certificate
+              <ArrowUpRight
+                aria-hidden="true"
+                className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </span>
+          </div>
         </div>
 
-        {/* Rotating seal around the crest */}
-        <div aria-hidden="true" className="relative h-28 w-28 shrink-0 self-end sm:h-36 sm:w-36 sm:self-auto">
+        {/* Rotating seal around the crest; on the home page it stamps in when it scrolls into view */}
+        <motion.div
+          aria-hidden="true"
+          initial={home && !reduce ? { scale: 1.35, rotate: -12, opacity: 0 } : false}
+          whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.35 }}
+          className="relative h-28 w-28 shrink-0 self-end sm:h-36 sm:w-36 sm:self-auto"
+        >
           <svg
             viewBox="0 0 100 100"
             className="absolute inset-0 h-full w-full text-zinc-500 motion-safe:animate-[spin_24s_linear_infinite] dark:text-zinc-400"
@@ -115,8 +155,9 @@ export function FeaturedCert() {
               <path id={pathId} d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0" />
             </defs>
             <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" strokeWidth="0.4" strokeDasharray="1 2" />
-            <text className="fill-current font-mono text-[7.2px] uppercase tracking-[0.18em]">
-              <textPath href={`#${pathId}`}>
+            <text className="fill-current font-mono text-[6.6px] uppercase">
+              {/* textLength = the circle's length (2π × 41), so the words go around exactly once */}
+              <textPath href={`#${pathId}`} textLength="257" lengthAdjust="spacing">
                 Verified credential • Harvard CS50 • Verified credential • Harvard CS50 •
               </textPath>
             </text>
@@ -124,9 +165,9 @@ export function FeaturedCert() {
           <div className="absolute inset-[22%] flex items-center justify-center rounded-full bg-white p-2.5 shadow-sm ring-1 ring-zinc-200 dark:ring-zinc-700">
             <Logo type="harvard" />
           </div>
-        </div>
+        </motion.div>
       </div>
-    </a>
+    </motion.a>
   );
 }
 

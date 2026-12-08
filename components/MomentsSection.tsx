@@ -5,7 +5,7 @@ import { MotionConfig, motion } from "framer-motion";
 import SectionLabel from "./SectionLabel";
 
 const moments = [
-  { src: "/carlo.jpg", title: "Portrait" },
+  { src: "/carlo.jpg", title: "Portrait", position: "50% 32%" },
   { src: "/personal-2.webp", title: "Workspace" },
   { src: "/personal-3.webp", title: "Out & About" },
   { src: "/personal-4.webp", title: "Memories" },
@@ -42,6 +42,7 @@ export default function MomentsSection({ compact = false }: { compact?: boolean 
                 alt={m.title}
                 loading="lazy"
                 draggable={false}
+                style={{ objectPosition: (m as { position?: string }).position }}
                 className="pointer-events-none h-full w-full object-cover grayscale transition-[transform,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] group-hover:contrast-[1.1]"
               />
 

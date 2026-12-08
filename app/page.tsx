@@ -27,7 +27,6 @@ const AskAI = dynamic(() => import("@/components/AskAI"), { ssr: false });
 
 import { playSound, preloadSounds } from "@/utils/sound";
 import MomentsSection from "@/components/MomentsSection";
-import SectionLabel from "@/components/SectionLabel";
 import { FeaturedCert } from "@/components/CertCards";
 import { totalCerts } from "@/data/certifications";
 import { BlogTile, ExperienceTile, QuoteTile, ServicesTile, StackTile, Tile, TileAction } from "@/components/Bento";
@@ -373,13 +372,17 @@ export default function PortfolioPage() {
               }}
             />
 
-            <motion.section id="certifications" {...reveal(0.08)} className="min-w-0 space-y-4 md:col-span-6 lg:col-span-7">
-              <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800/70">
-                <SectionLabel>certifications</SectionLabel>
-                <TileAction onClick={() => { handleCloseAllModals(); setIsCertModalOpen(true); }}>all {totalCerts} →</TileAction>
+            <Tile
+              id="certifications"
+              label="certifications"
+              className="md:col-span-6 lg:col-span-7"
+              action={<TileAction onClick={() => { handleCloseAllModals(); setIsCertModalOpen(true); }}>all {totalCerts} →</TileAction>}
+            >
+              {/* The card keeps its rectangle shape and sits in the middle of the tile */}
+              <div className="flex h-full flex-col justify-center">
+                <FeaturedCert home />
               </div>
-              <FeaturedCert />
-            </motion.section>
+            </Tile>
 
             <ExperienceTile className="md:col-span-3 lg:col-span-4" onOpen={() => { handleCloseAllModals(); setIsExpModalOpen(true); }} />
             <StackTile className="md:col-span-3 lg:col-span-4" onOpen={() => { handleCloseAllModals(); setIsTechModalOpen(true); }} />
@@ -387,7 +390,7 @@ export default function PortfolioPage() {
 
 
             <BlogTile className="md:col-span-6 lg:col-span-5" onOpen={() => { handleCloseAllModals(); setIsBlogModalOpen(true); }} />
-            <motion.div {...reveal(0.08)} className="min-w-0 md:col-span-6 lg:col-span-7"><SafeGithubSection /></motion.div>
+            <motion.div {...reveal(0.08)} className="flex min-w-0 md:col-span-6 lg:col-span-7"><SafeGithubSection /></motion.div>
 
             <Tile id="gallery" label="moments" className="md:col-span-6 lg:col-span-12">
               <MomentsSection compact />
