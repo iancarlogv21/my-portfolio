@@ -44,7 +44,7 @@ export default function TechIcon({
         aria-hidden="true"
         fill="currentColor"
         style={style}
-        className={`${className} shrink-0 ${dark ? "text-zinc-900 dark:text-zinc-100" : ""}`}
+        className={`${className} shrink-0 ${dark ? "text-zinc-900 dark:text-zinc-100" : "dark:brightness-125"}`}
       >
         <path d={item.path} />
       </svg>
@@ -53,7 +53,8 @@ export default function TechIcon({
 
   if (item.fallback) {
     const { Icon, hex } = fallbackIcons[item.fallback];
-    return <Icon aria-hidden="true" style={{ color: `#${hex}` }} className={`${className} shrink-0`} />;
+    // Lifted in dark mode so saturated colours (purple, violet) do not sink into the dark tiles
+    return <Icon aria-hidden="true" strokeWidth={2.25} style={{ color: `#${hex}` }} className={`${className} shrink-0 dark:brightness-150 dark:saturate-125`} />;
   }
 
   return null;

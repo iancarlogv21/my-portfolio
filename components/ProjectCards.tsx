@@ -82,7 +82,7 @@ export function StackLogos({ stack, max = 5 }: { stack: string[]; max?: number }
           title={name}
           className="flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-50 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:ring-zinc-700"
         >
-          <TechIcon item={getTech(name)} className="h-3.5 w-3.5" />
+          <TechIcon item={getTech(name)} className="h-4 w-4" />
           <span className="sr-only">{name}</span>
         </span>
       ))}

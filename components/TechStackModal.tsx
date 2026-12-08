@@ -8,6 +8,7 @@ import MobileHeader from "@/components/MobileHeader";
 import TechIcon, { brandColor } from "@/components/TechIcon";
 import { techCategories } from "@/data/tech-stack";
 import { playSound } from "@/utils/sound";
+import PageBackdrop from "./PageBackdrop";
 
 interface TechModalProps {
   isOpen: boolean;
@@ -60,6 +61,7 @@ export default function TechStackModal({
   return (
     <MotionConfig reducedMotion="user">
     <div className="fixed inset-y-0 right-0 left-0 md:left-64 h-screen overflow-hidden z-[99999] bg-white dark:bg-zinc-950 flex flex-col animate-in fade-in duration-200">
+      <PageBackdrop />
 
       {/* Mobile Global Header inside Modal */}
       {onOpenMobileMenu && onNavigate && (

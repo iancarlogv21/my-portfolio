@@ -5,6 +5,7 @@ import React from "react";
 import MobileHeader from "@/components/MobileHeader";
 import { CertCard, FeaturedCert } from "@/components/CertCards";
 import { certCategories, totalCerts } from "@/data/certifications";
+import PageBackdrop from "./PageBackdrop";
 
 interface CertificationsModalProps {
   isOpen?: boolean;
@@ -22,6 +23,7 @@ export default function CertificationsModal({
 
   return (
     <div className="fixed inset-y-0 right-0 left-0 md:left-64 h-screen overflow-hidden z-[99999] bg-white dark:bg-zinc-950 flex flex-col animate-in fade-in duration-200">
+      <PageBackdrop />
 
       {/* Persistent Global Mobile Header */}
       {onOpenMobileMenu && onNavigate && (

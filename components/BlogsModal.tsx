@@ -6,6 +6,7 @@ import { LayoutList, LayoutGrid, ArrowLeft } from "lucide-react";
 import { blogs, BlogPost } from "@/data/blogs";
 import MobileHeader from "@/components/MobileHeader";
 import { playSound } from "@/utils/sound";
+import PageBackdrop from "./PageBackdrop";
 
 interface BlogsModalProps {
   isOpen?: boolean;
@@ -26,6 +27,7 @@ export default function BlogsModal({
 
   return (
     <div className="fixed inset-y-0 right-0 left-0 md:left-64 h-screen overflow-hidden z-99999 bg-white dark:bg-zinc-950 flex flex-col animate-in fade-in duration-200">
+      <PageBackdrop />
       
       {/* Persistent Global Mobile Header */}
       {onOpenMobileMenu && onNavigate && (
