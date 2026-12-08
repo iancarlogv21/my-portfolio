@@ -62,7 +62,7 @@ export interface ProjectItem {
   demoVideo?: string;
   /** Still frame shown before the demo video plays. */
   demoPoster?: string;
-  /** App icon (square), shown in the apps showcase. */
+  /** Square icon (the app's or project's own logo), shown on the Projects page and its details. */
   icon?: string;
   /** Animated mascot shown in the device showcase. */
   mascot?: "pawi";
@@ -262,6 +262,7 @@ export const portfolioItems: ProjectItem[] = [
     // Full-page capture of the live site, so the preview can scroll
     src: "/autoservice-full.webp",
     link: "https://auto-service-lemon.vercel.app/",
+    icon: "/apps/autoservice.webp",
     displayUrl: "autoservice",
     // Module slideshow (sample data only, no real customer information)
     gallery: [
@@ -292,6 +293,7 @@ export const portfolioItems: ProjectItem[] = [
     desc: "High-performance digital catalog and circulation platform utilizing NoSQL MongoDB aggregation pipelines.",
     src: "/felms/admin-dashboard.webp",
     link: "https://felms.onrender.com",
+    icon: "/apps/felms.svg",
     displayUrl: "felms.onrender.com",
     gallery: [
       // Other students' names, IDs and photos are blurred in these screenshots
@@ -318,6 +320,7 @@ export const portfolioItems: ProjectItem[] = [
     desc: "A café order-ahead site and point-of-sale system. Customers scan a QR code, customize their drink and place a pickup order. Baristas see online and walk-in orders in one live queue.",
     src: "/brewio/landing-full.webp",
     link: "https://brewio.ianventura.com",
+    icon: "/apps/brewio.svg",
     displayUrl: "brewio.ianventura.com",
     gallery: [
       // Sample orders only, no real customers
@@ -349,6 +352,7 @@ export const portfolioItems: ProjectItem[] = [
     desc: "A custom command-line tool and code reviewer for Python. Install via terminal with `pip install cs50p-python-reviewer-ian`, then simply type `cs50p-review` to run it.",
     src: "/cs50project.png",
     link: "https://github.com/iancarlogv21/cs50p-python-reviewer",
+    icon: "/apps/cs50p.svg",
     displayUrl: "cs50-python-reviewer",
     linkType: "repo",
     status: "open-source",
@@ -369,6 +373,7 @@ export const portfolioItems: ProjectItem[] = [
     desc: "Luxury hospitality booking interface highlighting room tiers, reservation selectors, resort amenities, and photo galleries.",
     src: "/Hotel.webp",
     link: "https://iancarlo.my.canva.site/almost-heaven-hotel",
+    icon: "/apps/hotel.svg",
     displayUrl: "almost-heaven-hotel",
     linkType: "live",
     status: "live",
@@ -382,6 +387,7 @@ export const portfolioItems: ProjectItem[] = [
     desc: "Comprehensive esports organization layout featuring team rosters, tournament schedules, news blocks, and immersive yellow-gold branding.",
     src: "/zol.webp",
     link: "https://iancarlo.my.canva.site/zol-esports",
+    icon: "/apps/zol.webp",
     displayUrl: "zol-esports",
     linkType: "live",
     status: "live",
@@ -395,6 +401,7 @@ export const portfolioItems: ProjectItem[] = [
     desc: "The Tortured Poets Department album store and Eras Tour interactive concept page featuring music players and merch grids.",
     src: "/PrelimProj_Taylor.webp",
     link: "https://iancarlo.my.canva.site/taylor-swift",
+    icon: "/apps/taylor.webp",
     displayUrl: "taylor-swift",
     linkType: "live",
     status: "live",
@@ -408,6 +415,7 @@ export const portfolioItems: ProjectItem[] = [
     desc: "Dynamic athletic tribute site featuring match countdowns, fixture schedules, career bios, and photo grids.",
     src: "/ronaldo-portal.webp",
     link: "https://iancarlo.my.canva.site/ronaldo-portal",
+    icon: "/apps/ronaldo.webp",
     displayUrl: "ronaldo-portal",
     linkType: "live",
     status: "live",
@@ -421,6 +429,7 @@ export const portfolioItems: ProjectItem[] = [
     desc: "A curated collection of professional photography compositions, lighting studies, and visual storytelling works.",
     src: "/icgv-photography.webp",
     link: "https://iancarlo.my.canva.site/icgv-photography",
+    icon: "/apps/photography.webp",
     displayUrl: "icgv-photography",
     linkType: "live",
     status: "live",

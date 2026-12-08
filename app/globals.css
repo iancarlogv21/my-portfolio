@@ -492,3 +492,84 @@ video,
   -webkit-user-drag: none;
   user-select: none;
 }
+
+/* Tech logos on the project details page: a slow, gentle float */
+@keyframes tech-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+.tech-float {
+  animation: tech-float 4.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-float { animation: none; }
+}
+
+/* List items fade up once when the Projects page opens */
+@keyframes rise-in {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.rise-in {
+  animation: rise-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise-in { animation: none; }
+}
+
+/* "Built with" orbit on the project details page: the ring turns slowly, the logos stay upright */
+@keyframes orbit-spin {
+  to { rotate: 360deg; }
+}
+.orbit-spin {
+  animation: orbit-spin 50s linear infinite;
+}
+.orbit-counter {
+  animation: orbit-spin 50s linear infinite reverse;
+}
+.orbit:hover .orbit-spin,
+.orbit:hover .orbit-counter {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-spin, .orbit-counter { animation: none; }
+}
+
+/* App mascots in the "Built with" orbit (same motion as in each app) */
+@keyframes bee-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8%) rotate(2deg); }
+}
+@keyframes bee-flap {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.55); }
+}
+.bee-hover { animation: bee-bob 2.4s ease-in-out infinite; }
+.bee-wings { transform-box: fill-box; transform-origin: 50% 100%; animation: bee-flap 0.18s linear infinite; }
+
+@keyframes tali-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+@keyframes tali-ear-l { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(4deg); } }
+@keyframes tali-ear-r { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-4deg); } }
+@keyframes tali-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes tali-tongue { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.08); } }
+/* The focus ring fills and empties like the timer */
+@keyframes tali-ring { 0% { stroke-dashoffset: 691; } 60%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -691; } }
+.tali-bob { animation: tali-bob 3.2s ease-in-out infinite; }
+.tali-ear-l { animation: tali-ear-l 3.2s ease-in-out infinite; }
+.tali-ear-r { animation: tali-ear-r 3.2s ease-in-out infinite; }
+.tali-blink { animation: tali-blink 4.5s infinite; }
+.tali-tongue { animation: tali-tongue 0.9s ease-in-out infinite; }
+.tali-ring { animation: tali-ring 7s ease-in-out infinite; }
+
+@keyframes flake-turn { to { rotate: 360deg; } }
+@keyframes glow-breathe { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+.flake-turn { transform-box: view-box; transform-origin: 50% 50%; animation: flake-turn 14s linear infinite; }
+.glow-breathe { animation: glow-breathe 3.6s ease-in-out infinite; }
+
+@keyframes earth-turn { from { rotate: 0deg; } to { rotate: 360deg; } }
+.earth-turn { scale: 1.08; animation: earth-turn 40s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bee-hover, .bee-wings, .tali-bob, .tali-ear-l, .tali-ear-r, .tali-blink, .tali-tongue, .tali-ring,
+  .flake-turn, .glow-breathe, .earth-turn { animation: none; }
+}

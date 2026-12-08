@@ -32,6 +32,7 @@ import { FeaturedCert } from "@/components/CertCards";
 import { totalCerts } from "@/data/certifications";
 import { BlogTile, ExperienceTile, QuoteTile, ServicesTile, StackTile, Tile, TileAction } from "@/components/Bento";
 import Spotlight from "@/components/Spotlight";
+import { smoothScrollTo } from "@/components/SmoothScroll";
 
 /* Safe Component Casts to completely bypass external prop type restrictions */
 const SafeProjectsSection = ProjectsSection as any;
@@ -232,7 +233,7 @@ export default function PortfolioPage() {
     setActiveSection(sectionId);
 
     if (sectionId === "about") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      smoothScrollTo(0);
       return;
     }
     if (sectionId === "blogs") {
@@ -263,7 +264,7 @@ export default function PortfolioPage() {
     if (sectionId === "github" || sectionId === "gallery") {
       const element = document.getElementById(sectionId);
       if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
+        smoothScrollTo(element);
       }
       return;
     }
