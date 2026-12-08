@@ -110,7 +110,7 @@ export const portfolioItems: ProjectItem[] = [
   {
     id: "api",
     title: "Api",
-    tag: "Live Quiz App",
+    tag: "Quiz Bee Game",
     category: "websites-apps",
     desc: "A real-time quiz bee for classrooms, friends and family. Questions show on the big screen and everyone answers on their phones, with no app to install.",
     summary: "A live quiz bee everyone answers from their phones.",
