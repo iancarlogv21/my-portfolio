@@ -5,6 +5,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { lookupGeo, placeLabel, vercelGeo, type Geo } from "@/lib/ph-geo";
 import { isOwnerRequest, isReservedIdentity } from "@/lib/chat-owner";
+import { moderate, moderationMessage } from "@/lib/moderation";
 import { OWNER_NAME, OWNER_SEED } from "@/lib/community";
 
 export const runtime = "nodejs";
@@ -92,6 +93,11 @@ export async function POST(request: Request) {
   }
   if (!seed || !body) {
     return Response.json({ error: "Message can't be empty." }, { status: 400 });
+  }
+  // Swearing, slurs, sexual words and contact details are never sent (checked on the raw text)
+  for (const text of [String(payload.body), owner ? "" : String(payload.nickname)]) {
+    const verdict = moderate(text);
+    if (!verdict.ok) return Response.json({ error: moderationMessage[verdict.reason] }, { status: 400 });
   }
 
   // Location: ipwho.is first (more accurate for PH home internet), Vercel's geo headers as fallback.

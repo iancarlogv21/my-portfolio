@@ -14,9 +14,10 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { ArrowDown, ArrowUp, Check, Laptop, MessagesSquare, Pencil, Smartphone, X } from "lucide-react";
+import { AnimatePresence, MotionConfig, motion, useAnimationControls } from "framer-motion";
+import { ArrowDown, ArrowUp, Check, Laptop, MessagesSquare, Pencil, ShieldAlert, Smartphone, X } from "lucide-react";
 import { useMediaQuery } from "./ProjectCards";
+import { moderate, moderationMessage } from "@/lib/moderation";
 import { PresenceChips, PresenceMap } from "./PresenceMap";
 import {
   BODY_MAX,
@@ -353,6 +354,7 @@ function ChatPanel({
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const composer = useAnimationControls();
   const [editing, setEditing] = useState(false);
   const [nickDraft, setNickDraft] = useState(profile.nickname);
   const [typists, setTypists] = useState<Record<string, Typist>>({});
@@ -494,6 +496,7 @@ function ChatPanel({
 
   const onType = (value: string) => {
     setInput(value.slice(0, BODY_MAX));
+    if (error) setError(null); // the note goes away once they edit the message
     const now = Date.now();
     if (value.trim() && channelRef.current && now - lastTypingSent.current > 2500) {
       lastTypingSent.current = now;
@@ -507,6 +510,13 @@ function ChatPanel({
     e.preventDefault();
     const body = input.trim();
     if (!body || sending) return;
+    // Same filter as the server, so a blocked message gets its note right away
+    const verdict = moderate(body);
+    if (!verdict.ok) {
+      setError(moderationMessage[verdict.reason]);
+      composer.start({ x: [0, -7, 7, -5, 5, -2, 0], transition: { duration: 0.42 } }); // a small "no" shake
+      return;
+    }
     setSending(true);
     setError(null);
     try {
@@ -531,7 +541,9 @@ function ChatPanel({
   function saveNick() {
     // Empty or too short → give them a fresh default name
     const cleaned = cleanNickname(nickDraft);
-    const nickname = cleaned.length >= NICK_MIN ? cleaned : randomNickname();
+    const allowed = moderate(cleaned).ok && cleaned.toLowerCase() !== "ian";
+    if (cleaned.length >= NICK_MIN && !allowed) setError("That nickname isn't allowed. Here's a random one instead.");
+    const nickname = cleaned.length >= NICK_MIN && allowed ? cleaned : randomNickname();
     onProfileChange({ ...profile, nickname });
     setNickDraft(nickname);
     setEditing(false);
@@ -785,7 +797,34 @@ function ChatPanel({
 
               {/* Composer */}
               <footer className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 md:pb-2">
-                <form
+                {/* Why a message wasn't sent, right above the box */}
+                <AnimatePresence>
+                  {error && (
+                    <motion.div
+                      role="alert"
+                      initial={{ opacity: 0, y: 6, height: 0 }}
+                      animate={{ opacity: 1, y: 0, height: "auto" }}
+                      exit={{ opacity: 0, y: 6, height: 0 }}
+                      transition={{ duration: 0.25, ease }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mb-2 flex items-start gap-2.5 rounded-xl border border-zinc-200 bg-white px-3 py-2.5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+                        <ShieldAlert aria-hidden="true" className="mt-px h-4 w-4 shrink-0 text-zinc-900 dark:text-zinc-100" />
+                        <p className="text-[13px] leading-snug text-zinc-700 dark:text-zinc-300">{error}</p>
+                        <button
+                          type="button"
+                          onClick={() => setError(null)}
+                          aria-label="Dismiss"
+                          className="-mr-1 ml-auto shrink-0 cursor-pointer rounded-md p-0.5 text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+                <motion.form
+                  animate={composer}
                   onSubmit={send}
                   className="flex items-center gap-2 rounded-2xl border border-zinc-200 bg-zinc-50 p-1.5 pl-2 transition-colors focus-within:border-zinc-400 focus-within:bg-white dark:border-zinc-800 dark:bg-zinc-900 dark:focus-within:border-zinc-600 dark:focus-within:bg-zinc-900"
                 >
@@ -829,7 +868,7 @@ function ChatPanel({
                   >
                     <ArrowUp className="h-4 w-4" />
                   </motion.button>
-                </form>
+                </motion.form>
 
                 <div className="mt-2 flex items-center justify-between gap-2 px-1 font-mono text-[10px] text-zinc-400">
                   {isOwnerSeed(profile.seed) ? (
@@ -875,18 +914,6 @@ function ChatPanel({
                   <span className="hidden shrink-0 sm:inline">enter ↵ to send</span>
                 </div>
 
-                <AnimatePresence>
-                  {error && (
-                    <motion.p
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="mt-1 px-1 font-mono text-[10px] text-zinc-500"
-                    >
-                      {error}
-                    </motion.p>
-                  )}
-                </AnimatePresence>
               </footer>
             </motion.section>
           </>
