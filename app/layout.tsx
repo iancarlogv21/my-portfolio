@@ -83,6 +83,8 @@ export const metadata: Metadata = {
   title: "Ian Carlo G. Ventura — Full-Stack Web Developer",
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
+  // Proves to Bing Webmaster Tools that this site is ours (Bing powers Edge, Yahoo and DuckDuckGo search)
+  verification: { other: { "msvalidate.01": "C4A53E8AE31BE6A68473A1EBA3A7C55C" } },
   openGraph: {
     type: "website",
     url: "/",
