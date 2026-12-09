@@ -24,7 +24,7 @@ const sourceSerif = Source_Serif_4({
 });
 
 const SITE_DESCRIPTION =
-  "Ian Carlo G. Ventura is a full-stack web developer from the Philippines who builds complete web apps end to end with Next.js, TypeScript and Supabase.";
+  "Ian Carlo G. Ventura is a full-stack web developer from Pampanga, Philippines. Bachelor of Science in Information Technology at City College of San Fernando. Into programming, strength training and running.";
 
 // Structured data: tells Google (and AI search) who this site is about, for a richer search result
 const JSON_LD = {
@@ -39,7 +39,23 @@ const JSON_LD = {
       image: "https://ianventura.com/profile-icon.png",
       jobTitle: "Full-Stack Web Developer",
       address: { "@type": "PostalAddress", addressRegion: "Pampanga", addressCountry: "PH" },
-      knowsAbout: ["Next.js", "React", "TypeScript", "Supabase", "Laravel", "Python", "Tailwind CSS", "Full-stack web development"],
+      description: SITE_DESCRIPTION,
+      // Schools (search engines read these to describe the person)
+      alumniOf: [
+        {
+          "@type": "CollegeOrUniversity",
+          name: "City College of San Fernando, Pampanga",
+          address: { "@type": "PostalAddress", addressLocality: "City of San Fernando", addressRegion: "Pampanga", addressCountry: "PH" },
+        },
+        {
+          "@type": "HighSchool",
+          name: "Pampanga High School",
+          description: "Senior High School",
+          address: { "@type": "PostalAddress", addressRegion: "Pampanga", addressCountry: "PH" },
+        },
+      ],
+      hasOccupation: { "@type": "Occupation", name: "Full-Stack Web Developer" },
+      knowsAbout: ["Next.js", "React", "TypeScript", "Supabase", "Laravel", "Python", "Tailwind CSS", "Full-stack web development", "Programming", "Strength training", "Running"],
       // Profiles that belong to the same person. Read by search engines only (not shown on the page),
       // so a search for the name can bring them up together.
       sameAs: [
@@ -47,6 +63,7 @@ const JSON_LD = {
         "https://www.linkedin.com/in/ian-carlo-ventura-18b8a6296/",
         "https://www.facebook.com/Iaaaaaannnnn",
         "https://www.instagram.com/ianarchivesss/",
+        "https://www.raket.ph/iancarlogv21",
       ],
     },
     {
@@ -81,12 +98,16 @@ export const metadata: Metadata = {
   },
   icons: {
     // Same black-and-white profile photo as the hero, cropped to the head
+    // Same photo in every size, so Chrome, Edge, Brave, Safari and Google all show the same icon.
+    // Sizes are multiples of 48 (what Google asks for). New file names make browsers drop the old icon.
     icon: [
-      { url: "/profile-icon-48.png", sizes: "48x48", type: "image/png" },
-      { url: "/profile-icon.png", sizes: "512x512", type: "image/png" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/icon-ian-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-ian-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-ian-192.png", sizes: "192x192", type: "image/png" },
     ],
-    shortcut: "/profile-icon-48.png",
-    apple: "/profile-icon.png",
+    shortcut: "/favicon.ico",
+    apple: { url: "/apple-icon-ian.png", sizes: "180x180", type: "image/png" },
   },
 };
 
