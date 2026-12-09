@@ -40,7 +40,14 @@ const JSON_LD = {
       jobTitle: "Full-Stack Web Developer",
       address: { "@type": "PostalAddress", addressRegion: "Pampanga", addressCountry: "PH" },
       knowsAbout: ["Next.js", "React", "TypeScript", "Supabase", "Laravel", "Python", "Tailwind CSS", "Full-stack web development"],
-      sameAs: ["https://github.com/iancarlogv21", "https://www.linkedin.com/in/ian-carlo-ventura-18b8a6296/"],
+      // Profiles that belong to the same person. Read by search engines only (not shown on the page),
+      // so a search for the name can bring them up together.
+      sameAs: [
+        "https://github.com/iancarlogv21",
+        "https://www.linkedin.com/in/ian-carlo-ventura-18b8a6296/",
+        "https://www.facebook.com/Iaaaaaannnnn",
+        "https://www.instagram.com/ianarchivesss/",
+      ],
     },
     {
       "@type": "WebSite",
