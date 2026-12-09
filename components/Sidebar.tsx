@@ -13,6 +13,7 @@ import {
   Mail
 } from "lucide-react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { playSound } from "@/utils/sound";
 import CommunityChat from "./CommunityChat";
 
@@ -138,12 +139,13 @@ export default function Sidebar({
 
   // One list: every item opens its own page (the home page is the name/logo at the top)
   const navItems = [
-    { label: "Projects", id: "projects" },
-    { label: "Experience", id: "experience" },
-    { label: "Stack", id: "tech-stack" },
-    { label: "Certifications", id: "certifications" },
-    { label: "Recommendations", id: "recommendations" },
-    { label: "Blogs", id: "blogs" },
+    // href: each item is a real link to its own page, so search engines can list them under the site
+    { label: "Projects", id: "projects", href: "/projects" },
+    { label: "Experience", id: "experience", href: "/experience" },
+    { label: "Stack", id: "tech-stack", href: "/stack" },
+    { label: "Certifications", id: "certifications", href: "/certifications" },
+    { label: "Recommendations", id: "recommendations", href: "/recommendations" },
+    { label: "Blogs", id: "blogs", href: "/blog" },
   ];
 
   const reveal = (i: number, extra = "") => ({
@@ -184,9 +186,13 @@ export default function Sidebar({
               const isActive = activeSection === item.id;
               return (
                 <li key={item.id} {...reveal(i)}>
-                  <button
-                    type="button"
-                    onClick={() => {
+                  <Link
+                    href={item.href}
+                    scroll={false}
+                    onClick={(e) => {
+                      // Ctrl/Cmd/middle click still opens the page in a new tab
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                      e.preventDefault();
                       playSound("click");
                       onNavigate(item.id);
                     }}
@@ -213,7 +219,7 @@ export default function Sidebar({
                         isActive ? "opacity-100" : "-translate-x-1 opacity-0"
                       }`}
                     />
-                  </button>
+                  </Link>
                 </li>
               );
             })}
