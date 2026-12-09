@@ -23,7 +23,7 @@ const links = [
   { label: "github", href: "https://github.com/Iancarlogv21" },
   {
     label: "linkedin",
-    href: "https://www.linkedin.com/in/ian-carlo-ventura-18b8a6296/",
+    href: "https://www.linkedin.com/in/iancarloventura/",
   },
   { label: "email", href: "https://mail.google.com/mail/?view=cm&fs=1&to=iancarlogv21@gmail.com" },
 ];

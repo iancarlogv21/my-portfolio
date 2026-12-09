@@ -60,7 +60,7 @@ const JSON_LD = {
       // so a search for the name can bring them up together.
       sameAs: [
         "https://github.com/iancarlogv21",
-        "https://www.linkedin.com/in/ian-carlo-ventura-18b8a6296/",
+        "https://www.linkedin.com/in/iancarloventura/",
         "https://www.facebook.com/Iaaaaaannnnn",
         "https://www.instagram.com/ianarchivesss/",
         "https://www.raket.ph/iancarlogv21",

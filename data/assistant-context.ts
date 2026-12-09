@@ -16,7 +16,7 @@ NAME: Ian Carlo G. Ventura
 ROLE: Full-Stack Web Developer, currently also exploring generative AI. Career focus is strictly Full-Stack Web Developer roles.
 LOCATION: Philippines
 CONTACT: iancarlogv21@gmail.com
-LINKS: GitHub https://github.com/Iancarlogv21 | LinkedIn https://www.linkedin.com/in/ian-carlo-ventura-18b8a6296/
+LINKS: GitHub https://github.com/Iancarlogv21 | LinkedIn https://www.linkedin.com/in/iancarloventura/
 
 EDUCATION
 - Bachelor of Science in Information Technology, City College of San Fernando, Pampanga. 4th year, currently enrolled.
@@ -47,7 +47,7 @@ FUN FACTS
 
 HOW TO GET IN TOUCH
 - Email (best way): iancarlogv21@gmail.com
-- LinkedIn: https://www.linkedin.com/in/ian-carlo-ventura-18b8a6296/
+- LinkedIn: https://www.linkedin.com/in/iancarloventura/
 - GitHub: https://github.com/Iancarlogv21
 
 WHAT IAN DOES
