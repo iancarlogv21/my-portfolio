@@ -115,14 +115,18 @@ export default function TechStackModal({
           </div>
 
           {/* Category filter chips */}
-          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {/* Phones: one row you can swipe; wider screens: chips wrap onto a second line so none is cut off */}
+          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden">
             {chips.map((chip) => {
               const isActive = active === chip.name;
               return (
                 <button
                   key={chip.name}
                   type="button"
-                  onClick={() => setActive(chip.name)}
+                  onClick={(e) => {
+                    setActive(chip.name);
+                    e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+                  }}
                   className={`relative shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-colors ${
                     isActive
                       ? "text-white dark:text-zinc-900"
