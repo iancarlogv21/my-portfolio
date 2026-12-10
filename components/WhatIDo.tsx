@@ -55,14 +55,14 @@ export const services: Service[] = [
   },
   {
     id: "mobile",
-    title: "Mobile Apps",
+    title: "Progressive Web Apps",
     icon: Smartphone,
-    desc: "Cross-platform mobile apps that share one codebase and still feel native on every device.",
-    tags: ["Flutter", "React", "TypeScript"],
+    desc: "Web apps you can install on your phone, with a home screen icon and a full-screen, app-like feel.",
+    tags: ["PWA", "Next.js", "Supabase"],
     details: [
-      "iOS and Android from a single Flutter codebase",
-      "Clean, mobile-first UI and smooth interactions",
-      "Connected to the same APIs as the web app",
+      "Installable on iPhone and Android, no app store needed",
+      "Mobile-first UI with smooth, app-like interactions",
+      "One codebase for phone and desktop",
     ],
   },
   {

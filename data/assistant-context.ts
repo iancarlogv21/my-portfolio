@@ -58,7 +58,7 @@ WHAT IAN DOES
 - Design: landing pages, brand visuals, web layouts.
 
 TECH STACK
-PHP, Laravel, React, Next.js, Vue.js, Node.js, Python, MongoDB, MySQL, Tailwind CSS, Flutter, TypeScript, Supabase.
+PHP, Laravel, React, Next.js, Vue.js, Node.js, Python, MongoDB, MySQL, Tailwind CSS, TypeScript, Supabase, Gemini.
 
 FEATURED PROJECTS
 - AutoService (4th-year capstone): workshop management and analytics for independent auto repair shops. A marketing landing page plus customer, admin, and service-advisor portals. Features include job orders, mechanic dispatching, parts forecasting, live bay scheduling, and customer approvals. Built with Next.js (App Router), TypeScript, Tailwind CSS, and Supabase Auth (email + password) with cookie sessions via @supabase/ssr. Live: https://auto-service-lemon.vercel.app/

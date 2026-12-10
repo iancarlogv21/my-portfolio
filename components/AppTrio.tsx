@@ -18,7 +18,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
  * Plays the app's demo video if there is one, otherwise glides through its mobile page.
  * Only the phone in the middle moves; the others hold still.
  */
-function Phone({ app, playing }: { app: ProjectItem; playing: boolean }) {
+function Phone({ app, playing, onDone }: { app: ProjectItem; playing: boolean; onDone?: () => void }) {
   const screen = app.phoneScreen!;
   const visible = PHONE_RATIO / (screen.height / screen.width);
   const style = { "--end": `-${((1 - visible) * 100).toFixed(2)}%` } as CSSProperties;
@@ -58,7 +58,11 @@ function Phone({ app, playing }: { app: ProjectItem; playing: boolean }) {
                 src={app.phoneVideo}
                 poster={screen.src}
                 muted
-                loop
+                loop={!onDone}
+                onEnded={() => {
+                  onDone?.();
+                  videoRef.current?.play().catch(() => {});
+                }}
                 playsInline
                 preload="metadata"
                 aria-label={`${app.title} demo`}
@@ -78,6 +82,8 @@ function Phone({ app, playing }: { app: ProjectItem; playing: boolean }) {
                 draggable={false}
                 style={style}
                 ref={imgRef}
+                // One full pass (down the page and back to the top) is done: let the next phone step in
+                onAnimationIteration={() => playing && onDone?.()}
                 className="phone-scroll block h-auto w-full select-none"
               />
             )}
@@ -116,12 +122,11 @@ export default function AppTrio({
   const n = apps.length;
   const current = apps[active];
 
-  // Gentle auto-rotate while visible, until the visitor picks one
-  useEffect(() => {
-    if (touched || !inView) return;
-    const id = setInterval(() => setActive((i) => (i + 1) % n), 6500);
-    return () => clearInterval(id);
-  }, [touched, inView, n]);
+  // Auto-rotate while visible, until the visitor picks one: the next phone steps in
+  // only after the front one has shown its whole page (see Phone's onDone)
+  const advance = () => {
+    if (!touched && inView) setActive((i) => (i + 1) % n);
+  };
 
   const pick = (i: number) => {
     setTouched(true);
@@ -178,7 +183,7 @@ export default function AppTrio({
                 center ? "" : "pointer-events-none grayscale-[35%] hover:grayscale-0 sm:pointer-events-auto"
               }`}
             >
-              <Phone app={app} playing={center && inView} />
+              <Phone app={app} playing={center && inView} onDone={center ? advance : undefined} />
               {/* App icon badge */}
               {app.icon && (
                 // eslint-disable-next-line @next/next/no-img-element

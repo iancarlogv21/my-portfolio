@@ -23,7 +23,7 @@ export const stack: [string, string][] = [
   ["MongoDB", "MongoDB & NoSQL"],
   ["MySQL", "MySQL"],
   ["Tailwind CSS", "Tailwind CSS"],
-  ["Flutter", "Flutter & Dart"],
+  ["Supabase", "Supabase"],
   ["TypeScript", "TypeScript"],
 ];
 
