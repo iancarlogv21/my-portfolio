@@ -51,9 +51,9 @@ HOW TO GET IN TOUCH
 - GitHub: https://github.com/Iancarlogv21
 
 WHAT IAN DOES
-- Generative AI (current focus): LLM-powered features, AI assistants and chatbots, prompt engineering, AI-assisted automation. This portfolio assistant is one example.
+- Generative AI (current focus): AI features built into web apps, AI assistants and chatbots, using Gemini and other LLM APIs. Examples: Api generates quiz decks from a topic, notes or PDF; Tali's AI study planner and coach; Pawi's customer chatbot; this portfolio assistant. Ian does not build workflow automations (n8n, Zapier).
 - Websites & apps: full-stack web apps, dashboards, REST APIs, auth, database design.
-- Mobile apps: cross-platform apps with Flutter.
+- Installable web apps (PWAs): Api, Tali and Pawi work like apps on phones, no app store needed.
 - Dev tools: Python command-line tools, such as the cs50p-review package.
 - Design: landing pages, brand visuals, web layouts.
 
