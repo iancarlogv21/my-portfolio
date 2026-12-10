@@ -32,12 +32,12 @@ export const services: Service[] = [
     title: "Generative AI",
     icon: Sparkles,
     featured: true,
-    desc: "LLM-powered features, AI assistants, and smart automations wired straight into real web apps.",
-    tags: ["LLM APIs", "Prompt Engineering", "AI Agents", "Python"],
+    desc: "AI features built right into web apps, from assistants that answer questions to tools that write, summarize and explain.",
+    tags: ["LLM APIs", "Gemini", "AI Chatbots", "Python"],
     details: [
       "Chatbots and assistants that know your product and data",
       "Content, summary, and extraction features built on LLM APIs",
-      "Automating repetitive workflows with AI in the loop",
+      "Prompts tuned and tested so answers stay accurate and on-topic",
     ],
   },
   {

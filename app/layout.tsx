@@ -116,6 +116,9 @@ export const metadata: Metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
+  // Feels like an app on phones: no pinch zoom and no zoom when a text box is tapped
+  maximumScale: 1,
+  userScalable: false,
 };
 
 export default function RootLayout({

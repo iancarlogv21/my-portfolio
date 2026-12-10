@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { reveal } from "@/lib/reveal";
 import { ArrowRight, ArrowUpRight, Code2, Globe } from "lucide-react";
 import SectionLabel from "./SectionLabel";
-import { BrowserPreview, StackLogos, StatusBadge, useMediaQuery } from "./ProjectCards";
+import { AiBadge, BrowserPreview, StackLogos, StatusBadge, useMediaQuery } from "./ProjectCards";
 import ProjectDrawer from "./ProjectDrawer";
 import AppTrio from "./AppTrio";
 import DeviceShowcase from "./DeviceShowcase";
@@ -84,6 +84,7 @@ export function FeaturedProject({
             </button>
           </h3>
           <StatusBadge status={project.status} />
+          {project.ai && <AiBadge />}
           <span className="hidden whitespace-nowrap font-mono text-[10px] uppercase tracking-widest text-zinc-400 sm:inline">
             {project.tag}
           </span>

@@ -31,10 +31,21 @@ export function brandColor(item: TechItem) {
 export default function TechIcon({
   item,
   className = "h-4 w-4",
+  mono = false,
 }: {
   item: TechItem;
   className?: string;
+  /** Draw in the surrounding text color (always visible in light and dark mode, no filters). */
+  mono?: boolean;
 }) {
+  if (mono && item.path) {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" className={`${className} shrink-0`}>
+        <path d={item.path} />
+      </svg>
+    );
+  }
+
   if (item.path && item.hex) {
     const dark = isVeryDark(item.hex);
     const style: CSSProperties | undefined = dark ? undefined : { color: `#${item.hex}` };

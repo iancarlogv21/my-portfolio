@@ -44,6 +44,8 @@ export interface ProjectItem {
   /** Short name for the Projects list when the title is long (the full title shows in details). */
   name?: string;
   tag: string;
+  /** Has AI features: shows an "AI" badge beside the status. */
+  ai?: boolean;
   category: ProjectCategory;
   desc: string;
   /** One short line for the Projects list (the full `desc` is on the details page). */
@@ -117,6 +119,7 @@ export const portfolioItems: ProjectItem[] = [
     role: "Solo",
     title: "Api",
     tag: "Quiz Bee Game",
+    ai: true,
     category: "websites-apps",
     desc: "A real-time quiz bee for classrooms, friends and family. Questions show on the big screen and everyone answers on their phones, with no app to install.",
     summary: "A live quiz bee everyone answers from their phones.",
@@ -131,11 +134,12 @@ export const portfolioItems: ProjectItem[] = [
     displayUrl: "api.ianventura.com",
     linkType: "live",
     status: "live",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Vercel"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Gemini", "Vercel"],
     highlights: [
       "Host on the big screen, players join from their phones with a code or QR",
       "Quiz bee, recitation and practice modes, with teams and a live leaderboard",
       "Real-time answers and scores with Supabase",
+      "Generate a question deck with Gemini from a topic, your notes or a PDF, with set difficulty",
       "Starter decks plus shareable decks, and results by class section",
       "Works like an app on phones, no install needed",
     ],
@@ -146,6 +150,7 @@ export const portfolioItems: ProjectItem[] = [
     role: "Solo",
     title: "Tali",
     tag: "Study App",
+    ai: true,
     category: "websites-apps",
     desc: "An AI study planner and Pomodoro timer with focus analytics, guided by Tali the beagle. Syncs across devices and installs on the home screen.",
     summary: "An AI study planner and focus timer, guided by a beagle.",
@@ -175,6 +180,7 @@ export const portfolioItems: ProjectItem[] = [
     role: "Solo",
     title: "Pawi",
     tag: "AI Chatbot SaaS",
+    ai: true,
     category: "websites-apps",
     desc: "A multi-tenant AI chatbot SaaS for Philippine small businesses. It answers customers 24/7 in English, Tagalog and Taglish from the owner's own info and FAQs, captures leads and takes booking requests.",
     summary: "An AI chatbot that answers customers for small businesses.",

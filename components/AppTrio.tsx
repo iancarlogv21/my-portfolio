@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { glideHome, resumeScroll, useSoloPlay } from "@/utils/useSoloPlay";
 import { ArrowRight, ArrowUpRight, Globe } from "lucide-react";
 import { captureSrcSet, type ProjectItem } from "@/data/projects";
-import { StatusBadge, useMediaQuery } from "./ProjectCards";
+import { AiBadge, StatusBadge, useMediaQuery } from "./ProjectCards";
 
 // iPhone screen shape the mobile captures were taken at
 const PHONE_RATIO = 852 / 393;
@@ -214,6 +214,7 @@ export default function AppTrio({
               </button>
             </h3>
             <StatusBadge status={current.status} />
+            {current.ai && <AiBadge />}
             <span className="hidden whitespace-nowrap font-mono text-[10px] uppercase tracking-widest text-zinc-400 sm:inline">
               {current.tag}
             </span>

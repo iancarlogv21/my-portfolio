@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Code2, Globe, Smartphone } from "l
 import { portfolioItems, projectCategories, type ProjectItem } from "@/data/projects";
 import { getTech } from "@/data/tech-stack";
 import MobileHeader from "@/components/MobileHeader";
-import { BrowserPreview, StackLogos } from "@/components/ProjectCards";
+import { AiBadge, BrowserPreview, StackLogos } from "@/components/ProjectCards";
 import DeviceShowcase from "@/components/DeviceShowcase";
 import DemoPlayer from "@/components/DemoPlayer";
 import TechIcon from "@/components/TechIcon";
@@ -180,6 +180,7 @@ export default function AllProjectsModal({
                               <span className="rounded-full border border-zinc-200 bg-white/70 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900/70 dark:text-zinc-400">
                                 {p.tag}
                               </span>
+                              {p.ai && <AiBadge />}
                               {meta(p) && (
                                 <span className="font-mono text-[10px] text-zinc-400">{meta(p)}</span>
                               )}
@@ -340,6 +341,7 @@ function ProjectDetail({
             </h1>
             <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
               {project.tag}
+              {project.ai && " · AI"}
               {meta(project) && <span className="normal-case tracking-normal"> · {meta(project)}</span>}
             </p>
           </div>

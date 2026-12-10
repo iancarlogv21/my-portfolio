@@ -3,6 +3,8 @@
 
 import {
   useEffect,
+  useLayoutEffect,
+  useRef,
   useState,
   useSyncExternalStore,
   type ReactNode,
@@ -30,19 +32,16 @@ const links = [
 
 const buildingWords = [
   "our capstone project",
-  "LLM-powered features",
-  "smart automations",
+  "AI-powered features",
+  "web apps",
 ];
 
 /** Tech chip with the real brand logo, always grayscale; lifts slightly on hover. */
 function TechPill({ name }: { name: string }) {
   return (
-    <span className="group inline-flex -translate-y-px items-center gap-1.5 whitespace-nowrap rounded-full bg-zinc-100 px-2 align-middle text-[12px] font-medium leading-6 sm:px-2.5 sm:text-[13px] sm:leading-7 text-zinc-900 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white hover:shadow-sm hover:ring-1 hover:ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 dark:hover:ring-zinc-700">
-      <span
-        aria-hidden="true"
-        className="flex grayscale transition-transform duration-300 group-hover:scale-110"
-      >
-        <TechIcon item={getTech(name)} className="h-3.5 w-3.5" />
+    <span className="inline-flex -translate-y-px items-center gap-1.5 whitespace-nowrap rounded-full bg-zinc-100 px-2 align-middle text-[12px] font-medium leading-6 sm:px-2.5 sm:text-[13px] sm:leading-7 text-zinc-900 transition-colors duration-200 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800">
+      <span aria-hidden="true" className="flex">
+        <TechIcon item={getTech(name)} mono className="h-3.5 w-3.5" />
       </span>
       {name}
     </span>
@@ -81,16 +80,16 @@ function AiStack() {
           key={name}
           title={name}
           style={{
-            marginLeft: i === 0 ? 0 : spread ? 6 : -10,
+            marginLeft: i === 0 ? 0 : spread ? 4 : -8,
             transform: `rotate(${spread ? 0 : tilt[i]}deg) translateY(${spread ? -2 : 0}px)`,
             zIndex: i + 1,
           }}
-          className="relative flex h-7 w-7 items-center justify-center rounded-[9px] sm:h-8 sm:w-8 sm:rounded-[10px] bg-white text-zinc-950 shadow-[0_1px_3px_rgba(0,0,0,0.25)] ring-1 ring-zinc-200 transition-all duration-300 ease-out dark:ring-zinc-950"
+          className="relative flex h-6 w-6 items-center justify-center rounded-[7px] sm:h-7 sm:w-7 sm:rounded-[8px] bg-white text-zinc-900 shadow-[0_1px_2px_rgba(0,0,0,0.08)] ring-1 ring-zinc-200 transition-all duration-300 ease-out dark:bg-zinc-800 dark:text-zinc-100 dark:shadow-none dark:ring-zinc-950"
         >
           <svg
             viewBox={viewBox}
             aria-hidden="true"
-            className="h-4 w-4 sm:h-[18px] sm:w-[18px]"
+            className="h-3.5 w-3.5 sm:h-4 sm:w-4"
             fill="currentColor"
           >
             {paths.map((d, j) => (
@@ -103,10 +102,13 @@ function AiStack() {
   );
 }
 
-/** Cycles through what I'm currently building. */
+/** Cycles through what I'm currently building. The pill grows or shrinks to fit each word. */
 function RotatingWord() {
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
+  const [width, setWidth] = useState<number | null>(null);
+  const measureRef = useRef<HTMLSpanElement>(null);
+  const word = buildingWords[index];
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -117,25 +119,39 @@ function RotatingWord() {
     return () => clearInterval(id);
   }, [reduceMotion]);
 
+  // Measure the current word (again once the web font has loaded)
+  useLayoutEffect(() => {
+    const measure = () => {
+      if (measureRef.current) setWidth(measureRef.current.offsetWidth);
+    };
+    measure();
+    document.fonts?.ready.then(measure);
+  }, [word]);
+
   return (
-    <span className="relative inline-grid overflow-hidden">
-      {/* Reserve width for the longest word so the line does not jump */}
-      <span className="invisible col-start-1 row-start-1">
-        {buildingWords.reduce((a, b) => (b.length > a.length ? b : a))}
+    <motion.span
+      className="relative inline-block overflow-hidden whitespace-nowrap"
+      initial={false}
+      animate={width === null ? undefined : { width }}
+      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {/* Hidden copy used only to measure the word's width */}
+      <span ref={measureRef} aria-hidden="true" className="invisible absolute left-0 top-0 whitespace-nowrap">
+        {word}
       </span>
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
-          key={buildingWords[index]}
+          key={word}
           initial={{ y: "100%", opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="col-start-1 row-start-1"
+          className="inline-block"
         >
-          {buildingWords[index]}
+          {word}
         </motion.span>
       </AnimatePresence>
-    </span>
+    </motion.span>
   );
 }
 
@@ -254,7 +270,7 @@ export default function HeroAbout() {
                 <span className="status-pulse absolute inset-0 rounded-full bg-zinc-900 dark:bg-zinc-100" />
                 <span className="relative h-2 w-2 rounded-full bg-zinc-900 dark:bg-zinc-100" />
               </span>
-              Open to Full-Stack &amp; AI Roles
+              Open to Full-Stack Roles
             </div>
           </motion.div>
 
@@ -264,23 +280,23 @@ export default function HeroAbout() {
         </motion.div>
 
         {/* Body: bio, links, details (full width on mobile, right column on desktop) */}
-        <motion.div variants={stagger} className="col-start-1 row-start-3 space-y-4 lg:col-start-2 lg:row-start-2">
+        <motion.div variants={stagger} className="col-start-1 row-start-3 max-w-[36rem] space-y-3 lg:col-start-2 lg:row-start-2 lg:self-start">
 
           <motion.p
             variants={rise}
-            className="text-[14px] leading-[2.15] text-zinc-600 max-[370px]:text-[13px] sm:text-[15px] sm:leading-[2.4] dark:text-zinc-400"
+            className="text-pretty text-[14px] leading-[2] text-zinc-600 max-[370px]:text-[13px] sm:text-[15px] sm:leading-[2.1] dark:text-zinc-400"
           >
-            I&apos;m a full-stack developer who builds complete web apps end to end, from
-            database to interface, mostly with <TechPill name="Next.js" />{" "}
+            I&apos;m a full-stack web developer who builds modern web apps, mostly with{" "}
+            <TechPill name="Next.js" />{" "}
             <TechPill name="TypeScript" /> and <TechPill name="Supabase" />.
           </motion.p>
 
           <motion.p
             variants={rise}
-            className="text-[14px] leading-[2.15] text-zinc-600 max-[370px]:text-[13px] sm:text-[15px] sm:leading-[2.4] dark:text-zinc-400"
+            className="text-pretty text-[14px] leading-[2] text-zinc-600 max-[370px]:text-[13px] sm:text-[15px] sm:leading-[2.1] dark:text-zinc-400"
           >
-            Lately I&apos;ve been building with AI <AiStack />: LLM features, assistants
-            and automations in real products. Currently working on{" "}
+            Lately I&apos;ve been building with AI <AiStack />, adding smart features to
+            apps people actually use. Currently working on{" "}
             <Pill icon={<Rocket className="h-3.5 w-3.5" />}>
               <RotatingWord />
             </Pill>
@@ -289,7 +305,7 @@ export default function HeroAbout() {
 
           <motion.div
             variants={rise}
-            className="flex items-center gap-x-3 overflow-x-auto whitespace-nowrap pt-2 font-mono text-[11px] text-zinc-500 [scrollbar-width:none] sm:gap-x-5 sm:text-xs [&::-webkit-scrollbar]:hidden"
+            className="!mt-5 flex items-center gap-x-4 overflow-x-auto whitespace-nowrap border-t border-zinc-100 pt-4 font-mono text-[11px] text-zinc-500 [scrollbar-width:none] sm:gap-x-5 sm:text-xs dark:border-zinc-900 [&::-webkit-scrollbar]:hidden"
           >
             {links.map((link) => (
               <a

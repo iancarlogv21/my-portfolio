@@ -60,7 +60,7 @@ export default async function Image() {
             }}
           >
             <div style={{ width: 12, height: 12, borderRadius: 999, background: "#18181b" }} />
-            Open to Full-Stack &amp; AI Roles
+            Open to Full-Stack Roles
           </div>
 
           <div style={{ fontSize: 68, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05 }}>

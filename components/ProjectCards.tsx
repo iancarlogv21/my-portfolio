@@ -70,6 +70,15 @@ export function StatusBadge({ status }: { status: ProjectStatus }) {
   );
 }
 
+/** Small "AI" chip for projects with AI features; same look as the status badge. */
+export function AiBadge() {
+  return (
+    <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-zinc-200 bg-white/95 px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-zinc-600 md:bg-white/90 md:backdrop-blur dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-300">
+      AI
+    </span>
+  );
+}
+
 /** Row of tech logos; names show on hover. */
 export function StackLogos({ stack, max = 5 }: { stack: string[]; max?: number }) {
   const shown = stack.slice(0, max);
@@ -514,8 +523,9 @@ export function ProjectCard({
           autoPlay={false}
           className="aspect-[16/10]"
         />
-        <span className="absolute left-3 top-12">
+        <span className="absolute left-3 top-12 flex gap-1.5">
           <StatusBadge status={project.status} />
+          {project.ai && <AiBadge />}
         </span>
       </div>
 

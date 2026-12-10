@@ -13,7 +13,7 @@ import {
 import { Check, ArrowUpRight, ChevronLeft, ChevronRight, Code2, Globe, Smartphone, X } from "lucide-react";
 import TechIcon from "./TechIcon";
 import DemoPlayer from "./DemoPlayer";
-import { BrowserPreview, StatusBadge, useMediaQuery } from "./ProjectCards";
+import { AiBadge, BrowserPreview, StatusBadge, useMediaQuery } from "./ProjectCards";
 import { getTech } from "@/data/tech-stack";
 import type { ProjectItem } from "@/data/projects";
 
@@ -173,6 +173,7 @@ export default function ProjectDrawer({
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center gap-2">
                         <StatusBadge status={project.status} />
+                        {project.ai && <AiBadge />}
                         <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
                           {project.tag}
                         </span>

@@ -63,7 +63,8 @@ export function FeaturedCert({ home = false }: { home?: boolean }) {
       rel="noopener noreferrer"
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      style={tilt ? { rotateX: tiltX, rotateY: tiltY, transformPerspective: 1000 } : undefined}
+      // Same style on the server and in the browser (no hydration mismatch); onMove simply never tilts with reduced motion
+      style={home ? { rotateX: tiltX, rotateY: tiltY, transformPerspective: 1000 } : undefined}
       className={`group relative block overflow-hidden rounded-2xl border border-zinc-200 bg-white text-zinc-900 shadow-sm transition-[border-color,box-shadow] duration-300 ease-out hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:shadow-black/30 ${home ? "px-6 pb-8 pt-6 sm:px-8 sm:py-7" : "p-6 sm:p-8"}`}
     >
       {/* Certificate frame: double inner border */}
@@ -147,7 +148,8 @@ export function FeaturedCert({ home = false }: { home?: boolean }) {
         {/* Rotating seal around the crest; on the home page it stamps in when it scrolls into view */}
         <motion.div
           aria-hidden="true"
-          initial={home && !reduce ? { scale: 1.35, rotate: -12, opacity: 0 } : false}
+          // Not based on reduced motion: the server cannot know it, so the page would not match. Reduced motion just skips the stamp.
+          initial={home ? { scale: 1.35, rotate: -12, opacity: 0 } : false}
           whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
           viewport={{ once: true, amount: 0.6 }}
           transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.35 }}
