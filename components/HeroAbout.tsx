@@ -80,16 +80,16 @@ function AiStack() {
           key={name}
           title={name}
           style={{
-            marginLeft: i === 0 ? 0 : spread ? 6 : -10,
+            marginLeft: i === 0 ? 0 : spread ? 4 : -8,
             transform: `rotate(${spread ? 0 : tilt[i]}deg) translateY(${spread ? -2 : 0}px)`,
             zIndex: i + 1,
           }}
-          className="relative flex h-7 w-7 items-center justify-center rounded-[9px] sm:h-8 sm:w-8 sm:rounded-[10px] bg-white text-zinc-900 shadow-[0_1px_2px_rgba(0,0,0,0.08)] ring-1 ring-zinc-200 transition-all duration-300 ease-out dark:bg-zinc-800 dark:text-zinc-100 dark:shadow-none dark:ring-zinc-950"
+          className="relative flex h-6 w-6 items-center justify-center rounded-[7px] sm:h-7 sm:w-7 sm:rounded-[8px] bg-white text-zinc-900 shadow-[0_1px_2px_rgba(0,0,0,0.08)] ring-1 ring-zinc-200 transition-all duration-300 ease-out dark:bg-zinc-800 dark:text-zinc-100 dark:shadow-none dark:ring-zinc-950"
         >
           <svg
             viewBox={viewBox}
             aria-hidden="true"
-            className="h-4 w-4 sm:h-[18px] sm:w-[18px]"
+            className="h-3.5 w-3.5 sm:h-4 sm:w-4"
             fill="currentColor"
           >
             {paths.map((d, j) => (
