@@ -170,14 +170,14 @@ export default function Sidebar({
             <span className="block truncate font-mono text-[13px] font-semibold text-zinc-900 dark:text-zinc-100">
               Ian Carlo G. Ventura
             </span>
-            <span className="block font-mono text-[10px] text-zinc-400">Full-Stack Web Developer</span>
+            <span className="block font-mono text-[10px] text-zinc-500 dark:text-zinc-400">Full-Stack Web Developer</span>
           </span>
         </button>
 
         {/* Navigation: the open page gets a sliding highlight and an arrow */}
         <nav className="font-mono text-[0.94em] md:text-xs">
           {/* Section heading, not a button: lines up with the name and trails off in a hairline */}
-          <p aria-hidden="true" className="mb-3 flex items-center gap-3 px-3 text-[0.65em] uppercase tracking-[0.2em] text-zinc-400 md:mb-2 md:px-0 md:text-[9px] dark:text-zinc-600">
+          <p aria-hidden="true" className="mb-3 flex items-center gap-3 px-3 text-[0.65em] uppercase tracking-[0.2em] text-zinc-500 md:mb-2 md:px-0 md:text-[9px] dark:text-zinc-600">
             Explore
             <span className="hidden h-px flex-1 bg-zinc-200 md:block dark:bg-zinc-800/70" />
           </p>

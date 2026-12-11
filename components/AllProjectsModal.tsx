@@ -105,7 +105,7 @@ export default function AllProjectsModal({
               {/* Page Title */}
               <header className="space-y-3">
                 <h2 className="flex items-baseline gap-2 font-mono text-xl font-bold text-zinc-900 dark:text-zinc-100">
-                  Projects <span className="text-xs font-normal text-zinc-400">[{portfolioItems.length}]</span>
+                  Projects <span className="text-xs font-normal text-zinc-500 dark:text-zinc-400">[{portfolioItems.length}]</span>
                 </h2>
                 <p className="max-w-xl text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
                   Things I&apos;ve built and shipped, from idea to live.
@@ -147,7 +147,7 @@ export default function AllProjectsModal({
               </div>
 
               {filtered.length === 0 && (
-                <div className="py-16 text-center text-xs font-mono text-zinc-400 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-2xl">
+                <div className="py-16 text-center text-xs font-mono text-zinc-500 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-2xl dark:text-zinc-400">
                   No items found in this category yet.
                 </div>
               )}
@@ -182,7 +182,7 @@ export default function AllProjectsModal({
                               </span>
                               {p.ai && <AiBadge />}
                               {meta(p) && (
-                                <span className="font-mono text-[10px] text-zinc-400">{meta(p)}</span>
+                                <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">{meta(p)}</span>
                               )}
                             </div>
                             <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">
@@ -228,7 +228,7 @@ export default function AllProjectsModal({
                             </span>
                           </span>
                           <span className="col-start-1 min-w-0 pl-12 md:col-start-auto md:pl-0">
-                            <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+                            <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
                               {p.tag}
                               {meta(p) && <span className="normal-case tracking-normal"> · {meta(p)}</span>}
                             </span>
@@ -238,7 +238,7 @@ export default function AllProjectsModal({
                           </span>
                           <ArrowRight
                             aria-hidden="true"
-                            className="col-start-2 row-span-2 row-start-1 h-4 w-4 text-zinc-400 transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:text-zinc-900 md:col-start-3 md:row-span-1 dark:text-zinc-500 dark:group-hover:text-zinc-100"
+                            className="col-start-2 row-span-2 row-start-1 h-4 w-4 text-zinc-500 transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:text-zinc-900 md:col-start-3 md:row-span-1 dark:text-zinc-500 dark:group-hover:text-zinc-100"
                           />
                         </button>
                       </li>
@@ -274,14 +274,14 @@ function DetailHead({ title, note }: { title: string; note?: string }) {
   return (
     <div className="flex items-baseline justify-between gap-3 border-b border-zinc-200 pb-2 dark:border-zinc-800">
       <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">{title}</h3>
-      {note && <span className="font-mono text-[10px] text-zinc-400">{note}</span>}
+      {note && <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">{note}</span>}
     </div>
   );
 }
 
 function SectionHead({ label, count }: { label: string; count: number }) {
   return (
-    <p className="border-b border-zinc-200 pb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400 dark:border-zinc-800">
+    <p className="border-b border-zinc-200 pb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
       {label} · {count}
     </p>
   );
@@ -339,7 +339,7 @@ function ProjectDetail({
             <h1 className="text-2xl font-bold tracking-tight text-zinc-900 md:text-3xl dark:text-zinc-100">
               {project.title}
             </h1>
-            <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+            <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
               {project.tag}
               {project.ai && " · AI"}
               {meta(project) && <span className="normal-case tracking-normal"> · {meta(project)}</span>}
@@ -400,7 +400,7 @@ function ProjectDetail({
                 transition={{ duration: 0.45, delay: (i % 2) * 0.06, ease: [0.16, 1, 0.3, 1] }}
                 className="flex gap-3 rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-4 dark:border-zinc-800/80 dark:bg-zinc-900/40"
               >
-                <span className="font-mono text-[11px] tabular-nums text-zinc-400">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-[11px] tabular-nums text-zinc-500 dark:text-zinc-400">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-[13px] leading-relaxed text-zinc-700 dark:text-zinc-300">{h}</span>
               </motion.li>
             ))}
@@ -462,22 +462,22 @@ function ProjectDetail({
             })}
           </ul>
         </motion.div>
-        <p className="text-center font-mono text-[11px] leading-relaxed text-zinc-400">{project.stack.join("  ·  ")}</p>
+        <p className="text-center font-mono text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">{project.stack.join("  ·  ")}</p>
       </section>
 
       {project.installSteps && project.installSteps.length > 0 && (
         <div className="space-y-2">
           <div className="flex items-baseline justify-between gap-3">
-            <h3 className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">Add to home screen</h3>
-            <span className="font-mono text-[10px] text-zinc-400">No app store needed</span>
+            <h3 className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Add to home screen</h3>
+            <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">No app store needed</span>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
             {project.installSteps.map((item) => (
               <div key={item.device} className="rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900">
                 <p className="flex items-center gap-1.5 text-[13px] font-semibold text-zinc-900 dark:text-zinc-100">
-                  <Smartphone aria-hidden="true" className="h-3.5 w-3.5 text-zinc-400" />
+                  <Smartphone aria-hidden="true" className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
                   {item.device}
-                  <span className="font-mono text-[10px] font-normal uppercase tracking-wider text-zinc-400">{item.browser}</span>
+                  <span className="font-mono text-[10px] font-normal uppercase tracking-wider text-zinc-500 dark:text-zinc-400">{item.browser}</span>
                 </p>
                 <ol className="mt-2 space-y-1">
                   {item.steps.map((step, i) => (
@@ -505,7 +505,7 @@ function ProjectDetail({
             ] as const
           ).map(([label, text]) => (
             <div key={label} className="rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900">
-              <dt className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">{label}</dt>
+              <dt className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{label}</dt>
               <dd className="mt-1 text-[13px] leading-relaxed text-zinc-700 dark:text-zinc-300">{text}</dd>
             </div>
           ))}
@@ -525,7 +525,7 @@ function ProjectDetail({
               onClick={() => onOpen(p.id)}
               className={`group min-w-0 cursor-pointer ${align}`}
             >
-              <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">{label}</span>
+              <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">{label}</span>
               <span className="block truncate text-sm font-medium text-zinc-700 transition group-hover:text-zinc-900 dark:text-zinc-300 dark:group-hover:text-zinc-100">
                 {p.name ?? shortTitle(p.title)}
               </span>

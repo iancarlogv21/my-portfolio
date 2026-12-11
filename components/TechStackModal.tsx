@@ -79,7 +79,7 @@ export default function TechStackModal({
           {/* Header */}
           <div className="flex flex-col gap-4 border-b border-zinc-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-zinc-800">
             <div>
-              <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">
+              <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider dark:text-zinc-400">
                 Archive · {totalTools} tools
               </span>
               <h2 className="text-lg font-mono font-bold text-zinc-900 dark:text-zinc-100">All Technical & Design Stack</h2>
@@ -87,7 +87,7 @@ export default function TechStackModal({
 
             {/* Search */}
             <label className="relative flex w-full items-center sm:w-64">
-              <Search aria-hidden="true" className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-zinc-400" />
+              <Search aria-hidden="true" className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
               <input
                 ref={searchRef}
                 type="text"
@@ -102,12 +102,12 @@ export default function TechStackModal({
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="Clear search"
-                  className="absolute right-2.5 cursor-pointer rounded p-0.5 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                  className="absolute right-2.5 cursor-pointer rounded p-0.5 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 dark:text-zinc-400"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
               ) : (
-                <kbd className="pointer-events-none absolute right-3 hidden rounded border border-zinc-200 px-1.5 font-mono text-[10px] text-zinc-400 sm:block dark:border-zinc-700">
+                <kbd className="pointer-events-none absolute right-3 hidden rounded border border-zinc-200 px-1.5 font-mono text-[10px] text-zinc-500 sm:block dark:border-zinc-700 dark:text-zinc-400">
                   /
                 </kbd>
               )}
@@ -162,9 +162,9 @@ export default function TechStackModal({
                   className="space-y-3"
                 >
                   <div className="flex items-center gap-3">
-                    <h3 className="text-[11px] font-mono uppercase tracking-widest text-zinc-400">{cat.name}</h3>
+                    <h3 className="text-[11px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{cat.name}</h3>
                     <span aria-hidden="true" className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
-                    <span className="font-mono text-[10px] text-zinc-400">
+                    <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
                       {String(cat.items.length).padStart(2, "0")}
                     </span>
                   </div>
@@ -204,7 +204,7 @@ export default function TechStackModal({
             </AnimatePresence>
 
             {shownCount === 0 && (
-              <p className="py-12 text-center font-mono text-xs text-zinc-400">
+              <p className="py-12 text-center font-mono text-xs text-zinc-500 dark:text-zinc-400">
                 No tools match &ldquo;{query}&rdquo;.
               </p>
             )}

@@ -95,7 +95,7 @@ export function StackLogos({ stack, max = 5 }: { stack: string[]; max?: number }
           <span className="sr-only">{name}</span>
         </span>
       ))}
-      {extra > 0 && <span className="font-mono text-[10px] text-zinc-400">+{extra}</span>}
+      {extra > 0 && <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">+{extra}</span>}
     </div>
   );
 }
@@ -531,14 +531,14 @@ export function ProjectCard({
 
       <div className="space-y-2 px-1 pb-1">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">{project.tag}</span>
+          <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{project.tag}</span>
           <StackLogos stack={project.stack} max={featured ? 6 : 4} />
         </div>
         <h3 className="flex items-center gap-1.5 text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
           <span className="truncate">{project.title}</span>
           <ArrowUpRight
             aria-hidden="true"
-            className="h-4 w-4 shrink-0 -translate-x-1 text-zinc-400 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+            className="h-4 w-4 shrink-0 -translate-x-1 text-zinc-500 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 dark:text-zinc-400"
           />
         </h3>
         <p className={`text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 ${featured ? "line-clamp-3" : "line-clamp-2"}`}>

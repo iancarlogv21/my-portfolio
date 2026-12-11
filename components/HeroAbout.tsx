@@ -32,7 +32,6 @@ const links = [
 
 const buildingWords = [
   "our capstone project",
-  "AI-powered features",
   "web apps",
 ];
 
@@ -327,7 +326,7 @@ export default function HeroAbout() {
 
           <motion.div
             variants={rise}
-            className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400"
+            className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400"
           >
             <span className="inline-flex items-center gap-1.5">
               <GraduationCap aria-hidden="true" className="h-3.5 w-3.5" />

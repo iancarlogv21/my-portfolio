@@ -85,7 +85,7 @@ export function FeaturedProject({
           </h3>
           <StatusBadge status={project.status} />
           {project.ai && <AiBadge />}
-          <span className="hidden whitespace-nowrap font-mono text-[10px] uppercase tracking-widest text-zinc-400 sm:inline">
+          <span className="hidden whitespace-nowrap font-mono text-[10px] uppercase tracking-widest text-zinc-500 sm:inline dark:text-zinc-400">
             {project.tag}
           </span>
         </div>
@@ -139,7 +139,7 @@ export function DesignCoverflow({ onOpen, compact = false }: { onOpen: (p: Proje
 
   return (
     <div className="space-y-4">
-      <h3 className={`font-mono text-[10px] uppercase tracking-widest text-zinc-400 ${compact ? "hidden" : ""}`}>
+      <h3 className={`font-mono text-[10px] uppercase tracking-widest text-zinc-500 ${compact ? "hidden" : ""} dark:text-zinc-400`}>
         Design work · {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
       </h3>
 

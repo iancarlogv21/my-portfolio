@@ -201,7 +201,7 @@ export function CertCard({ cert }: { cert: Certification }) {
           ) : (
             <BadgeCheck
               aria-hidden="true"
-              className="h-5 w-5 text-zinc-400 transition-all duration-500 group-hover:rotate-[360deg] group-hover:text-zinc-700 dark:text-zinc-500 dark:group-hover:text-zinc-300"
+              className="h-5 w-5 text-zinc-500 transition-all duration-500 group-hover:rotate-[360deg] group-hover:text-zinc-700 dark:text-zinc-500 dark:group-hover:text-zinc-300"
             />
           )}
         </div>

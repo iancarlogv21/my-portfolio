@@ -227,7 +227,7 @@ export default function AskAI() {
                   onClick={reset}
                   aria-label="Start a new chat"
                   title="New chat"
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                  className="relative after:absolute after:-inset-1.5 after:content-[''] flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
                 >
                   <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
                 </button>
@@ -235,7 +235,7 @@ export default function AskAI() {
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="Close chat"
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                  className="relative after:absolute after:-inset-1.5 after:content-[''] flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
                 >
                   <X aria-hidden="true" className="h-4 w-4" />
                 </button>
@@ -344,7 +344,7 @@ export default function AskAI() {
                         type="button"
                         onClick={() => setNotice(null)}
                         aria-label="Dismiss"
-                        className="-mr-1 ml-auto shrink-0 cursor-pointer rounded-md p-0.5 text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+                        className="-mr-1 ml-auto shrink-0 cursor-pointer rounded-md p-0.5 text-zinc-500 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100 dark:text-zinc-400"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -373,7 +373,7 @@ export default function AskAI() {
                     type="button"
                     onClick={() => abortRef.current?.abort()}
                     aria-label="Stop answering"
-                    className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
+                    className="relative after:absolute after:-inset-1.5 after:content-[''] flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
                   >
                     <Square aria-hidden="true" className="h-3 w-3 fill-current" />
                   </button>
@@ -382,7 +382,7 @@ export default function AskAI() {
                     type="submit"
                     disabled={!input.trim() || chatFull}
                     aria-label="Send"
-                    className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-zinc-900 text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-30 dark:bg-zinc-100 dark:text-zinc-900"
+                    className="relative after:absolute after:-inset-1.5 after:content-[''] flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-zinc-900 text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-30 dark:bg-zinc-100 dark:text-zinc-900"
                   >
                     <ArrowUp aria-hidden="true" className="h-4 w-4" />
                   </button>
@@ -395,7 +395,7 @@ export default function AskAI() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -3 }}
                   transition={{ duration: 0.2 }}
-                  className="mt-2 text-center font-mono text-[9px] uppercase tracking-wider text-zinc-400"
+                  className="mt-2 text-center font-mono text-[9px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400"
                 >
                   {left > 0 && left <= 3
                     ? `${left} ${left === 1 ? "question" : "questions"} left in this chat`

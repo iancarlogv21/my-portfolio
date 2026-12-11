@@ -191,7 +191,7 @@ export default function ProjectStage({
             {current.title}
           </motion.span>
         </AnimatePresence>
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
           {current.tag} · Featured {active + 1} / {n}
         </span>
       </p>

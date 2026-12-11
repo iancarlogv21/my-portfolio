@@ -28,7 +28,7 @@ export function TileAction({ onClick, children }: { onClick: () => void; childre
     <button
       type="button"
       onClick={onClick}
-      className="cursor-pointer whitespace-nowrap font-mono text-[10px] uppercase tracking-wider text-zinc-400 transition-colors hover:text-zinc-900 sm:text-[11px] dark:hover:text-zinc-100"
+      className="cursor-pointer whitespace-nowrap font-mono text-[10px] uppercase tracking-wider text-zinc-500 transition-colors hover:text-zinc-900 sm:text-[11px] dark:hover:text-zinc-100 dark:text-zinc-400"
     >
       {children}
     </button>
@@ -202,7 +202,7 @@ export function ExperienceTile({ className = "", onOpen }: { className?: string;
                     <span className="truncate text-[13px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">{item.title}</span>
                     {item.current && <NowBadge />}
                   </span>
-                  <span className="flex justify-between gap-2 font-mono text-[10px] text-zinc-400">
+                  <span className="flex justify-between gap-2 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
                     <span className="truncate">{item.org}</span>
                     <span className="shrink-0">{item.year}</span>
                   </span>
@@ -284,12 +284,12 @@ export function QuoteTile({ className = "", onOpen }: { className?: string; onOp
               </span>
               <span>
                 <span className="block text-xs font-bold text-zinc-900 dark:text-zinc-100">{rec.name}</span>
-                <span className="block font-mono text-[10px] text-zinc-400">{rec.role}</span>
+                <span className="block font-mono text-[10px] text-zinc-500 dark:text-zinc-400">{rec.role}</span>
               </span>
             </div>
           </motion.div>
         </AnimatePresence>
-        <span className="font-mono text-[10px] tabular-nums text-zinc-400">
+        <span className="font-mono text-[10px] tabular-nums text-zinc-500 dark:text-zinc-400">
           {String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
         </span>
       </button>
@@ -331,7 +331,7 @@ export function BlogTile({ className = "", onOpen }: { className?: string; onOpe
               <span className="min-w-0 flex-1 space-y-1">
                 <span className="block truncate text-sm font-medium text-zinc-900 dark:text-zinc-100">{post.title}</span>
                 <span className="line-clamp-2 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">{post.snippet}</span>
-                <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   {post.date}
                   <span aria-hidden="true">·</span>
                   {post.readTime} read

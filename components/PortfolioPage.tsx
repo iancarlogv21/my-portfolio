@@ -320,7 +320,7 @@ export default function PortfolioPage({ initialSection }: { initialSection?: Pan
         >
           <button type="button" onClick={() => handleNavigate("about")} className="cursor-pointer text-left">
             <span className="block max-w-[240px] truncate font-mono text-base font-bold leading-tight text-zinc-900 dark:text-zinc-100">Ian Carlo G. Ventura</span>
-            <span className="block font-mono text-[11px] text-zinc-400">Full-Stack Developer</span>
+            <span className="block font-mono text-[11px] text-zinc-500 dark:text-zinc-400">Full-Stack Developer</span>
           </button>
           <button
             type="button"

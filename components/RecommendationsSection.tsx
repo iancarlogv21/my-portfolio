@@ -63,7 +63,7 @@ export default function RecommendationsSection({ onOpenModal }: RecommendationsS
               </div>
               <div>
                 <h3 className="font-bold text-xs text-zinc-900 dark:text-zinc-100">{rec.name}</h3>
-                <p className="text-[10px] font-mono text-zinc-400">{rec.role}</p>
+                <p className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400">{rec.role}</p>
               </div>
             </div>
           </div>

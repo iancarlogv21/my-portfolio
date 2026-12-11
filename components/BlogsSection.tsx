@@ -50,7 +50,7 @@ export default function BlogSection({ onOpenModal }: BlogSectionProps) {
             </div>
             
             {/* Fixed-width monospaced date container ensuring perfect vertical alignment */}
-            <div className="text-xs font-mono text-zinc-400 dark:text-zinc-500 text-right shrink-0 pt-0.5 w-20">
+            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-500 text-right shrink-0 pt-0.5 w-20">
               {post.date}
             </div>
           </div>

@@ -45,7 +45,7 @@ export default function BlogsModal({
           
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-6">
             <div>
-              <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">Archive</span>
+              <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider dark:text-zinc-400">Archive</span>
               <h1 className="font-mono text-xl font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
                 {selectedPost ? selectedPost.title : "01 — blog & write-ups"}
               </h1>
@@ -62,7 +62,7 @@ export default function BlogsModal({
                       playSound('click');
                       setIsGrid(false);
                     }}
-                    className={`p-1.5 rounded-md transition cursor-pointer ${!isGrid ? "bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100" : "text-zinc-400 hover:text-zinc-700"}`}
+                    className={`p-1.5 rounded-md transition cursor-pointer ${!isGrid ? "bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100" : "text-zinc-500 hover:text-zinc-700"}`}
                     title="List View"
                   >
                     <LayoutList className="h-4 w-4" />
@@ -72,7 +72,7 @@ export default function BlogsModal({
                       playSound('click');
                       setIsGrid(true);
                     }}
-                    className={`p-1.5 rounded-md transition cursor-pointer ${isGrid ? "bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100" : "text-zinc-400 hover:text-zinc-700"}`}
+                    className={`p-1.5 rounded-md transition cursor-pointer ${isGrid ? "bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100" : "text-zinc-500 hover:text-zinc-700"}`}
                     title="Grid View"
                   >
                     <LayoutGrid className="h-4 w-4" />
@@ -120,7 +120,7 @@ export default function BlogsModal({
                     <img src={post.image} alt={post.title} className="w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 transition duration-500" />
                   </div>
                   <div className="space-y-2 flex-1">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
                       <span>{post.date}</span>
                       <span>Read · {post.readTime}</span>
                     </div>

@@ -329,7 +329,7 @@ export function PresenceMap({
             >
               <p className="text-[13px] font-semibold text-zinc-900 dark:text-zinc-100">
                 {hovered.name}
-                {hovered.mine && <span className="ml-1.5 font-mono text-[10px] font-normal text-zinc-400">you&apos;re here</span>}
+                {hovered.mine && <span className="ml-1.5 font-mono text-[10px] font-normal text-zinc-500 dark:text-zinc-400">you&apos;re here</span>}
               </p>
               <p className="font-mono text-[10px] text-zinc-500">{describe(hovered)}</p>
             </motion.div>
@@ -340,7 +340,7 @@ export function PresenceMap({
       {/* Side notes */}
       <div className="w-[min(100%,260px)] space-y-5">
         <div>
-          <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">
+          <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-zinc-500 opacity-60" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-zinc-900 dark:bg-zinc-100" />
@@ -371,9 +371,9 @@ export function PresenceMap({
                 />
                 <span className="min-w-0 flex-1 truncate text-[13px] text-zinc-800 dark:text-zinc-200">
                   {s.name}
-                  {s.mine && <span className="ml-1.5 font-mono text-[10px] text-zinc-400">you</span>}
+                  {s.mine && <span className="ml-1.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">you</span>}
                 </span>
-                <span className="font-mono text-[10px] text-zinc-400">{s.online || s.recent}</span>
+                <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">{s.online || s.recent}</span>
               </li>
             ))}
           </ul>
@@ -381,7 +381,7 @@ export function PresenceMap({
 
         {abroad.length > 0 && (
           <div className="border-t border-zinc-200 pt-4 dark:border-zinc-800">
-            <p className="mb-2 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">
+            <p className="mb-2 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
               <Globe2 className="h-3 w-3" /> From abroad
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -397,14 +397,14 @@ export function PresenceMap({
                     }`}
                   />
                   {a.name}
-                  <span className="font-mono text-[10px] text-zinc-400">{a.online || a.recent}</span>
+                  <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">{a.online || a.recent}</span>
                 </span>
               ))}
             </div>
           </div>
         )}
 
-        <div className="flex items-center gap-4 font-mono text-[10px] text-zinc-400">
+        <div className="flex items-center gap-4 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
           <span className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-zinc-900 dark:bg-zinc-100" /> online now
           </span>
@@ -448,15 +448,15 @@ export function PresenceChips({
             }`}
           />
           {s.name}
-          {s.mine && <span className="font-mono text-[9px] text-zinc-400">you</span>}
-          {!s.mine && <span className="font-mono text-[9px] text-zinc-400">{s.online || s.recent}</span>}
+          {s.mine && <span className="font-mono text-[9px] text-zinc-500 dark:text-zinc-400">you</span>}
+          {!s.mine && <span className="font-mono text-[9px] text-zinc-500 dark:text-zinc-400">{s.online || s.recent}</span>}
         </span>
       ))}
       {abroad.map((a) => (
         <span key={a.code} title={`${a.name}: ${describe(a)}`} className={`${chip} border-dashed border-zinc-300 text-zinc-600 dark:border-zinc-700 dark:text-zinc-400`}>
           <Globe2 className="h-3 w-3" />
           {a.name}
-          <span className="font-mono text-[9px] text-zinc-400">{a.online || a.recent}</span>
+          <span className="font-mono text-[9px] text-zinc-500 dark:text-zinc-400">{a.online || a.recent}</span>
         </span>
       ))}
     </div>

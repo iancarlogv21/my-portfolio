@@ -66,7 +66,7 @@ export default function OwnerSignIn({ signedIn }: { signedIn: boolean }) {
         >
           <Link
             href="/"
-            className="mb-6 inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-400 transition-colors hover:text-zinc-900"
+            className="mb-6 inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             ianventura.com
@@ -162,7 +162,7 @@ export default function OwnerSignIn({ signedIn }: { signedIn: boolean }) {
                         type="button"
                         onClick={() => setShow((v) => !v)}
                         aria-label={show ? "Hide key" : "Show key"}
-                        className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-zinc-400 transition-colors hover:text-zinc-900"
+                        className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400"
                       >
                         {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </button>
@@ -203,7 +203,7 @@ export default function OwnerSignIn({ signedIn }: { signedIn: boolean }) {
             </AnimatePresence>
           </div>
 
-          <p className="mt-5 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+          <p className="mt-5 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
             Only for the site owner
           </p>
         </motion.div>

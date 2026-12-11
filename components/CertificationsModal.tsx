@@ -40,7 +40,7 @@ export default function CertificationsModal({
         <div className="max-w-5xl mx-auto space-y-10">
 
           <div className="space-y-1">
-            <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">
+            <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider dark:text-zinc-400">
               Archive · {totalCerts} credentials
             </span>
             <h2 className="text-xl font-mono font-bold text-zinc-900 dark:text-zinc-100">All Certifications & Credentials</h2>
@@ -53,9 +53,9 @@ export default function CertificationsModal({
             {certCategories.map((cat) => (
               <div key={cat.name} className="space-y-4">
                 <div className="flex items-center gap-3">
-                  <h3 className="font-mono text-[11px] uppercase tracking-widest text-zinc-400">{cat.name}</h3>
+                  <h3 className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{cat.name}</h3>
                   <span aria-hidden="true" className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
-                  <span className="font-mono text-[10px] text-zinc-400">
+                  <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
                     {String(cat.certs.length).padStart(2, "0")}
                   </span>
                 </div>

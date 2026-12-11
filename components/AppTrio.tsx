@@ -220,7 +220,7 @@ export default function AppTrio({
             </h3>
             <StatusBadge status={current.status} />
             {current.ai && <AiBadge />}
-            <span className="hidden whitespace-nowrap font-mono text-[10px] uppercase tracking-widest text-zinc-400 sm:inline">
+            <span className="hidden whitespace-nowrap font-mono text-[10px] uppercase tracking-widest text-zinc-500 sm:inline dark:text-zinc-400">
               {current.tag}
             </span>
           </motion.div>

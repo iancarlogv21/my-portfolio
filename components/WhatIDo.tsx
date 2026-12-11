@@ -106,7 +106,7 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
       {/* Header (matches the other section headers) */}
       <div className="flex items-center justify-between pb-3">
         <SectionLabel id="what-i-do-title">what i do</SectionLabel>
-        <span className="hidden font-mono text-[10px] uppercase tracking-wider text-zinc-400 sm:block">
+        <span className="hidden font-mono text-[10px] uppercase tracking-wider text-zinc-500 sm:block dark:text-zinc-400">
           tap a row to expand
         </span>
       </div>
@@ -183,7 +183,7 @@ export default function WhatIDo({ onOpenProjects }: WhatIDoProps) {
                     "mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-all duration-300 " +
                     (isOpen
                       ? "rotate-45 border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
-                      : "border-zinc-200 text-zinc-400 group-hover:border-zinc-400 group-hover:text-zinc-900 dark:border-zinc-800 dark:group-hover:border-zinc-600 dark:group-hover:text-zinc-100")
+                      : "border-zinc-200 text-zinc-500 group-hover:border-zinc-400 group-hover:text-zinc-900 dark:border-zinc-800 dark:group-hover:border-zinc-600 dark:group-hover:text-zinc-100 dark:text-zinc-400")
                   }
                 >
                   <Plus className="h-3 w-3" />

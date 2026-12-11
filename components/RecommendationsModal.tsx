@@ -123,7 +123,7 @@ export default function RecommendationsModal({ isOpen, onOpenMobileMenu, onNavig
               transition={{ duration: 0.5, ease }}
               className="mb-10 space-y-2"
             >
-              <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                 Archive · {String(recommendations.length).padStart(2, "0")} endorsements
               </span>
               <h2 className="font-mono text-xl font-bold text-zinc-900 dark:text-zinc-100">recommendations</h2>
@@ -147,7 +147,7 @@ export default function RecommendationsModal({ isOpen, onOpenMobileMenu, onNavig
                 transition={{ duration: 0.6, ease, delay: recommendations.length * 0.08 }}
                 className="group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-2xl border border-dashed border-zinc-300 p-6 transition-colors duration-300 hover:border-solid hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-700 dark:hover:border-zinc-500 dark:hover:bg-zinc-900/60"
               >
-                <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   {String(recommendations.length + 1).padStart(2, "0")} — your turn
                 </span>
                 <span className="space-y-2">

@@ -26,7 +26,7 @@ export default function MobileHeader({
         <h1 className="font-mono font-bold text-base leading-tight text-zinc-900 dark:text-zinc-100 truncate max-w-[240px]">
           Ian Carlo G. Ventura
         </h1>
-        <p className="text-[11px] font-mono text-zinc-400">Full-Stack Developer</p>
+        <p className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">Full-Stack Developer</p>
       </button>
 
       {/* Menu Trigger */}

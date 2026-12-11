@@ -298,7 +298,7 @@ export default function CommunitySidebarWidget() {
               : "text-zinc-600 hover:bg-zinc-100/80 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900/80 dark:hover:text-zinc-100"
           }`}
         >
-          <MessagesSquare aria-hidden="true" className="h-[1.1em] w-[1.1em] text-zinc-400 md:h-3.5 md:w-3.5 transition-transform duration-300 group-hover:-rotate-12" />
+          <MessagesSquare aria-hidden="true" className="h-[1.1em] w-[1.1em] text-zinc-500 md:h-3.5 md:w-3.5 transition-transform duration-300 group-hover:-rotate-12 dark:text-zinc-400" />
           community chat
         </button>
       </div>
@@ -624,7 +624,7 @@ function ChatPanel({
               <header className="flex items-center justify-between gap-3 px-5 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))] md:pt-2">
                 <div className="min-w-0">
                   <h2 className="font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100">community chat</h2>
-                  <p className="mt-0.5 font-mono text-[10px] text-zinc-400">
+                  <p className="mt-0.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
                     {viewers.length || 1} online · {total === null ? "…" : total.toLocaleString()} messages
                   </p>
                 </div>
@@ -654,7 +654,7 @@ function ChatPanel({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="hidden cursor-pointer items-center gap-1.5 font-mono text-[10px] text-zinc-400 transition-colors hover:text-zinc-900 md:flex dark:hover:text-zinc-100"
+                    className="hidden cursor-pointer items-center gap-1.5 font-mono text-[10px] text-zinc-500 transition-colors hover:text-zinc-900 md:flex dark:hover:text-zinc-100 dark:text-zinc-400"
                   >
                     <kbd className="rounded-md border border-zinc-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 shadow-[0_1px_0_rgba(0,0,0,0.06)] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
                       esc
@@ -698,7 +698,7 @@ function ChatPanel({
                         return (
                           <div key={m.id}>
                             {newDay && (
-                              <div className="my-4 flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+                              <div className="my-4 flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                                 <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
                                 {dayLabel(m.created_at)}
                                 <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
@@ -715,7 +715,7 @@ function ChatPanel({
                               </div>
                               <div className={`flex min-w-0 max-w-[80%] flex-col ${mine ? "items-end" : "items-start"}`}>
                                 {startsGroup && (
-                                  <p className={`mb-1 flex flex-wrap items-center gap-x-1.5 font-mono text-[10px] text-zinc-400 ${mine ? "justify-end" : ""}`}>
+                                  <p className={`mb-1 flex flex-wrap items-center gap-x-1.5 font-mono text-[10px] text-zinc-500 ${mine ? "justify-end" : ""} dark:text-zinc-400`}>
                                     {isOwnerSeed(m.avatar_seed) ? (
                                       <span className="font-bold text-zinc-900 dark:text-zinc-100">{m.nickname}</span>
                                     ) : (
@@ -769,7 +769,7 @@ function ChatPanel({
                             />
                           ))}
                         </span>
-                        <span className="truncate font-mono text-[10px] text-zinc-400">
+                        <span className="truncate font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
                           {typingList.length === 1 ? `${typingList[0].nickname} is typing` : `${typingList.length} people are typing`}
                         </span>
                       </motion.div>
@@ -815,7 +815,7 @@ function ChatPanel({
                           type="button"
                           onClick={() => setError(null)}
                           aria-label="Dismiss"
-                          className="-mr-1 ml-auto shrink-0 cursor-pointer rounded-md p-0.5 text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+                          className="-mr-1 ml-auto shrink-0 cursor-pointer rounded-md p-0.5 text-zinc-500 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100 dark:text-zinc-400"
                         >
                           <X className="h-3.5 w-3.5" />
                         </button>
@@ -857,7 +857,7 @@ function ChatPanel({
                     className="min-w-0 flex-1 bg-transparent py-1.5 text-base text-zinc-900 outline-none placeholder:text-zinc-400 md:text-sm dark:text-zinc-100"
                   />
                   {input.length > BODY_MAX - 40 && (
-                    <span className="font-mono text-[10px] text-zinc-400">{BODY_MAX - input.length}</span>
+                    <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">{BODY_MAX - input.length}</span>
                   )}
                   <motion.button
                     type="submit"
@@ -870,7 +870,7 @@ function ChatPanel({
                   </motion.button>
                 </motion.form>
 
-                <div className="mt-2 flex items-center justify-between gap-2 px-1 font-mono text-[10px] text-zinc-400">
+                <div className="mt-2 flex items-center justify-between gap-2 px-1 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
                   {isOwnerSeed(profile.seed) ? (
                     <span className="inline-flex items-center gap-1">
                       as <span className="font-bold text-zinc-900 dark:text-zinc-100">{profile.nickname}</span>

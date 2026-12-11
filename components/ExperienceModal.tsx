@@ -107,7 +107,7 @@ function TimelineEntry({
         >
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                 {experienceTypes[item.type]}
               </span>
               {item.current && <NowBadge />}
@@ -119,7 +119,7 @@ function TimelineEntry({
           </div>
           <ChevronDown
             aria-hidden="true"
-            className={`mt-1 h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+            className={`mt-1 h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-300 ${open ? "rotate-180" : ""} dark:text-zinc-400`}
           />
         </button>
 
@@ -216,7 +216,7 @@ function ExperienceContent() {
         {/* Header */}
         <div className="space-y-4">
           <div className="space-y-1">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Archive</span>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Archive</span>
             <h1 className="font-mono text-xl font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
               03 — experience &amp; timeline
             </h1>
@@ -236,7 +236,7 @@ function ExperienceContent() {
                 className="rounded-xl border border-zinc-200 bg-white px-3 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/60"
               >
                 <p className="font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100">{s.value}</p>
-                <p className="font-mono text-[9px] uppercase tracking-widest text-zinc-400">{s.label}</p>
+                <p className="font-mono text-[9px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{s.label}</p>
               </div>
             ))}
           </div>

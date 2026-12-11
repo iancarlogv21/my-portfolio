@@ -14,7 +14,7 @@ export default function SectionLabel({
   return (
     <h2
       id={id}
-      className="font-mono text-xs lowercase tracking-wider text-zinc-400 sm:text-sm"
+      className="font-mono text-xs lowercase tracking-wider text-zinc-500 sm:text-sm dark:text-zinc-400"
     >
       <span aria-hidden="true" className="text-zinc-300 dark:text-zinc-700">
         {"//"}

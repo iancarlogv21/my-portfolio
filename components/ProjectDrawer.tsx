@@ -120,18 +120,18 @@ export default function ProjectDrawer({
                     type="button"
                     onClick={() => go(-1)}
                     aria-label="Previous project"
-                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                    className="relative after:absolute after:-inset-1.5 after:content-[''] flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
-                  <span className="min-w-[3.5rem] text-center font-mono text-[11px] tabular-nums text-zinc-400">
+                  <span className="min-w-[3.5rem] text-center font-mono text-[11px] tabular-nums text-zinc-500 dark:text-zinc-400">
                     {String((index ?? 0) + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
                   </span>
                   <button
                     type="button"
                     onClick={() => go(1)}
                     aria-label="Next project"
-                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                    className="relative after:absolute after:-inset-1.5 after:content-[''] flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -140,7 +140,7 @@ export default function ProjectDrawer({
                   type="button"
                   onClick={onClose}
                   aria-label="Close project details"
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                  className="relative after:absolute after:-inset-1.5 after:content-[''] flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -174,7 +174,7 @@ export default function ProjectDrawer({
                       <div className="flex flex-wrap items-center gap-2">
                         <StatusBadge status={project.status} />
                         {project.ai && <AiBadge />}
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                           {project.tag}
                         </span>
                       </div>
@@ -186,11 +186,11 @@ export default function ProjectDrawer({
 
                     {project.highlights && project.highlights.length > 0 && (
                       <div className="space-y-2">
-                        <h3 className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">Highlights</h3>
+                        <h3 className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Highlights</h3>
                         <ul className="space-y-1.5">
                           {project.highlights.map((h) => (
                             <li key={h} className="flex gap-2.5 text-[13px] leading-relaxed text-zinc-700 dark:text-zinc-300">
-                              <Check aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-400" />
+                              <Check aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
                               {h}
                             </li>
                           ))}
@@ -201,10 +201,10 @@ export default function ProjectDrawer({
                     {project.installSteps && project.installSteps.length > 0 && (
                       <div className="space-y-2">
                         <div className="flex items-baseline justify-between gap-3">
-                          <h3 className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+                          <h3 className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                             Add to home screen
                           </h3>
-                          <span className="font-mono text-[10px] text-zinc-400">No app store needed</span>
+                          <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">No app store needed</span>
                         </div>
                         <div className="grid gap-2 sm:grid-cols-2">
                           {project.installSteps.map((item) => (
@@ -213,9 +213,9 @@ export default function ProjectDrawer({
                               className="rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900"
                             >
                               <p className="flex items-center gap-1.5 text-[13px] font-semibold text-zinc-900 dark:text-zinc-100">
-                                <Smartphone aria-hidden="true" className="h-3.5 w-3.5 text-zinc-400" />
+                                <Smartphone aria-hidden="true" className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
                                 {item.device}
-                                <span className="font-mono text-[10px] font-normal uppercase tracking-wider text-zinc-400">
+                                <span className="font-mono text-[10px] font-normal uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                                   {item.browser}
                                 </span>
                               </p>
@@ -248,7 +248,7 @@ export default function ProjectDrawer({
                             key={label}
                             className="rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900"
                           >
-                            <dt className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">{label}</dt>
+                            <dt className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{label}</dt>
                             <dd className="mt-1 text-[13px] leading-relaxed text-zinc-700 dark:text-zinc-300">{text}</dd>
                           </div>
                         ))}
@@ -256,7 +256,7 @@ export default function ProjectDrawer({
                     )}
 
                     <div className="space-y-2">
-                      <h3 className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">Built with</h3>
+                      <h3 className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Built with</h3>
                       <div className="flex flex-wrap gap-2">
                         {project.stack.map((name) => (
                           <span

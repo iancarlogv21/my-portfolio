@@ -20,7 +20,7 @@ export default function MomentsSection({ compact = false }: { compact?: boolean 
       <div className={compact ? "" : "space-y-6"}>
         <div className={`flex items-center justify-between ${compact ? "hidden" : ""}`}>
           <SectionLabel>personal &amp; moments</SectionLabel>
-          <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
             {String(moments.length).padStart(2, "0")} photos
           </span>
         </div>

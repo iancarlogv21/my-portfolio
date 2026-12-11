@@ -200,7 +200,7 @@ export default function GithubSection() {
           href={`https://github.com/${USERNAME}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400 transition-colors hover:text-zinc-900 sm:text-[11px] dark:hover:text-zinc-100"
+          className="group inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-zinc-500 transition-colors hover:text-zinc-900 sm:text-[11px] dark:hover:text-zinc-100 dark:text-zinc-400"
         >
           @{USERNAME}
           <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -219,7 +219,7 @@ export default function GithubSection() {
             ) : (
               <div className="h-9 w-24 animate-pulse rounded-lg bg-zinc-100 dark:bg-zinc-800" />
             )}
-            <p className="mt-1.5 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">contributions this year</p>
+            <p className="mt-1.5 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">contributions this year</p>
           </div>
           {spark && (
             <svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true" className="hidden h-10 min-w-0 flex-1 self-center sm:block">
@@ -259,7 +259,7 @@ export default function GithubSection() {
                   href={`https://github.com/${USERNAME}?tab=achievements`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+                  className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider text-zinc-500 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100 dark:text-zinc-400"
                 >
                   <Award aria-hidden="true" className="h-3 w-3" />
                   Badges
@@ -322,7 +322,7 @@ export default function GithubSection() {
                   transition={{ delay: 0.15 + i * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                   className="min-w-0 rounded-xl bg-white/80 px-3 py-2.5 ring-1 ring-zinc-200/70 transition-shadow duration-300 hover:shadow-sm sm:px-3.5 dark:bg-zinc-900/60 dark:ring-zinc-800"
                 >
-                  <dt className="flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider text-zinc-400">
+                  <dt className="flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                     <Icon aria-hidden="true" className="h-3 w-3" />
                     <span className="truncate">{t.label}</span>
                   </dt>
@@ -343,7 +343,7 @@ export default function GithubSection() {
         {/* Heatmap: takes whatever height is left, so the card always fills its tile */}
         <div className="flex flex-1 flex-col justify-center border-t border-zinc-100 px-5 py-4 dark:border-zinc-800">
           {error ? (
-            <p className="py-10 text-center font-mono text-xs text-zinc-400">
+            <p className="py-10 text-center font-mono text-xs text-zinc-500 dark:text-zinc-400">
               Couldn&apos;t load contributions right now.{" "}
               <a href={`https://github.com/${USERNAME}`} target="_blank" rel="noopener noreferrer" className="underline">
                 View on GitHub ↗
@@ -371,7 +371,7 @@ export default function GithubSection() {
                     <span
                       key={m.col}
                       style={{ gridRow: 1, gridColumn: `${m.col + 2} / span 4` }}
-                      className="pb-1 font-mono text-[10px] text-zinc-400"
+                      className="pb-1 font-mono text-[10px] text-zinc-500 dark:text-zinc-400"
                     >
                       {m.text}
                     </span>
@@ -382,7 +382,7 @@ export default function GithubSection() {
                     <span
                       key={d}
                       style={{ gridRow: i + 2, gridColumn: 1 }}
-                      className="sticky left-0 z-10 flex items-center bg-white pr-1 font-mono text-[9px] text-zinc-400 dark:bg-[#121214]"
+                      className="sticky left-0 z-10 flex items-center bg-white pr-1 font-mono text-[9px] text-zinc-500 dark:bg-[#121214] dark:text-zinc-400"
                     >
                       {i % 2 === 1 ? d : ""}
                     </span>
@@ -407,7 +407,7 @@ export default function GithubSection() {
                     "Hover or tap a day to see its contributions"
                   )}
                 </p>
-                <div className="flex items-center gap-1.5 font-mono text-[10px] text-zinc-400">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
                   Less
                   {levelClass.map((c, i) => (
                     <span key={i} className={`h-[10px] w-[10px] rounded-[3px] ${c}`} />

@@ -59,10 +59,10 @@ export default function ExperienceSection({ onOpenModal }: ExperienceSectionProp
                   </span>
                 </span>
 
-                <span className="shrink-0 font-mono text-xs text-zinc-400">{item.year}</span>
+                <span className="shrink-0 font-mono text-xs text-zinc-500 dark:text-zinc-400">{item.year}</span>
                 <ArrowRight
                   aria-hidden="true"
-                  className="hidden h-3.5 w-3.5 shrink-0 -translate-x-1 text-zinc-400 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100 sm:block"
+                  className="hidden h-3.5 w-3.5 shrink-0 -translate-x-1 text-zinc-500 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100 sm:block dark:text-zinc-400"
                 />
               </button>
             </li>
