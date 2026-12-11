@@ -27,7 +27,7 @@ const links = [
     label: "linkedin",
     href: "https://www.linkedin.com/in/iancarloventura/",
   },
-  { label: "email", href: "https://mail.google.com/mail/?view=cm&fs=1&to=iancarlogv21@gmail.com" },
+  { label: "instagram", href: "https://www.instagram.com/ianarchivesss/" },
 ];
 
 const buildingWords = [
