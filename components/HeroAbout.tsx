@@ -295,7 +295,7 @@ export default function HeroAbout() {
             variants={rise}
             className="text-pretty text-[14px] leading-[2] text-zinc-600 max-[370px]:text-[13px] sm:text-[15px] sm:leading-[2.1] dark:text-zinc-400"
           >
-            Lately I&apos;ve been building with AI <AiStack />, adding smart features to
+            Lately I&apos;ve been building AI-powered features with <AiStack /> for
             apps people actually use. Currently working on{" "}
             <Pill icon={<Rocket className="h-3.5 w-3.5" />}>
               <RotatingWord />
