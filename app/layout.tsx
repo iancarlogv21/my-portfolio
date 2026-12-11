@@ -103,12 +103,15 @@ export const metadata: Metadata = {
     // Same photo in every size, so Chrome, Edge, Brave, Safari and Google all show the same icon.
     // Sizes are multiples of 48 (what Google asks for). New file names make browsers drop the old icon.
     icon: [
-      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      // Not /favicon.ico: some browsers kept an old icon saved under that name (it showed
+      // the Brewio cup on refresh), so the tab icon uses a name no browser has saved yet.
+      // public/favicon.ico stays for tools that ask for it directly.
+      { url: "/icon-ian.ico", sizes: "16x16 32x32 48x48" },
       { url: "/icon-ian-48.png", sizes: "48x48", type: "image/png" },
       { url: "/icon-ian-96.png", sizes: "96x96", type: "image/png" },
       { url: "/icon-ian-192.png", sizes: "192x192", type: "image/png" },
     ],
-    shortcut: "/favicon.ico",
+    shortcut: "/icon-ian.ico",
     apple: { url: "/apple-icon-ian.png", sizes: "180x180", type: "image/png" },
   },
 };

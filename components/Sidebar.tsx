@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { playSound } from "@/utils/sound";
+import { playSound, playSoundToggle } from "@/utils/sound";
 import CommunityChat from "./CommunityChat";
 
 export type ThemeMode = "system" | "light" | "dark";
@@ -132,9 +132,7 @@ export default function Sidebar({
     try {
       localStorage.setItem('portfolio_muted', String(nextMuted));
     } catch {}
-    if (!nextMuted) {
-      playSound('switch');
-    }
+    playSoundToggle(!nextMuted);
   };
 
   // One list: every item opens its own page (the home page is the name/logo at the top)
@@ -281,6 +279,7 @@ export default function Sidebar({
           {/* Circular Mute/Unmute Button */}
           <button
             onClick={handleToggleMute}
+            data-sound-silent
             className="w-10 h-10 md:w-9 md:h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 active:scale-95 transition-all duration-200 ease-out cursor-pointer"
             title={mounted && isMuted ? "Unmute Sounds" : "Mute Sounds"}
           >

@@ -27,7 +27,7 @@ const TechStackModal = dynamic(() => import("@/components/TechStackModal"), { ss
 const AskAI = dynamic(() => import("@/components/AskAI"), { ssr: false });
 
 
-import { playSound, preloadSounds } from "@/utils/sound";
+import { playHover, playPress, playRelease, playSound, preloadSounds } from "@/utils/sound";
 import MomentsSection from "@/components/MomentsSection";
 import { FeaturedCert } from "@/components/CertCards";
 import { totalCerts } from "@/data/certifications";
@@ -166,8 +166,9 @@ export default function PortfolioPage({ initialSection }: { initialSection?: Pan
     };
   }, []);
 
-  // Click sound for interactive elements. Mouse: plays on press (feels instant).
-  // Touch/keyboard: plays on click, so scrolling with a finger stays silent.
+  // Click sounds for interactive elements. Mouse: "press" on the way down and "release"
+  // on the way up, like a real button. Touch/keyboard: both together on click, so
+  // scrolling with a finger stays silent.
   useEffect(() => {
     preloadSounds();
 
@@ -175,25 +176,50 @@ export default function PortfolioPage({ initialSection }: { initialSection?: Pan
     const isClickable = (target: EventTarget | null) => {
       const node = target as Node | null;
       const element = node?.nodeType === 3 ? node.parentElement : (node as Element | null);
+      // The sound on/off button plays its own chime
+      if (element?.closest?.("[data-sound-silent]")) return false;
       return Boolean(element?.closest?.(CLICKABLE));
     };
 
     let lastMousePress = 0;
+    let pressed = false;
     const onPointerDown = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" || e.button !== 0 || !isClickable(e.target)) return;
       lastMousePress = Date.now();
-      playSound("click");
+      pressed = true;
+      playPress();
+    };
+    const onPointerUp = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || !pressed) return;
+      pressed = false;
+      playRelease();
     };
     const onClick = (e: MouseEvent) => {
       if (Date.now() - lastMousePress < 800) return; // already played on press
       if (isClickable(e.target)) playSound("click");
     };
 
+    // Hover tick: once per button or link as the mouse enters it (never on phones)
+    const HOVERABLE = 'button:not(:disabled), a[href], [role="button"], [role="tab"], summary';
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const onPointerOver = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || !finePointer.matches) return;
+      const el = (e.target as Element | null)?.closest?.(HOVERABLE);
+      if (!el || el.closest("[data-sound-silent]")) return;
+      const from = e.relatedTarget as Node | null;
+      if (from && el.contains(from)) return; // moving inside the same button
+      playHover();
+    };
+
     document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("pointerup", onPointerUp);
     document.addEventListener("click", onClick);
+    document.addEventListener("pointerover", onPointerOver);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("pointerup", onPointerUp);
       document.removeEventListener("click", onClick);
+      document.removeEventListener("pointerover", onPointerOver);
     };
   }, []);
 
