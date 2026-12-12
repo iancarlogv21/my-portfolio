@@ -20,14 +20,39 @@ export default function CertificationsModal({
   onOpenMobileMenu,
   onNavigate
 }: CertificationsModalProps) {
-  // While the list scrolls, cards ignore the mouse: otherwise every card passing under the
-  // pointer starts its hover effects mid-scroll, which is what made scrolling stutter.
+  // While the list scrolls under a mouse, cards ignore the pointer: otherwise every card passing
+  // under it starts (and reverses) its hover effects mid-scroll, which made scrolling stutter.
+  // Hover comes back when the mouse really moves, or once scrolling has been still for a moment.
+  // Mouse only: on touch screens nothing changes, so a tap always reaches the card.
   const scrollEnd = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const finePointer = useRef<boolean | null>(null);
+  const resume = (el: HTMLElement) => {
+    if (scrollEnd.current) clearTimeout(scrollEnd.current);
+    scrollEnd.current = null;
+    if (el.dataset.scrolling) delete el.dataset.scrolling;
+  };
   const onScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    finePointer.current ??= window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!finePointer.current) return;
     const el = e.currentTarget;
     if (!el.dataset.scrolling) el.dataset.scrolling = "true";
     if (scrollEnd.current) clearTimeout(scrollEnd.current);
-    scrollEnd.current = setTimeout(() => delete el.dataset.scrolling, 150);
+    scrollEnd.current = setTimeout(() => resume(el), 600);
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.currentTarget.dataset.scrolling && (e.movementX || e.movementY)) resume(e.currentTarget);
+  };
+  // A click that lands while cards ignore the pointer still opens the card under it
+  const missed = useRef(false);
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    missed.current = !!e.currentTarget.dataset.scrolling;
+    resume(e.currentTarget);
+  };
+  const onClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!missed.current) return;
+    missed.current = false;
+    const link = document.elementFromPoint(e.clientX, e.clientY)?.closest("a");
+    if (link && e.currentTarget.contains(link)) link.click();
   };
 
   if (!isOpen) return null;
@@ -47,7 +72,7 @@ export default function CertificationsModal({
       )}
 
       {/* Scrollable Content Body with Natural Scrolling Title */}
-      <div onScroll={onScroll} className="flex-1 overflow-y-auto p-6 md:p-12 pb-24 data-scrolling:[&_a.group]:pointer-events-none">
+      <div onScroll={onScroll} onPointerMove={onPointerMove} onPointerDown={onPointerDown} onClick={onClick} className="flex-1 overflow-y-auto p-6 md:p-12 pb-24 data-scrolling:[&_a.group]:pointer-events-none">
         <div className="max-w-5xl mx-auto space-y-10">
 
           <div className="space-y-1">
@@ -59,8 +84,6 @@ export default function CertificationsModal({
 
           <CertTimeline />
 
-          <FeaturedCert />
-
           {/* Categories */}
           <div className="@container space-y-10">
             {certCategories.map((cat) => (
@@ -69,12 +92,13 @@ export default function CertificationsModal({
                   <h3 className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{cat.name}</h3>
                   <span aria-hidden="true" className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
                   <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
-                    {String(cat.certs.length).padStart(2, "0")}
+                    {String(cat.certs.length + (cat.featured ? 1 : 0)).padStart(2, "0")}
                   </span>
                 </div>
+                {cat.featured && <FeaturedCert />}
                 <div className="grid gap-4 @2xl:grid-cols-2">
-                  {cat.certs.map((cert, i) => (
-                    <CertCard key={cert.id} cert={cert} index={i} />
+                  {cat.certs.map((cert) => (
+                    <CertCard key={cert.id} cert={cert} />
                   ))}
                 </div>
               </div>

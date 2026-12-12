@@ -48,6 +48,12 @@ function schedule() {
   if (!frame) frame = requestAnimationFrame(pick);
 }
 
+function onScroll(e: Event) {
+  const t = e.target;
+  if (t === document || t === document.documentElement || !(t instanceof Node)) return schedule();
+  for (const el of groups.keys()) if (t.contains(el)) return schedule();
+}
+
 let observer: IntersectionObserver | null = null;
 function getObserver() {
   if (!observer) {
@@ -58,8 +64,9 @@ function getObserver() {
       },
       { threshold: [0, 0.35] }
     );
-    // Any scroll container (the project pages scroll inside a panel)
-    window.addEventListener("scroll", schedule, { capture: true, passive: true });
+    // Any scroll container (the project pages scroll inside a panel), but only one that holds a
+    // preview: scrolling a page without previews (e.g. Certifications) must not re-measure them
+    window.addEventListener("scroll", onScroll, { capture: true, passive: true });
     window.addEventListener("resize", schedule, { passive: true });
     // Pages and panels opening or closing change what is on top
     setInterval(schedule, 1500);

@@ -386,16 +386,17 @@ export default function PortfolioPage({ initialSection }: { initialSection?: Pan
           bg-layer: its own GPU layer, painted once, so scrolling never repaints it (app/globals.css). */}
       {/* While the Projects page covers everything, the home page behind it isn't rendered at all
           (content-visibility: hidden keeps its scroll spot but skips its paint and animations) */}
-      <div aria-hidden="true" className={`bg-layer pointer-events-none fixed inset-0 z-0 md:left-64 ${isAllProjectsOpen ? "[content-visibility:hidden]" : ""}`}>
+      <div aria-hidden="true" className={`bg-layer pointer-events-none fixed inset-0 z-0 md:left-64 ${isAnyModalOpen ? "[content-visibility:hidden]" : ""}`}>
         <div className="bg-detail absolute inset-0" />
         <Spotlight />
         <div className="bg-grain absolute inset-0" />
         <div className="bg-glow absolute -top-56 left-1/2 h-[34rem] w-[64rem] -translate-x-1/2" />
       </div>
 
-      {/* Main Content Area. Under a full-screen page it is hidden and its looping animations pause,
-          so they don't keep redrawing (and slowing the scroll) behind a page that covers them. */}
-      <div className={`relative z-10 flex-1 flex justify-center overflow-x-clip w-full ${isAllProjectsOpen ? "[content-visibility:hidden]" : isAnyModalOpen ? "home-covered" : ""}`}>
+      {/* Main Content Area. Under a full-screen page the browser skips it entirely (no style, layout,
+          paint or animations), so it can't slow the page on top. It keeps its last size, so the
+          home page's scroll position is still there when the page on top closes. */}
+      <div className={`home-content relative z-10 flex-1 flex justify-center overflow-x-clip w-full ${isAnyModalOpen ? "home-covered" : ""}`}>
         <main className="w-full max-w-[1320px] space-y-10 px-4 py-8 md:space-y-12 md:px-8 md:py-12 xl:px-12">
           {/* Hero */}
           <div id="about" className="mx-auto max-w-5xl">

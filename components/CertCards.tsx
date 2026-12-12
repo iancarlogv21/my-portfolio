@@ -276,7 +276,7 @@ function GoogleArt() {
 }
 
 /** The issuer's mark, in a shape that suits each one. Stamps in when it scrolls into view. */
-function Emblem({ cert, delay }: { cert: Certification; delay: number }) {
+function Emblem({ cert }: { cert: Certification }) {
   const shape =
     cert.logo === "cisco"
       ? "rounded-2xl p-3"
@@ -284,13 +284,10 @@ function Emblem({ cert, delay }: { cert: Certification; delay: number }) {
         ? "rounded-[4px] p-2.5 shadow-[5px_5px_0_0] shadow-zinc-200 dark:shadow-zinc-800"
         : "rounded-full p-3.5";
   return (
-    <motion.div
+    // The stamp is a CSS scroll-driven animation (.cert-stamp): it runs off the main thread, so it can't stutter the scroll
+    <div
       aria-hidden="true"
-      initial={{ scale: 1.3, rotate: -10, opacity: 0 }}
-      whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
-      viewport={{ once: true, amount: 0.6 }}
-      transition={{ type: "spring", stiffness: 260, damping: 16, delay: delay + 0.25 }}
-      className="relative mr-2 mt-1 h-16 w-16 shrink-0 sm:mr-4 sm:h-[72px] sm:w-[72px]"
+      className="cert-stamp relative mr-2 mt-1 h-16 w-16 shrink-0 sm:mr-4 sm:h-[72px] sm:w-[72px]"
     >
       {cert.logo === "cisco" && (
         // Signal ripples that spread out from the logo on hover
@@ -312,24 +309,18 @@ function Emblem({ cert, delay }: { cert: Certification; delay: number }) {
       </div>
       {cert.logo === "cisco" && (
         // JS Institute, the course partner: a little JS tag that pops in after the stamp and tilts on hover
-        <motion.span
-          initial={{ scale: 0, rotate: -30 }}
-          whileInView={{ scale: 1, rotate: -8 }}
-          viewport={{ once: true }}
-          transition={{ type: "spring", stiffness: 380, damping: 14, delay: delay + 0.6 }}
-          className="absolute -bottom-2 -right-2.5 flex h-6 w-6 items-center justify-center rounded-md bg-[#F7DF1E] font-mono text-[10px] font-bold text-zinc-900 shadow-sm ring-2 ring-white transition-[rotate] duration-300 group-hover:rotate-6 dark:ring-zinc-900"
-        >
+        <span className="cert-pop absolute -bottom-2 -right-2.5 flex h-6 w-6 -rotate-8 items-center justify-center rounded-md bg-[#F7DF1E] font-mono text-[10px] font-bold text-zinc-900 shadow-sm ring-2 ring-white transition-[rotate] duration-300 group-hover:rotate-6 dark:ring-zinc-900">
           JS
-        </motion.span>
+        </span>
       )}
-    </motion.div>
+    </div>
   );
 }
 
 /** A small diploma for every other certificate, in the same family as the CS50 card (double frame, corner marks,
  *  a stamped emblem, a gentle tilt and a light sheen), with a background drawn from each issuer's own look.
  *  Clicking opens the certificate PDF (or the online credential when there is no PDF). */
-export function CertCard({ cert, index = 0 }: { cert: Certification; index?: number }) {
+export function CertCard({ cert }: { cert: Certification }) {
   const reduce = useReducedMotion();
   const tiltX = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
   const tiltY = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
@@ -343,7 +334,6 @@ export function CertCard({ cert, index = 0 }: { cert: Certification; index?: num
     tiltX.set(0);
     tiltY.set(0);
   };
-  const delay = (index % 3) * 0.08;
 
   return (
     <motion.a
@@ -352,14 +342,10 @@ export function CertCard({ cert, index = 0 }: { cert: Certification; index?: num
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${cert.title}, ${cert.issuer}, ${cert.issued}. Verify certificate`}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       style={{ rotateX: tiltX, rotateY: tiltY, transformPerspective: 900 }}
-      className="group relative flex min-h-59 flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 contain-[paint] sm:min-h-55 text-zinc-900 shadow-sm transition-[border-color,box-shadow] duration-300 ease-out hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:shadow-black/30"
+      className="cert-rise group relative flex min-h-59 flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 contain-[paint] sm:min-h-55 text-zinc-900 shadow-sm transition-[border-color,box-shadow] duration-300 ease-out hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:shadow-black/30"
     >
       {/* Background drawn from the issuer's own look */}
       {cert.logo === "cisco" ? <CiscoArt /> : cert.logo === "google" ? <GoogleArt /> : <IbmArt />}
@@ -397,7 +383,7 @@ export function CertCard({ cert, index = 0 }: { cert: Certification; index?: num
           <h4 className="font-serif text-[19px] italic leading-snug sm:text-xl">{cert.title}</h4>
           <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">{cert.issuer}</p>
         </div>
-        <Emblem cert={cert} delay={delay} />
+        <Emblem cert={cert} />
       </div>
 
       <div className="relative mt-auto flex items-center justify-between gap-3 pt-6">

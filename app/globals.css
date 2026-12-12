@@ -192,15 +192,78 @@ aside {
   }
 }
 
-/* Home content under a full-screen page: not drawn, and its loops stop ticking */
-.home-covered {
-  visibility: hidden;
+/* Home content under a full-screen page: skipped entirely by the browser (style, layout, paint,
+   animations). "auto" keeps the size it had when last shown, so the page height (and the scroll
+   position) stays the same while it is skipped. */
+.home-content {
+  contain-intrinsic-size: auto none;
 }
 
-.home-covered *,
-.home-covered *::before,
-.home-covered *::after {
-  animation-play-state: paused !important;
+.home-covered {
+  content-visibility: hidden;
+}
+
+/* Certificate cards appear as they scroll into view. Scroll-driven CSS animations of opacity,
+   translate, scale and rotate run on the compositor, so they cost the main thread nothing while
+   scrolling. Browsers without scroll timelines simply show the cards. */
+@keyframes cert-rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+/* The issuer emblem stamps down with a little overshoot */
+@keyframes cert-stamp {
+  0% {
+    opacity: 0;
+    scale: 1.3;
+    rotate: -10deg;
+  }
+  70% {
+    opacity: 1;
+    scale: 0.96;
+    rotate: 1deg;
+  }
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+@keyframes cert-pop {
+  0%,
+  40% {
+    scale: 0;
+  }
+  80% {
+    scale: 1.15;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cert-rise {
+      animation: cert-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    .cert-stamp {
+      animation: cert-stamp linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 35%;
+    }
+
+    .cert-pop {
+      animation: cert-pop linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 40%;
+    }
+  }
 }
 
 /* A certificate card picked from the timeline: a ring that fades out once */

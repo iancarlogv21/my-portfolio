@@ -125,8 +125,9 @@ const dataFundamentals: Certification = {
 export const highlightedCerts: Certification[] = [jsEssentials, cloud, genAI];
 
 /** Grouped list for the "all certifications" view. */
-export const certCategories: { name: string; certs: Certification[] }[] = [
-  { name: "Programming & IT", certs: [jsEssentials, itFundamentals] },
+/** `featured`: the category also holds the large CS50 card (counted, shown above its grid). */
+export const certCategories: { name: string; certs: Certification[]; featured?: boolean }[] = [
+  { name: "Programming & IT", certs: [jsEssentials, itFundamentals], featured: true },
   { name: "Cloud & Security", certs: [cloud, cybersecurity] },
   { name: "Data, Analytics & AI", certs: [genAI, googleAnalytics, dataFundamentals] },
 ];
