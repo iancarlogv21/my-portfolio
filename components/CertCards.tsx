@@ -208,11 +208,16 @@ export function FeaturedCert({ home = false }: { home?: boolean }) {
 /** One certificate as a plain, light card: the issuer's logo, the title, issuer and date, and
  *  "Verify". No decoration or animation, so a long list scrolls smoothly on any device.
  *  Clicking opens the certificate PDF (or the online credential when there is no PDF). */
-// A thick, curved bracket: tapered at the tips, fullest in the middle.
+// A bracket made of two small leaves, light until the card is hovered.
 function Bracket({ right = false }: { right?: boolean }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 10 16" className={`h-3.5 w-2 fill-zinc-900 dark:fill-zinc-100 ${right ? "-scale-x-100" : ""}`}>
-      <path d="M8.6 1.2c.5-.4 1.1.2.8.7C7.6 4.2 6.2 6 6.2 8s1.4 3.8 3.2 6.1c.3.5-.3 1.1-.8.7C5 12.6 1.2 10.3 1.2 8S5 3.4 8.6 1.2Z" />
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 10 20"
+      className={`h-4 w-2 fill-zinc-300 group-hover:fill-zinc-800 dark:fill-zinc-600 dark:group-hover:fill-zinc-200 ${right ? "-scale-x-100" : ""}`}
+    >
+      <ellipse cx="5.6" cy="5.4" rx="1.7" ry="4.3" transform="rotate(32 5.6 5.4)" />
+      <ellipse cx="5.6" cy="14.6" rx="1.7" ry="4.3" transform="rotate(-32 5.6 14.6)" />
     </svg>
   );
 }
@@ -230,7 +235,7 @@ export function CertCard({ cert, index = 0 }: { cert: Certification; index?: num
       rel="noopener noreferrer"
       aria-label={`${cert.title}, ${cert.issuer}, ${cert.issued}. Verify certificate`}
       style={{ "--tilt": `${TILTS[index % TILTS.length]}deg` } as CSSProperties}
-      className="relative -mx-1 block rounded-2xl bg-white p-1.5 text-zinc-900 shadow-[0_8px_24px_-6px_rgba(0,0,0,0.12),0_2px_6px_-2px_rgba(0,0,0,0.06)] ring-1 ring-zinc-200/70 rotate-[var(--tilt)] transition-[rotate,translate] duration-200 ease-out hover:z-10 hover:-translate-y-1 hover:rotate-0 hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.18),0_4px_10px_-4px_rgba(0,0,0,0.08)] dark:bg-zinc-900 dark:text-zinc-100 dark:shadow-[0_8px_24px_-6px_rgba(0,0,0,0.6)] dark:ring-zinc-800 dark:hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.8)] sm:-mx-1.5"
+      className="group relative -mx-1 block rounded-2xl bg-white p-1.5 text-zinc-900 shadow-[0_8px_24px_-6px_rgba(0,0,0,0.12),0_2px_6px_-2px_rgba(0,0,0,0.06)] ring-1 ring-zinc-200/70 rotate-[var(--tilt)] transition-[rotate,translate] duration-200 ease-out hover:z-10 hover:-translate-y-1 hover:rotate-0 hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.18),0_4px_10px_-4px_rgba(0,0,0,0.08)] dark:bg-zinc-900 dark:text-zinc-100 dark:shadow-[0_8px_24px_-6px_rgba(0,0,0,0.6)] dark:ring-zinc-800 dark:hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.8)] sm:-mx-1.5"
     >
       <span className="flex h-[172px] flex-col items-center rounded-xl border border-zinc-200 bg-gradient-to-b from-white to-zinc-50 px-3 pb-3 pt-4 text-center dark:border-zinc-800 dark:from-zinc-900 dark:to-zinc-950 sm:h-[176px]">
         <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white p-2 shadow-sm ring-1 ring-zinc-200 dark:ring-zinc-700">
@@ -240,7 +245,7 @@ export function CertCard({ cert, index = 0 }: { cert: Certification; index?: num
         <span className="mt-1.5 font-mono text-[9px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 sm:text-[10px]">
           {cert.short}
         </span>
-        <span className="mt-auto flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-300 sm:text-[11px]">
+        <span className="mt-auto flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400 group-hover:font-semibold group-hover:text-zinc-900 dark:text-zinc-500 dark:group-hover:text-zinc-100 sm:text-[11px]">
           <Bracket />
           Verify
           <Bracket right />
