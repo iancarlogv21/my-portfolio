@@ -1,7 +1,7 @@
 // components/CertificationsModal.tsx
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import MobileHeader from "@/components/MobileHeader";
 import { CertCard, FeaturedCert } from "@/components/CertCards";
 import { certCategories, totalCerts } from "@/data/certifications";
@@ -20,6 +20,16 @@ export default function CertificationsModal({
   onOpenMobileMenu,
   onNavigate
 }: CertificationsModalProps) {
+  // While the list scrolls, cards ignore the mouse: otherwise every card passing under the
+  // pointer starts its hover effects mid-scroll, which is what made scrolling stutter.
+  const scrollEnd = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const onScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    if (!el.dataset.scrolling) el.dataset.scrolling = "true";
+    if (scrollEnd.current) clearTimeout(scrollEnd.current);
+    scrollEnd.current = setTimeout(() => delete el.dataset.scrolling, 150);
+  };
+
   if (!isOpen) return null;
 
   return (
@@ -37,7 +47,7 @@ export default function CertificationsModal({
       )}
 
       {/* Scrollable Content Body with Natural Scrolling Title */}
-      <div className="flex-1 overflow-y-auto p-6 md:p-12 pb-24">
+      <div onScroll={onScroll} className="flex-1 overflow-y-auto p-6 md:p-12 pb-24 data-scrolling:[&_a.group]:pointer-events-none">
         <div className="max-w-5xl mx-auto space-y-10">
 
           <div className="space-y-1">
