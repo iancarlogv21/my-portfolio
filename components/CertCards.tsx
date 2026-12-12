@@ -208,6 +208,15 @@ export function FeaturedCert({ home = false }: { home?: boolean }) {
 /** One certificate as a plain, light card: the issuer's logo, the title, issuer and date, and
  *  "Verify". No decoration or animation, so a long list scrolls smoothly on any device.
  *  Clicking opens the certificate PDF (or the online credential when there is no PDF). */
+// A thick, curved bracket: tapered at the tips, fullest in the middle.
+function Bracket({ right = false }: { right?: boolean }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 10 16" className={`h-3.5 w-2 fill-zinc-900 dark:fill-zinc-100 ${right ? "-scale-x-100" : ""}`}>
+      <path d="M8.6 1.2c.5-.4 1.1.2.8.7C7.6 4.2 6.2 6 6.2 8s1.4 3.8 3.2 6.1c.3.5-.3 1.1-.8.7C5 12.6 1.2 10.3 1.2 8S5 3.4 8.6 1.2Z" />
+    </svg>
+  );
+}
+
 // Each card keeps a small tilt from its position, like papers laid on a desk.
 // Hover straightens and lifts it; only `rotate`/`translate` animate (GPU-composited).
 const TILTS = [-3, -2, 1.5, 3.2, -2.4, 2.2, -1.4, 2.8];
@@ -231,10 +240,10 @@ export function CertCard({ cert, index = 0 }: { cert: Certification; index?: num
         <span className="mt-1.5 font-mono text-[9px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 sm:text-[10px]">
           {cert.short}
         </span>
-        <span className="mt-auto flex items-center gap-2 font-mono text-[9px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500 sm:text-[10px]">
-          <span aria-hidden="true" className="text-sm leading-none text-zinc-300 dark:text-zinc-600">‹</span>
+        <span className="mt-auto flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-300 sm:text-[11px]">
+          <Bracket />
           Verify
-          <span aria-hidden="true" className="text-sm leading-none text-zinc-300 dark:text-zinc-600">›</span>
+          <Bracket right />
         </span>
       </span>
     </a>

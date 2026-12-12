@@ -100,20 +100,20 @@ export const metadata: Metadata = {
   },
   icons: {
     // Black-and-white profile photo on light gray, framed so the shoulders meet the edge when
-    // Google (or a browser) shows it in a circle. "?v=2" makes browsers fetch it again.
+    // Google (or a browser) shows it in a circle. "?v=3" makes browsers fetch it again.
     // Same photo in every size, so Chrome, Edge, Brave, Safari and Google all show the same icon.
     // Sizes are multiples of 48 (what Google asks for). New file names make browsers drop the old icon.
     icon: [
       // Not /favicon.ico: some browsers kept an old icon saved under that name (it showed
       // the Brewio cup on refresh), so the tab icon uses a name no browser has saved yet.
       // public/favicon.ico stays for tools that ask for it directly.
-      { url: "/icon-ian.ico?v=2", sizes: "16x16 32x32 48x48" },
-      { url: "/icon-ian-48.png?v=2", sizes: "48x48", type: "image/png" },
-      { url: "/icon-ian-96.png?v=2", sizes: "96x96", type: "image/png" },
-      { url: "/icon-ian-192.png?v=2", sizes: "192x192", type: "image/png" },
+      { url: "/icon-ian.ico?v=3", sizes: "16x16 32x32 48x48" },
+      { url: "/icon-ian-48.png?v=3", sizes: "48x48", type: "image/png" },
+      { url: "/icon-ian-96.png?v=3", sizes: "96x96", type: "image/png" },
+      { url: "/icon-ian-192.png?v=3", sizes: "192x192", type: "image/png" },
     ],
-    shortcut: "/icon-ian.ico?v=2",
-    apple: { url: "/apple-icon-ian.png?v=2", sizes: "180x180", type: "image/png" },
+    shortcut: "/icon-ian.ico?v=3",
+    apple: { url: "/apple-icon-ian.png?v=3", sizes: "180x180", type: "image/png" },
   },
 };
 
