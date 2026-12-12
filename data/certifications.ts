@@ -17,11 +17,14 @@ export type Certification = {
   link: string;
   logo: CertLogo;
   isNew?: boolean;
+  /** A few words for the timeline, e.g. "Cloud Computing". */
+  nick: string;
 };
 
 /** Always shown first, as the large featured card. */
 export const featuredCert: Certification & { serial: string; course: string } = {
   id: "cs50p",
+  nick: "CS50P",
   title: "CS50's Introduction to Programming with Python",
   issuer: "Harvard University",
   short: "Harvard CS50",
@@ -35,6 +38,7 @@ export const featuredCert: Certification & { serial: string; course: string } = 
 
 const jsEssentials: Certification = {
   id: "javascript-essentials-1",
+  nick: "JavaScript 1",
   title: "JavaScript Essentials 1",
   issuer: "Cisco Networking Academy",
   short: "Cisco · JS Institute",
@@ -47,6 +51,7 @@ const jsEssentials: Certification = {
 
 const cloud: Certification = {
   id: "cloud-computing",
+  nick: "Cloud Computing",
   title: "Cloud Computing Fundamentals",
   issuer: "IBM SkillsBuild",
   short: "IBM SkillsBuild",
@@ -58,6 +63,7 @@ const cloud: Certification = {
 
 const cybersecurity: Certification = {
   id: "cybersecurity",
+  nick: "Cybersecurity",
   title: "Cybersecurity Fundamentals",
   issuer: "IBM SkillsBuild",
   short: "IBM SkillsBuild",
@@ -69,6 +75,7 @@ const cybersecurity: Certification = {
 
 const itFundamentals: Certification = {
   id: "it-fundamentals",
+  nick: "IT Fundamentals",
   title: "Information Technology Fundamentals",
   issuer: "IBM SkillsBuild",
   short: "IBM SkillsBuild",
@@ -80,6 +87,7 @@ const itFundamentals: Certification = {
 
 const genAI: Certification = {
   id: "gen-ai",
+  nick: "Generative AI",
   title: "Getting Started with Generative AI",
   issuer: "IBM SkillsBuild",
   short: "IBM SkillsBuild",
@@ -91,6 +99,7 @@ const genAI: Certification = {
 
 const googleAnalytics: Certification = {
   id: "google-analytics",
+  nick: "Google Analytics",
   title: "Google Analytics Certification",
   issuer: "Google",
   short: "Google",
@@ -102,6 +111,7 @@ const googleAnalytics: Certification = {
 
 const dataFundamentals: Certification = {
   id: "data-fundamentals",
+  nick: "Data Fundamentals",
   title: "Data Fundamentals",
   issuer: "IBM SkillsBuild",
   short: "IBM SkillsBuild",
@@ -123,3 +133,20 @@ export const certCategories: { name: string; certs: Certification[] }[] = [
 
 export const totalCerts =
   1 + certCategories.reduce((sum, c) => sum + c.certs.length, 0);
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** Every certificate, grouped by when it was issued and oldest first, for the timeline.
+ *  A certificate with only a year (no month) goes after that year's dated ones. */
+export function certTimeline(): { issued: string; yearOnly: boolean; certs: Certification[] }[] {
+  const all = [featuredCert, ...certCategories.flatMap((c) => c.certs)];
+  const order = (issued: string) => {
+    const [a, b] = issued.split(" ");
+    return b ? Number(b) * 12 + MONTHS.indexOf(a) : Number(a) * 12 + 12;
+  };
+  const groups = new Map<string, Certification[]>();
+  for (const cert of [...all].sort((x, y) => order(x.issued) - order(y.issued))) {
+    groups.set(cert.issued, [...(groups.get(cert.issued) ?? []), cert]);
+  }
+  return [...groups].map(([issued, certs]) => ({ issued, yearOnly: !issued.includes(" "), certs }));
+}

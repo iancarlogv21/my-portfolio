@@ -393,8 +393,9 @@ export default function PortfolioPage({ initialSection }: { initialSection?: Pan
         <div className="bg-glow absolute -top-56 left-1/2 h-[34rem] w-[64rem] -translate-x-1/2" />
       </div>
 
-      {/* Main Content Area */}
-      <div className={`relative z-10 flex-1 flex justify-center overflow-x-clip w-full ${isAllProjectsOpen ? "[content-visibility:hidden]" : ""}`}>
+      {/* Main Content Area. Under a full-screen page it is hidden and its looping animations pause,
+          so they don't keep redrawing (and slowing the scroll) behind a page that covers them. */}
+      <div className={`relative z-10 flex-1 flex justify-center overflow-x-clip w-full ${isAllProjectsOpen ? "[content-visibility:hidden]" : isAnyModalOpen ? "home-covered" : ""}`}>
         <main className="w-full max-w-[1320px] space-y-10 px-4 py-8 md:space-y-12 md:px-8 md:py-12 xl:px-12">
           {/* Hero */}
           <div id="about" className="mx-auto max-w-5xl">

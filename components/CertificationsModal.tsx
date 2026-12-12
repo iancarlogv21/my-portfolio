@@ -6,6 +6,7 @@ import MobileHeader from "@/components/MobileHeader";
 import { CertCard, FeaturedCert } from "@/components/CertCards";
 import { certCategories, totalCerts } from "@/data/certifications";
 import PageBackdrop from "./PageBackdrop";
+import CertTimeline from "./CertTimeline";
 
 interface CertificationsModalProps {
   isOpen?: boolean;
@@ -46,10 +47,12 @@ export default function CertificationsModal({
             <h2 className="text-xl font-mono font-bold text-zinc-900 dark:text-zinc-100">All Certifications & Credentials</h2>
           </div>
 
+          <CertTimeline />
+
           <FeaturedCert />
 
           {/* Categories */}
-          <div className="space-y-10">
+          <div className="@container space-y-10">
             {certCategories.map((cat) => (
               <div key={cat.name} className="space-y-4">
                 <div className="flex items-center gap-3">
@@ -59,7 +62,7 @@ export default function CertificationsModal({
                     {String(cat.certs.length).padStart(2, "0")}
                   </span>
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
+                <div className="grid gap-4 @2xl:grid-cols-2">
                   {cat.certs.map((cert, i) => (
                     <CertCard key={cert.id} cert={cert} index={i} />
                   ))}

@@ -69,6 +69,7 @@ export function FeaturedCert({ home = false }: { home?: boolean }) {
 
   return (
     <motion.a
+      id={home ? undefined : `cert-${c.id}`}
       href={c.link}
       target="_blank"
       rel="noopener noreferrer"
@@ -346,6 +347,7 @@ export function CertCard({ cert, index = 0 }: { cert: Certification; index?: num
 
   return (
     <motion.a
+      id={`cert-${cert.id}`}
       href={cert.pdf ?? cert.link}
       target="_blank"
       rel="noopener noreferrer"
@@ -357,7 +359,7 @@ export function CertCard({ cert, index = 0 }: { cert: Certification; index?: num
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       style={{ rotateX: tiltX, rotateY: tiltY, transformPerspective: 900 }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 [contain:paint] text-zinc-900 shadow-sm transition-[border-color,box-shadow] duration-300 ease-out hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:shadow-black/30"
+      className="group relative flex min-h-59 flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 contain-[paint] sm:min-h-55 text-zinc-900 shadow-sm transition-[border-color,box-shadow] duration-300 ease-out hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:shadow-black/30"
     >
       {/* Background drawn from the issuer's own look */}
       {cert.logo === "cisco" ? <CiscoArt /> : cert.logo === "google" ? <GoogleArt /> : <IbmArt />}
