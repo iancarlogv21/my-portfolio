@@ -139,7 +139,7 @@ const mongodb: Certification = {
 export const highlightedCerts: Certification[] = [jsEssentials, cloud, genAI];
 
 /** Grouped list for the "all certifications" view. */
-/** `featured`: the category also holds the large CS50 card (counted, shown above its grid). */
+/** `featured`: the category also lists CS50 (first, and counted). */
 export const certCategories: { name: string; certs: Certification[]; featured?: boolean }[] = [
   { name: "Programming & IT", certs: [jsEssentials, itFundamentals], featured: true },
   { name: "Cloud & Security", certs: [cloud, cybersecurity] },
@@ -148,20 +148,3 @@ export const certCategories: { name: string; certs: Certification[]; featured?: 
 
 export const totalCerts =
   1 + certCategories.reduce((sum, c) => sum + c.certs.length, 0);
-
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-/** Every certificate, grouped by when it was issued and oldest first, for the timeline.
- *  A certificate with only a year (no month) goes after that year's dated ones. */
-export function certTimeline(): { issued: string; yearOnly: boolean; certs: Certification[] }[] {
-  const all = [featuredCert, ...certCategories.flatMap((c) => c.certs)];
-  const order = (issued: string) => {
-    const [a, b] = issued.split(" ");
-    return b ? Number(b) * 12 + MONTHS.indexOf(a) : Number(a) * 12 + 12;
-  };
-  const groups = new Map<string, Certification[]>();
-  for (const cert of [...all].sort((x, y) => order(x.issued) - order(y.issued))) {
-    groups.set(cert.issued, [...(groups.get(cert.issued) ?? []), cert]);
-  }
-  return [...groups].map(([issued, certs]) => ({ issued, yearOnly: !issued.includes(" "), certs }));
-}

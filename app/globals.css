@@ -364,15 +364,6 @@ aside {
   }
 }
 
-/* ---------- Certificate cards (components/CertCards.tsx) ---------- */
-/* Static on purpose: each card is a still design, nothing animates. */
-/* Google chart: bars at 60% of their height, from the baseline */
-.cert-bar {
-  transform-box: fill-box;
-  transform-origin: bottom;
-  scale: 1 0.6;
-}
-
 /* ---------- Hero photo dots ---------- */
 /* Smooth scaling by default (in-between zoom levels like 80% / 125%), sharp dots when each
    dot maps to a whole number of screen pixels (100%, 200%, 300%: Windows 100%, phones, retina). */

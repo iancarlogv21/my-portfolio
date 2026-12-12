@@ -1,7 +1,7 @@
 // components/CertCards.tsx
 "use client";
 
-import { useId, type JSX } from "react";
+import { useId, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { CertLogo, Certification } from "@/data/certifications";
 import { featuredCert } from "@/data/certifications";
@@ -203,147 +203,16 @@ export function FeaturedCert({ home = false }: { home?: boolean }) {
   );
 }
 
-/* ---------- Grid cards: one still design per issuer (no animation) ---------- */
+/* ---------- Simple cards for the Certifications page ---------- */
 
-/** Cisco: a field of "bridge" bars like its logo. */
-function CiscoArt() {
-  const bars = [2, 4, 7, 4, 2, 4, 7, 4, 2, 4, 7, 4, 2, 4, 7];
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute -right-1 top-0 flex h-[70%] max-w-[136px] items-center justify-end gap-[7px] overflow-hidden sm:max-w-none">
-      {bars.map((h, i) => (
-        <span key={i} className="w-[5px] rounded-full bg-zinc-200/80 dark:bg-zinc-800" style={{ height: h * 14 }} />
-      ))}
-    </div>
-  );
-}
+/** One certificate as a plain, light card: the issuer's logo, the title, issuer and date, and
+ *  "Verify". No decoration or animation, so a long list scrolls smoothly on any device.
+ *  Clicking opens the certificate PDF (or the online credential when there is no PDF). */
+// Each card keeps a small tilt from its position, like papers laid on a desk.
+// Hover straightens and lifts it; only `rotate`/`translate` animate (GPU-composited).
+const TILTS = [-3, -2, 1.5, 3.2, -2.4, 2.2, -1.4, 2.8];
 
-/** IBM: horizontal stripes like its 8-bar logo. */
-function IbmArt() {
-  const stripes = [0.55, 0.8, 1, 0.65, 0.9, 0.5, 0.85, 0.6];
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-40">
-      <div className="absolute right-0 top-1/2 flex w-full -translate-y-1/2 flex-col items-end gap-[7px]">
-        {stripes.map((w, i) => (
-          <span key={i} className="h-[6px] bg-zinc-200/80 dark:bg-zinc-800" style={{ width: `${w * 100}%` }} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** Google Analytics: a small dashboard chart, bars under a trend line. */
-function GoogleArt() {
-  const pts = [
-    [10, 92], [38, 78], [66, 84], [94, 58], [122, 64], [150, 38], [178, 26],
-  ];
-  const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x},${y}`).join(" ");
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 190 120"
-      className="pointer-events-none absolute right-0 top-3 h-28 w-56 text-zinc-200 dark:text-zinc-800"
-    >
-      {[24, 48, 72, 96].map((y) => (
-        <line key={y} x1="0" x2="190" y1={y} y2={y} stroke="currentColor" strokeWidth="0.6" strokeDasharray="2 3" />
-      ))}
-      {pts.map(([x, y], i) => (
-        <rect key={i} x={x - 7} y={y + 8} width="14" height={112 - y - 8} rx="2" className="cert-bar fill-zinc-100 dark:fill-zinc-800/60" />
-      ))}
-      <path
-        d={line}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="text-zinc-300 dark:text-zinc-700"
-      />
-      {pts.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="2.4" className="fill-white stroke-zinc-300 dark:fill-zinc-900 dark:stroke-zinc-700" strokeWidth="1.2" />
-      ))}
-    </svg>
-  );
-}
-
-/** Simplilearn: the certificate's own ribbon (a band with two gold pinstripes and a notched tail),
- *  hanging behind the medal-shaped emblem. */
-function SimplilearnArt() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute top-0 right-[42px] h-[150px] w-11 bg-zinc-100 [clip-path:polygon(0_0,100%_0,100%_100%,50%_88%,0_100%)] sm:right-[54px] dark:bg-zinc-800/70"
-    >
-      <span className="absolute inset-y-0 left-[7px] w-px bg-[#E8B04B]/60" />
-      <span className="absolute inset-y-0 right-[7px] w-px bg-[#E8B04B]/60" />
-    </div>
-  );
-}
-
-/** A medal edge (16 soft scallops) for the Simplilearn emblem, like the seal on the certificate. */
-const MEDAL_PATH = (() => {
-  const n = 96;
-  const pts = Array.from({ length: n }, (_, i) => {
-    const t = (i / n) * Math.PI * 2;
-    const r = 46 + 3.5 * Math.cos(16 * t);
-    return `${(50 + r * Math.cos(t)).toFixed(2)},${(50 + r * Math.sin(t)).toFixed(2)}`;
-  });
-  return `M${pts.join("L")}Z`;
-})();
-
-/** The issuer's mark, in a shape that suits each one. */
-function Emblem({ cert }: { cert: Certification }) {
-  if (cert.logo === "simplilearn") {
-    return (
-      <div aria-hidden="true" className="relative mr-2 mt-1 h-16 w-16 shrink-0 sm:mr-4 sm:h-[72px] sm:w-[72px]">
-        <svg viewBox="0 0 100 100" className="absolute -inset-1.5 h-[calc(100%+12px)] w-[calc(100%+12px)]">
-          <path d={MEDAL_PATH} className="fill-white stroke-zinc-300 dark:stroke-zinc-600" strokeWidth="1.2" />
-          <circle cx="50" cy="50" r="35" fill="none" className="stroke-[#E8B04B]" strokeWidth="1" />
-        </svg>
-        <div className="relative flex h-full w-full items-center justify-center p-4">
-          <Logo type="simplilearn" />
-        </div>
-      </div>
-    );
-  }
-  const shape =
-    cert.logo === "cisco"
-      ? "rounded-2xl p-3"
-      : cert.logo === "ibm"
-        ? "rounded-[4px] p-2.5 shadow-[5px_5px_0_0] shadow-zinc-200 dark:shadow-zinc-800"
-        : "rounded-full p-3.5";
-  return (
-    <div aria-hidden="true" className="relative mr-2 mt-1 h-16 w-16 shrink-0 sm:mr-4 sm:h-[72px] sm:w-[72px]">
-      {cert.logo === "google" && (
-        // A dashed ring around the G
-        <svg viewBox="0 0 100 100" className="absolute -inset-2.5 text-zinc-300 dark:text-zinc-600">
-          <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="4 5" />
-        </svg>
-      )}
-      <div className={`relative flex h-full w-full items-center justify-center bg-white ring-1 ring-zinc-200 dark:ring-zinc-700 ${shape}`}>
-        <Logo type={cert.logo} />
-      </div>
-      {cert.logo === "cisco" && (
-        // JS Institute, the course partner
-        <span className="absolute -bottom-2 -right-2.5 flex h-6 w-6 -rotate-8 items-center justify-center rounded-md bg-[#F7DF1E] font-mono text-[10px] font-bold text-zinc-900 shadow-sm ring-2 ring-white dark:ring-zinc-900">
-          JS
-        </span>
-      )}
-    </div>
-  );
-}
-
-const ART: Record<Exclude<CertLogo, "harvard">, () => JSX.Element> = {
-  cisco: CiscoArt,
-  ibm: IbmArt,
-  google: GoogleArt,
-  simplilearn: SimplilearnArt,
-};
-
-/** A small diploma for every other certificate, in the same family as the CS50 card (double frame,
- *  corner marks, the issuer's emblem), with a background drawn from each issuer's own look.
- *  A still design: nothing animates. Clicking opens the certificate PDF (or the online credential). */
-export function CertCard({ cert }: { cert: Certification }) {
-  const Art = cert.logo === "harvard" ? null : ART[cert.logo];
+export function CertCard({ cert, index = 0 }: { cert: Certification; index?: number }) {
   return (
     <a
       id={`cert-${cert.id}`}
@@ -351,50 +220,23 @@ export function CertCard({ cert }: { cert: Certification }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${cert.title}, ${cert.issuer}, ${cert.issued}. Verify certificate`}
-      className="group relative flex min-h-59 flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm hover:border-zinc-300 hover:shadow-md sm:min-h-55 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:shadow-black/30"
+      style={{ "--tilt": `${TILTS[index % TILTS.length]}deg` } as CSSProperties}
+      className="relative -mx-1 block rounded-2xl bg-white p-1.5 text-zinc-900 shadow-[0_8px_24px_-6px_rgba(0,0,0,0.12),0_2px_6px_-2px_rgba(0,0,0,0.06)] ring-1 ring-zinc-200/70 rotate-[var(--tilt)] transition-[rotate,translate] duration-200 ease-out hover:z-10 hover:-translate-y-1 hover:rotate-0 hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.18),0_4px_10px_-4px_rgba(0,0,0,0.08)] dark:bg-zinc-900 dark:text-zinc-100 dark:shadow-[0_8px_24px_-6px_rgba(0,0,0,0.6)] dark:ring-zinc-800 dark:hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.8)] sm:-mx-1.5"
     >
-      {/* Background drawn from the issuer's own look */}
-      {Art && <Art />}
-
-      {/* Certificate frame: double inner border */}
-      <span aria-hidden="true" className="pointer-events-none absolute inset-1.5 rounded-[13px] border border-zinc-200 dark:border-zinc-700/70" />
-      <span aria-hidden="true" className="pointer-events-none absolute inset-2.5 rounded-[10px] border border-dashed border-zinc-300/70 dark:border-zinc-700/60" />
-
-      {/* Corner ornaments */}
-      {[
-        "left-4 top-4 border-l border-t",
-        "right-4 top-4 border-r border-t",
-        "left-4 bottom-4 border-l border-b",
-        "right-4 bottom-4 border-r border-b",
-      ].map((pos) => (
-        <span key={pos} aria-hidden="true" className={`pointer-events-none absolute h-2.5 w-2.5 border-zinc-400 dark:border-zinc-500 ${pos}`} />
-      ))}
-
-      <div className="relative flex items-start justify-between gap-4">
-        <div className="min-w-0 space-y-2.5 pt-1">
-          <p className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-500 sm:tracking-[0.25em] dark:text-zinc-400">
-            <span className="whitespace-nowrap">Credential · {cert.issued}</span>
-            {cert.isNew && (
-              <span className="rounded-full border border-zinc-300 bg-zinc-50 px-1.5 py-px text-[8px] tracking-widest text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-                New
-              </span>
-            )}
-          </p>
-          <h4 className="font-serif text-[19px] italic leading-snug sm:text-xl">{cert.title}</h4>
-          <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">{cert.issuer}</p>
-        </div>
-        <Emblem cert={cert} />
-      </div>
-
-      <div className="relative mt-auto flex items-center justify-between gap-3 pt-6">
-        <span aria-hidden="true" className="hidden truncate font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400 sm:block dark:text-zinc-500">
-          Ian Carlo Ventura
+      <span className="flex h-[172px] flex-col items-center rounded-xl border border-zinc-200 bg-gradient-to-b from-white to-zinc-50 px-3 pb-3 pt-4 text-center dark:border-zinc-800 dark:from-zinc-900 dark:to-zinc-950 sm:h-[176px]">
+        <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white p-2 shadow-sm ring-1 ring-zinc-200 dark:ring-zinc-700">
+          <Logo type={cert.logo} />
         </span>
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-zinc-300 bg-zinc-50 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-900 group-hover:border-zinc-400 group-hover:bg-white dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:group-hover:border-zinc-500 dark:group-hover:bg-zinc-700">
-          Verify certificate
-          <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
+        <span className="mt-3 shrink-0 text-[12px] font-semibold leading-snug sm:text-[13.5px]">{cert.title}</span>
+        <span className="mt-1.5 font-mono text-[9px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 sm:text-[10px]">
+          {cert.short}
         </span>
-      </div>
+        <span className="mt-auto flex items-center gap-2 font-mono text-[9px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500 sm:text-[10px]">
+          <span aria-hidden="true" className="text-sm leading-none text-zinc-300 dark:text-zinc-600">‹</span>
+          Verify
+          <span aria-hidden="true" className="text-sm leading-none text-zinc-300 dark:text-zinc-600">›</span>
+        </span>
+      </span>
     </a>
   );
 }
