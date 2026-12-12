@@ -71,6 +71,11 @@ export default function CertTimeline() {
                 <p className={`mb-2 font-mono text-[10px] uppercase tracking-wider ${s.yearOnly ? "text-zinc-400 dark:text-zinc-500" : "text-zinc-500 dark:text-zinc-400"}`}>
                   {s.issued}
                   {s.yearOnly && <span className="normal-case tracking-normal"> · month n/a</span>}
+                  {isLatest && (
+                    <span className="ml-2 rounded-full border border-zinc-300 bg-zinc-50 px-1.5 py-px align-[1px] text-[8px] tracking-widest text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                      Latest
+                    </span>
+                  )}
                 </p>
 
                 <div className="relative flex h-3 items-center">
