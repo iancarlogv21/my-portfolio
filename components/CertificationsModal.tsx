@@ -59,9 +59,9 @@ export default function CertificationsModal({
                     {String(cat.certs.length).padStart(2, "0")}
                   </span>
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-                  {cat.certs.map((cert) => (
-                    <CertCard key={cert.id} cert={cert} />
+                <div className="grid gap-4 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
+                  {cat.certs.map((cert, i) => (
+                    <CertCard key={cert.id} cert={cert} index={i} />
                   ))}
                 </div>
               </div>
