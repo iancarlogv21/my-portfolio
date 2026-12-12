@@ -60,10 +60,10 @@ export const timeline: Experience[] = [
     id: "certs",
     year: "2026",
     title: "Certifications & Credentials",
-    org: "Harvard CS50P, Cisco Networking Academy, Google Analytics, IBM SkillsBuild",
-    desc: "Earned industry-recognized credentials in Python and JavaScript programming, data analytics, cloud computing, generative AI, and cybersecurity fundamentals.",
+    org: "Harvard CS50P, Cisco Networking Academy, Google Analytics, IBM SkillsBuild, Simplilearn",
+    desc: "Earned industry-recognized credentials in Python and JavaScript programming, MongoDB, data analytics, cloud computing, generative AI, and cybersecurity fundamentals.",
     type: "credential",
-    tags: ["Python", "JavaScript", "Cloud", "Generative AI", "Cybersecurity"],
+    tags: ["Python", "JavaScript", "MongoDB", "Cloud", "Generative AI", "Cybersecurity"],
   },
   {
     id: "felms",

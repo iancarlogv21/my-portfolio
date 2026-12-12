@@ -1,7 +1,7 @@
 // data/certifications.ts
 // Single source for every certificate shown on the site.
 
-export type CertLogo = "harvard" | "google" | "ibm" | "cisco";
+export type CertLogo = "harvard" | "google" | "ibm" | "cisco" | "simplilearn";
 
 export type Certification = {
   id: string;
@@ -121,6 +121,20 @@ const dataFundamentals: Certification = {
   logo: "ibm",
 };
 
+const mongodb: Certification = {
+  id: "intro-mongodb",
+  nick: "MongoDB",
+  title: "Introduction to MongoDB",
+  issuer: "Simplilearn SkillUp",
+  short: "Simplilearn",
+  // Issued Dec 12, 2026. Certificate code 11154703
+  issued: "Dec 2026",
+  pdf: "/certificates/simplilearn-introduction-to-mongodb.pdf",
+  link: "/certificates/simplilearn-introduction-to-mongodb.pdf",
+  logo: "simplilearn",
+  isNew: true,
+};
+
 /** The three shown on the home page under the featured card. */
 export const highlightedCerts: Certification[] = [jsEssentials, cloud, genAI];
 
@@ -129,7 +143,7 @@ export const highlightedCerts: Certification[] = [jsEssentials, cloud, genAI];
 export const certCategories: { name: string; certs: Certification[]; featured?: boolean }[] = [
   { name: "Programming & IT", certs: [jsEssentials, itFundamentals], featured: true },
   { name: "Cloud & Security", certs: [cloud, cybersecurity] },
-  { name: "Data, Analytics & AI", certs: [genAI, googleAnalytics, dataFundamentals] },
+  { name: "Data, Analytics & AI", certs: [mongodb, genAI, googleAnalytics, dataFundamentals] },
 ];
 
 export const totalCerts =
