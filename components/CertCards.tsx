@@ -141,7 +141,7 @@ export function FeaturedCert({ home = false }: { home?: boolean }) {
             {c.title}
           </h3>
           <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-            {c.issuer} <span aria-hidden="true">·</span> No. {c.serial} <span aria-hidden="true">·</span> 2026
+            {c.issuer} <span aria-hidden="true">·</span> No. {c.serial} <span aria-hidden="true">·</span> {c.issued}
           </p>
           <p className="-mt-1.5 font-serif text-[13px] italic text-zinc-500 dark:text-zinc-400">
             Awarded from Cambridge, Massachusetts

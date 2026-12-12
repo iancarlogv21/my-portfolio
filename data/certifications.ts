@@ -28,7 +28,7 @@ export const featuredCert: Certification & { serial: string; course: string } = 
   title: "CS50's Introduction to Programming with Python",
   issuer: "Harvard University",
   short: "Harvard CS50",
-  issued: "2026",
+  issued: "Aug 2026",
   course: "CS50P",
   serial: "276E5090",
   // Opens Harvard's own PDF of the certificate
@@ -103,8 +103,8 @@ const googleAnalytics: Certification = {
   title: "Google Analytics Certification",
   issuer: "Google",
   short: "Google",
-  issued: "2026",
-  // No PDF yet: opens the online credential
+  issued: "Aug 2026",
+  // Issued Aug 23, 2026. No PDF yet: opens the online credential
   link: "https://www.credential.net/920fee44-2935-4275-85b9-fe2ca2034a02#acc.rlJdPYFQ",
   logo: "google",
 };
