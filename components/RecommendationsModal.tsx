@@ -56,8 +56,8 @@ function Card({ rec, index, featured = false }: { rec: Rec; index: number; featu
 
   return (
     <motion.figure
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, transform: "translateY(24px)" }}
+      whileInView={{ opacity: 1, transform: "translateY(0px)" }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.6, ease, delay: index * 0.08 }}
       onPointerMove={onMove}
@@ -141,8 +141,8 @@ export default function RecommendationsModal({ isOpen, onOpenMobileMenu, onNavig
                 href="https://mail.google.com/mail/?view=cm&fs=1&to=iancarlogv21@gmail.com&su=Recommendation"
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, transform: "translateY(24px)" }}
+                whileInView={{ opacity: 1, transform: "translateY(0px)" }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.6, ease, delay: recommendations.length * 0.08 }}
                 className="group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-2xl border border-dashed border-zinc-300 p-6 transition-colors duration-300 hover:border-solid hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-700 dark:hover:border-zinc-500 dark:hover:bg-zinc-900/60"

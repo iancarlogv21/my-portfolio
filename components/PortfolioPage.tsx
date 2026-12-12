@@ -60,7 +60,6 @@ export type PanelSection = keyof typeof SECTION_PATHS;
 export default function PortfolioPage({ initialSection }: { initialSection?: PanelSection } = {}) {
   
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [, setActiveSection] = useState("about");
   
   // Theme: "system" (default) follows the device's light/dark setting live;
   // "light" / "dark" are explicit choices from the sidebar and are remembered.
@@ -133,38 +132,6 @@ export default function PortfolioPage({ initialSection }: { initialSection?: Pan
       document.body.style.overflow = "unset";
     };
   }, [isAnyModalOpen]);
-
-  useEffect(() => {
-    const sectionIds = [
-      "about", "blogs", "projects", "experience", 
-      "tech-stack", "certifications", "recommendations", "github", "gallery"
-    ];
-
-    const observers: IntersectionObserver[] = [];
-
-    sectionIds.forEach((id) => {
-      const element = document.getElementById(id);
-      if (!element) return;
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveSection((prev) => (prev !== id ? id : prev));
-            }
-          });
-        },
-        { threshold: 0.25 }
-      );
-
-      observer.observe(element);
-      observers.push(observer);
-    });
-
-    return () => {
-      observers.forEach((obs) => obs.disconnect());
-    };
-  }, []);
 
   // Click sounds for interactive elements. Mouse: "press" on the way down and "release"
   // on the way up, like a real button. Touch/keyboard: both together on click, so
@@ -282,7 +249,6 @@ export default function PortfolioPage({ initialSection }: { initialSection?: Pan
   function handleNavigate(sectionId: string) {
     setIsMobileMenuOpen(false);
     handleCloseAllModals();
-    setActiveSection(sectionId);
 
     if (sectionId === "about") {
       window.scrollTo({ top: 0, behavior: "smooth" });

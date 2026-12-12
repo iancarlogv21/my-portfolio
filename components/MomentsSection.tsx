@@ -30,8 +30,8 @@ export default function MomentsSection({ compact = false }: { compact?: boolean 
             // View-only: the photos don't open full screen
             <motion.div
               key={m.src}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, transform: "translateY(16px)" }}
+              whileInView={{ opacity: 1, transform: "translateY(0px)" }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, delay: i * 0.08, ease }}
               className={`protected-media group relative overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 text-left dark:border-zinc-800 dark:bg-zinc-900 ${compact ? "aspect-square rounded-xl md:aspect-[4/3] xl:aspect-[16/10]" : "aspect-[4/5] w-[42%] shrink-0 snap-start sm:w-[30%] md:w-auto"}`}

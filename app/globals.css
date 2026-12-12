@@ -145,50 +145,54 @@ aside {
 }
 
 /* ---------- Rotating light along a border ---------- */
-@property --glow-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
+/* The arc is a big conic-gradient square that turns (rotate runs on the GPU compositor) behind an
+   inner fill, so only a 1px ring of it shows. The old version animated a CSS variable inside the
+   gradient, which made the browser repaint the badge on the main thread every frame. */
 .glow-border {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
+  background-color: rgb(228 228 231); /* zinc-200: the ring's resting color */
+}
+
+.dark .glow-border {
+  background-color: rgb(39 39 42); /* zinc-800 */
 }
 
 .glow-border::before {
   content: "";
   position: absolute;
-  inset: -1px;
-  z-index: -1;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(
-    from var(--glow-angle),
-    transparent 0deg,
-    transparent 250deg,
-    rgb(24 24 27 / 0.55) 310deg,
-    transparent 360deg
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  z-index: -2;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(transparent 0deg, transparent 250deg, rgb(24 24 27 / 0.55) 310deg, transparent 360deg);
   animation: glow-spin 4s linear infinite;
 }
 
 .dark .glow-border::before {
-  background: conic-gradient(
-    from var(--glow-angle),
-    transparent 0deg,
-    transparent 250deg,
-    rgb(250 250 250 / 0.7) 310deg,
-    transparent 360deg
-  );
+  background: conic-gradient(transparent 0deg, transparent 250deg, rgb(250 250 250 / 0.7) 310deg, transparent 360deg);
+}
+
+/* The badge's face, 1px in from the edge */
+.glow-border::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: inherit;
+  background-color: rgb(244 244 245); /* zinc-100 */
+}
+
+.dark .glow-border::after {
+  background-color: rgb(24 24 27); /* zinc-900 */
 }
 
 @keyframes glow-spin {
   to {
-    --glow-angle: 360deg;
+    rotate: 360deg;
   }
 }
 
@@ -347,16 +351,19 @@ aside {
   container-type: size;
 }
 
+/* Slide timer: scales across instead of growing its width, so it never triggers a layout */
 @keyframes seg-fill {
   from {
-    width: 0%;
+    scale: 0 1;
   }
   to {
-    width: 100%;
+    scale: 1 1;
   }
 }
 
 .seg-fill {
+  width: 100%;
+  transform-origin: left;
   animation: seg-fill var(--slide-dur, 5s) linear forwards;
 }
 

@@ -67,8 +67,8 @@ export function Tile({
         />
       </div>
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, transform: "translateY(10px)" }}
+        whileInView={{ opacity: 1, transform: "translateY(0px)" }}
         viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 0.8, ease: revealEase, delay: 0.2 }}
         className={`min-h-0 flex-1 ${bodyClassName}`}

@@ -264,7 +264,7 @@ export default function HeroAbout() {
         {/* Header: badge + name */}
         <motion.div variants={stagger} className="col-start-1 row-start-2 min-w-0 space-y-3 lg:col-start-2 lg:row-start-1 lg:space-y-4">
           <motion.div variants={rise}>
-            <div className="glow-border inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-100 px-2 py-1 font-mono text-[10px] text-zinc-600 sm:px-2.5 sm:text-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+            <div className="glow-border inline-flex items-center gap-2 rounded-full px-[9px] py-[5px] font-mono text-[10px] text-zinc-600 sm:px-[11px] sm:text-xs dark:text-zinc-400">
               <span aria-hidden="true" className="relative flex h-2 w-2">
                 <span className="status-pulse absolute inset-0 rounded-full bg-zinc-900 dark:bg-zinc-100" />
                 <span className="relative h-2 w-2 rounded-full bg-zinc-900 dark:bg-zinc-100" />

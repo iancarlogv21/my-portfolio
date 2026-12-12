@@ -44,8 +44,8 @@ export function FeaturedProject({
   return (
     <motion.article
       // Rises in as it scrolls into view, which also gives its media a moment to load
-      initial={reveal ? { opacity: 0, y: 40, filter: "blur(6px)" } : false}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={reveal ? { opacity: 0, transform: "translateY(40px)" } : false}
+      whileInView={{ opacity: 1, transform: "translateY(0px)" }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.9, ease }}
       data-reveal=""

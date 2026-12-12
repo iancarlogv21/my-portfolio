@@ -394,8 +394,8 @@ function ProjectDetail({
             {project.highlights.map((h, i) => (
               <motion.li
                 key={h}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, transform: "translateY(10px)" }}
+                whileInView={{ opacity: 1, transform: "translateY(0px)" }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.45, delay: (i % 2) * 0.06, ease: [0.16, 1, 0.3, 1] }}
                 className="flex gap-3 rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-4 dark:border-zinc-800/80 dark:bg-zinc-900/40"

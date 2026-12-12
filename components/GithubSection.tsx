@@ -316,8 +316,8 @@ export default function GithubSection() {
               return (
                 <motion.div
                   key={t.label}
-                  initial={{ opacity: 0, y: 8 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, transform: "translateY(8px)" }}
+                  whileInView={{ opacity: 1, transform: "translateY(0px)" }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.15 + i * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                   className="min-w-0 rounded-xl bg-white/80 px-3 py-2.5 ring-1 ring-zinc-200/70 transition-shadow duration-300 hover:shadow-sm sm:px-3.5 dark:bg-zinc-900/60 dark:ring-zinc-800"

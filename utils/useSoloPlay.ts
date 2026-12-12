@@ -44,8 +44,10 @@ function pick() {
   }
 }
 
+// At most every 120ms (not every frame): measuring each preview forces a layout and a hit test,
+// which on every scroll frame made the home page stutter. Which preview plays needs no more precision.
 function schedule() {
-  if (!frame) frame = requestAnimationFrame(pick);
+  if (!frame) frame = window.setTimeout(() => requestAnimationFrame(pick), 120);
 }
 
 function onScroll(e: Event) {
